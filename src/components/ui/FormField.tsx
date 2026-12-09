@@ -1,0 +1,2 @@
+import type { FC, ReactNode } from 'react';
+export const FormField:FC<{label:string;required?:boolean;error?:string;children:ReactNode;htmlFor?:string}> =({label,required,error,children,htmlFor})=><div className="flex w-full flex-col gap-2"><label htmlFor={htmlFor} className="flex items-center justify-between text-xs font-semibold text-foreground">{label}{required&&<span className="ml-1 text-primary-light">*</span>}</label>{children}{error&&<p className="text-xs text-danger">{error}</p>}</div>;

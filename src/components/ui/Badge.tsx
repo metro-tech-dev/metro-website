@@ -1,0 +1,2 @@
+import type { FC, HTMLAttributes } from 'react';
+export const Badge:FC<HTMLAttributes<HTMLSpanElement>&{variant?:'neutral'|'primary'|'success'|'warning'|'danger'}>=({variant='neutral',className='',...props})=>{const variants={neutral:'bg-surface-badge text-secondaryText',primary:'bg-primary-subtle text-primary-text',success:'bg-success-bg text-success-text',warning:'bg-warning-bg text-warning',danger:'bg-danger-bg text-danger'};return <span className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${variants[variant]} ${className}`} {...props}/>};

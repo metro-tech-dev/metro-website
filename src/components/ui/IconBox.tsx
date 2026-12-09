@@ -1,0 +1,2 @@
+import type { FC, HTMLAttributes } from 'react';
+export const IconBox:FC<HTMLAttributes<HTMLDivElement>&{variant?:'primary'|'neutral'|'dark';size?:'sm'|'md'|'lg'}>=({variant='neutral',size='md',className='',...props})=>{const variants={primary:'bg-primary text-inverse',neutral:'bg-surface-subtle text-foreground',dark:'bg-surface-dark text-primary'};const sizes={sm:'h-8 w-8',md:'h-10 w-10',lg:'h-12 w-12'};return <div className={`grid shrink-0 place-items-center rounded-full ${variants[variant]} ${sizes[size]} ${className}`} {...props}/>};

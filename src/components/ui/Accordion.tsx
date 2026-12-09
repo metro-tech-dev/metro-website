@@ -1,0 +1,4 @@
+import { useState, type FC } from 'react';
+import { ChevronDown } from 'lucide-react';
+export interface AccordionEntry{id:string;title:string;content:string}
+export const Accordion:FC<{items:AccordionEntry[];defaultOpenId?:string}>=({items,defaultOpenId})=>{const [open,setOpen]=useState(defaultOpenId);return <div className="divide-y divide-border border-y border-border">{items.map(item=>{const isOpen=open===item.id;return <div key={item.id}><button type="button" onClick={()=>setOpen(isOpen?'':item.id)} className="flex w-full items-center justify-between gap-4 py-5 text-left font-display text-base font-semibold" aria-expanded={isOpen}><span>{item.title}</span><ChevronDown size={18} className={`transition-transform ${isOpen?'rotate-180':''}`}/></button>{isOpen&&<div className="pb-5 type-body text-secondaryText">{item.content}</div>}</div>})}</div>};
