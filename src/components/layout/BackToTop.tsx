@@ -1,0 +1,9 @@
+import type { FC } from 'react';
+import { ArrowUp } from 'lucide-react';
+import { useScrolled } from '@/hooks/useScrolled';
+
+export const BackToTop: FC = () => {
+  const scrolled = useScrolled(480);
+  if (!scrolled) return null;
+  return <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="fixed bottom-6 right-6 z-sticky grid h-12 w-12 place-items-center rounded-full bg-primary text-inverse shadow-floating" aria-label="Back to top"><ArrowUp size={18} /></button>;
+};

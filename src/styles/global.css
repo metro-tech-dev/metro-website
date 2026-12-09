@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply overflow-x-hidden bg-background font-sans text-base font-regular text-foreground antialiased; }
+  :focus-visible { @apply outline-none ring-2 ring-primary ring-offset-2; }
+  ::selection { @apply bg-primary-subtle text-foreground; }
+  button, input, textarea, select { font: inherit; }
+}
+
+@layer components {
+  .type-hero { @apply font-display text-hero font-semibold; }
+  .type-section-title { @apply font-display text-section font-medium; }
+  .type-card-title { @apply font-display text-xl font-semibold leading-snug tracking-tight; }
+  .type-card-title-sm { @apply font-display text-lg font-semibold leading-snug tracking-tight; }
+  .type-kpi { @apply font-display text-kpi font-semibold; }
+  .type-eyebrow { @apply font-sans text-xs font-semibold uppercase leading-normal tracking-wider; }
+  .type-body-lg { @apply font-sans text-base leading-relaxed; }
+  .type-body { @apply font-sans text-sm leading-relaxed; }
+  .type-caption { @apply font-sans text-xs font-medium leading-normal; }
+  .type-label { @apply font-sans text-xs font-semibold leading-normal; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
