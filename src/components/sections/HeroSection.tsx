@@ -4,30 +4,33 @@ import { Button } from '@/components/ui';
 import { Container } from '@/components/layout';
 
 export const HeroSection: FC<{ onScheduleCall: () => void }> = ({ onScheduleCall }) => (
-  <section className="relative flex min-h-[100svh] items-end overflow-hidden bg-secondary pb-16 pt-28 text-inverse sm:items-center sm:pb-20 sm:pt-20">
+  <section className="relative flex min-h-[100svh] items-end overflow-hidden bg-secondary pb-24 pt-28 text-inverse sm:pb-28 lg:pb-32">
     <img
       src="/images/Hero.png"
       alt="Commercial vehicles prepared for fleet operations"
       className="absolute inset-0 h-full w-full object-cover object-center"
     />
-    <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/40 to-black/35" />
-    <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/15" />
+    <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/40 to-black/30" />
+    <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-black/15" />
     <Container className="relative z-base w-full">
-      <p className="type-eyebrow text-white/90">Growth advisory &amp; capital solutions</p>
-      <div className="mt-5 grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:gap-16">
-        <h1 className="max-w-[680px] font-display text-[2rem] font-medium uppercase leading-[1.08] tracking-tight sm:text-[2.5rem] lg:text-[3rem]">
-          Clarity to grow.
-          <br />
-          Structure to execute.
-        </h1>
+      <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:gap-16">
+        <div>
+          <p className="type-eyebrow text-[0.6875rem] font-medium text-white/90">
+            Growth advisory &amp; capital solutions
+          </p>
+          <h1 className="mt-5 max-w-[560px] font-display text-[1.875rem] font-medium uppercase leading-[1.2] tracking-tight sm:text-[2.25rem] lg:text-[2.5rem]">
+            Clarity to grow.
+            <br />
+            Structure to execute.
+          </h1>
+        </div>
         <div className="max-w-[430px] lg:justify-self-end">
-          <p className="type-body text-white/90 sm:text-base">
+          <p className="type-body text-white/90 sm:text-sm">
             We help growth-stage businesses make better decisions, prepare for investment, and
             execute with confidence.
           </p>
           <Button
-            size="sm"
-            className="mt-5 rounded-none bg-primary px-4 py-2 text-white hover:bg-primary-dark"
+            className="mt-7 h-11 rounded-none bg-primary px-4 text-sm text-white transition-colors duration-200 hover:bg-primary-dark"
             rightIcon={<ArrowRight size={15} />}
             onClick={onScheduleCall}
           >
