@@ -1,55 +1,71 @@
 import type { FC } from 'react';
-import { Link } from 'react-router-dom';
-import { Menu } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import { PRIMARY_NAV_ITEMS } from '@/config/navigation';
+import { useScrolled } from '@/hooks/useScrolled';
 
 interface NavbarProps {
-  onMenu: () => void;
   onScheduleCall: () => void;
 }
 
-export const Navbar: FC<NavbarProps> = ({ onMenu, onScheduleCall }) => (
-  <header className="absolute inset-x-0 top-0 z-header bg-black/10 text-white">
-    <div className="mx-auto flex h-16 max-w-content items-center justify-between px-gutter md:px-gutter-md lg:h-[76px] lg:px-gutter-lg">
-      <Link to="/" className="font-display text-lg font-bold tracking-tight text-white">
-        <img src="/images/logo.svg" alt="Metro Capital Partners logo" width={120} height={24} />
-      </Link>
-      <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary navigation">
-        {PRIMARY_NAV_ITEMS.map((item) =>
-          item.isRoute ? (
-            <Link
-              key={item.label}
-              to={item.href}
-              className="text-xs font-medium text-white/85 transition-colors hover:text-primary"
-            >
-              {item.label}
-            </Link>
-          ) : (
-            <a
-              key={item.label}
-              href={item.href}
-              className="text-xs font-medium text-white/85 transition-colors hover:text-primary"
-            >
-              {item.label}
-            </a>
-          ),
-        )}
-      </nav>
-      <button
-        type="button"
-        onClick={onScheduleCall}
-        className="hidden rounded-sm bg-secondary px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-primary md:block"
-      >
-        Contact Sales <span aria-hidden="true">↗</span>
-      </button>
-      <button
-        type="button"
-        onClick={onMenu}
-        className="grid h-10 w-10 place-items-center rounded-sm bg-secondary text-white lg:hidden"
-        aria-label="Open navigation"
-      >
-        <Menu size={19} />
-      </button>
-    </div>
-  </header>
-);
+export const Navbar: FC<NavbarProps> = ({ onScheduleCall }) => {
+  const scrolled = useScrolled(64);
+  const { pathname } = useLocation();
+  const solidBackground = scrolled || pathname !== '/';
+
+  const linkClassName =
+    'group relative py-2 text-xs font-semibold text-white/90 transition-colors duration-200 hover:text-white focus-visible:text-white';
+
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-header text-white transition-[background-color,box-shadow,backdrop-filter] duration-300 ${
+        solidBackground ? 'bg-secondary/95 shadow-nav backdrop-blur-md' : 'bg-transparent'
+      }`}
+    >
+      <div className="mx-auto grid h-[68px] max-w-content grid-cols-[1fr_auto] items-center px-gutter transition-[height] duration-300 md:px-gutter-md lg:h-[76px] lg:grid-cols-[1fr_auto_1fr] lg:px-gutter-lg">
+        <Link to="/" className="justify-self-start" aria-label="Metro Finance home">
+          <img
+            src="/images/logo.svg"
+            alt="Metro Finance"
+            width={120}
+            height={36}
+            className="h-auto w-[104px] sm:w-[120px]"
+          />
+        </Link>
+        <nav
+          className="hidden items-center gap-8 lg:flex"
+          aria-label="Primary navigation"
+        >
+          {PRIMARY_NAV_ITEMS.map((item) => {
+            const className = linkClassName;
+            const underline = (
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-primary transition-transform duration-300 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100"
+              />
+            );
+
+            return item.isRoute ? (
+              <Link key={item.label} to={item.href} className={className}>
+                {item.label}
+                {underline}
+              </Link>
+            ) : (
+              <a key={item.label} href={item.href} className={className}>
+                {item.label}
+                {underline}
+              </a>
+            );
+          })}
+        </nav>
+        <button
+          type="button"
+          onClick={onScheduleCall}
+          className="inline-flex h-11 items-center gap-2 justify-self-end rounded-sm bg-secondary px-4 text-xs font-semibold text-white shadow-sm transition-colors duration-200 hover:bg-primary focus-visible:bg-primary"
+        >
+          Contact Sales <ArrowRight size={15} aria-hidden="true" />
+        </button>
+      </div>
+    </header>
+  );
+};
