@@ -1,5 +1,5 @@
 import { useEffect, useId, type FC, type ReactNode } from 'react';
-import { X } from 'lucide-react';
+import { Cross } from '@/components/ui/icons';
 import { useBodyScrollLock } from '@/hooks/useBodyScrollLock';
 const tw={
   "backdrop":"[position:fixed] [inset:0] [z-index:var(--z-modal)] [display:flex] [align-items:center] [justify-content:center] [padding:var(--space-4)] [background-color:var(--overlay-modal)] [backdrop-filter:blur(4px)] animate-fade-in",
@@ -55,7 +55,7 @@ export const Modal: FC<ModalProps> = ({ open, onClose, title, subtitle, children
             onClick={onClose}
             aria-label="Close modal"
           >
-            <X size={20} />
+            <Cross size={20} />
           </button>
         </div>
         {children}

@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp } from '@/components/ui/icons';
 import { useScrolled } from '@/hooks/useScrolled';
 
 export const BackToTop: FC = () => {

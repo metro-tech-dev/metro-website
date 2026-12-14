@@ -25,6 +25,17 @@
   .type-label { @apply font-sans text-xs font-semibold leading-normal; }
 }
 
+@keyframes impact-chevron-drift {
+  to { background-position: 220px 0; }
+}
+
+.impact-chevron-pattern {
+  background-color: #121212;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cpath fill='%23191919' d='M0 0h110l110 110-110 110H0l110-110z'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  animation: impact-chevron-drift 26s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }

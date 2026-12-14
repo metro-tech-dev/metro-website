@@ -5,10 +5,22 @@ import { HomePage } from '@/pages/HomePage';
 import { InsightsPage } from '@/pages/InsightsPage';
 import { InsightDetailPage } from '@/pages/InsightDetailPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
+import { AdminGuard } from '@/components/admin/AdminGuard';
+import { AdminPage } from '@/pages/AdminPage';
+import { AdminLoginPage } from '@/pages/AdminLoginPage';
 
 export const App: FC = () => (
   <BrowserRouter>
     <Routes>
+      <Route path="admin/login" element={<AdminLoginPage />} />
+      <Route
+        path="admin"
+        element={
+          <AdminGuard>
+            <AdminPage />
+          </AdminGuard>
+        }
+      />
       <Route element={<PageLayout />}>
         <Route index element={<HomePage />} />
         <Route path="insights" element={<InsightsPage />} />

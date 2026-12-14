@@ -1,5 +1,4 @@
 import type { FC } from 'react';
-import { useScheduleCall } from '@/context/ScheduleContext';
 import {
   ContactSection,
   HeroSection,
@@ -12,14 +11,12 @@ import {
 } from '@/components/sections';
 
 export const HomePage: FC = () => {
-  const openScheduleModal = useScheduleCall();
-
   return (
     <>
-      <HeroSection onScheduleCall={openScheduleModal} />
+      <HeroSection />
       <TrustedBySection />
-      <ServicesSection onScheduleCall={openScheduleModal} />
-      <SectorsSection onScheduleCall={openScheduleModal} />
+      <ServicesSection />
+      <SectorsSection />
       <ImpactSection />
       <TeamSection />
       <InsightsSection />

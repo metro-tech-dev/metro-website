@@ -1,6 +1,5 @@
 import type {
   ClientLogo,
-  ImpactMetric,
   InsightArticle,
   SectorItem,
   ServiceItem,
@@ -76,27 +75,6 @@ export const SECTORS: SectorItem[] = [
       'Supporting financial services businesses with growth strategy, capital planning, and operational structuring.',
     image: '/images/sectors-4.png',
     imageAlt: 'Worker handling coils of metal at a manufacturing and trade facility',
-  },
-];
-
-export const IMPACT_METRICS: ImpactMetric[] = [
-  {
-    id: 'clients-served',
-    icon: 'users',
-    label: 'Client portfolio',
-    value: '+13',
-  },
-  {
-    id: 'capital-raised',
-    icon: 'coins',
-    label: 'Deals in 2026',
-    value: '₦XX Billion',
-  },
-  {
-    id: 'active-sectors',
-    icon: 'layers',
-    label: 'Active sectors',
-    value: '03',
   },
 ];
 

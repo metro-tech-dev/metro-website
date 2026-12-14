@@ -1,7 +1,8 @@
-import type { FC } from 'react';
+import { useEffect, useState, type FC } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { INSIGHT_ARTICLES } from '@/data/homeData';
+import { ArrowLeft, ArrowRight } from '@/components/ui/icons';
+import { getPublishedInsight } from '@/data/insights';
+import type { InsightArticle } from '@/types';
 import { useScheduleCall } from '@/context/ScheduleContext';
 import { Badge, Button } from '@/components/ui';
 import { Breadcrumbs, Container, Section } from '@/components/layout';
@@ -19,15 +20,45 @@ const tw={
 export const InsightDetailPage: FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const openScheduleModal = useScheduleCall();
-  const article = INSIGHT_ARTICLES.find((entry) => entry.slug === slug);
+  const [article, setArticle] = useState<InsightArticle | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
+  useEffect(() => {
+    let active = true;
+    setLoading(true);
+    setError('');
+    void getPublishedInsight(slug ?? '')
+      .then((result) => {
+        if (active) setArticle(result);
+      })
+      .catch((caught: unknown) => {
+        if (active) setError(caught instanceof Error ? caught.message : 'Unable to load this article.');
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [slug]);
+
+  if (loading) {
+    return (
+      <Section variant="light" className={tw.pageTop}>
+        <Container className="max-w-narrow">
+          <p className="type-body">Loading article…</p>
+        </Container>
+      </Section>
+    );
+  }
   if (!article) {
     return (
       <Section variant="light" className={tw.pageTop}>
         <Container className="max-w-narrow">
           <h1 className="type-section-title">Article not found</h1>
           <p className="my-4 type-body">
-            The insight you requested could not be found.
+            {error || 'The insight you requested could not be found.'}
           </p>
           <Link to="/insights">
             <Button variant="primary" leftIcon={<ArrowLeft size={15} />}>

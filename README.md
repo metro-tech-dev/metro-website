@@ -8,7 +8,7 @@ React + TypeScript web application for **Metro Finance Limited**, styled with Ta
 - **Bundler**: Vite 6 with vendor chunk splitting
 - **Routing**: React Router v7 (`/`, `/insights`, `/insights/:slug`)
 - **Styling**: Tailwind CSS 3 with design tokens in `tailwind.config.ts` and global directives in `src/styles/global.css`
-- **Icons**: Lucide React + custom brand vector components
+- **Icons**: Phosphor React + custom brand vector components
 - **Quality**: ESLint (flat config), Prettier, strict TypeScript checks
 
 ## Project Structure
@@ -29,6 +29,26 @@ src/
 ├── styles/           # Tailwind directives and minimal global styles
 └── types/            # Shared TypeScript interfaces
 ```
+
+## Admin portal setup
+
+The admin portal and contact inbox use Supabase. To enable them:
+
+1. Create a Supabase project and copy its project URL and publishable (anon) key.
+2. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in a local `.env` file using `.env.example` as a template. Never put a service-role key in the frontend.
+3. Apply `supabase/migrations/20261214010000_admin_portal.sql` to the project.
+4. Invite or create the administrator in Supabase Auth, then insert that Auth user's UUID into `public.admin_users` using the Supabase SQL editor:
+
+   ```sql
+   insert into public.admin_users (user_id)
+   values ('AUTH_USER_UUID');
+   ```
+
+5. Start the app and visit `/admin/login`. The dashboard at `/admin` includes blog article management and contact-form responses.
+
+The migration enables row-level security for articles and contact submissions. Published articles are public; article management and contact response access require an administrator account. Article cover images are currently entered as URLs rather than uploaded to Supabase Storage.
+
+For local UI previews only, the Vite development server also provides a demo sign-in: `demo@metro.test` / `MetroDemo2026!`. It loads sample content, stores changes only in the current browser session, and is excluded from production builds.
 
 ## Available Scripts
 

@@ -1,5 +1,5 @@
 import type { FC, SelectHTMLAttributes } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { CaretDown } from '@/components/ui/icons';
 const tw={
   "field":"[display:flex] [flex-direction:column] [gap:var(--space-2)] [width:100%]",
   "label":"[display:flex] [align-items:center] [justify-content:space-between] [font-size:var(--text-xs)] [font-weight:var(--font-weight-semibold)] [color:var(--color-text-primary)]",
@@ -43,6 +43,6 @@ export const Select: FC<SelectProps> = ({
         </option>
       ))}
     </select>
-    <ChevronDown className={tw.selectChevron} size={16} aria-hidden="true" />
+    <CaretDown className={tw.selectChevron} size={16} aria-hidden="true" />
   </div>
 );

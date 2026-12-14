@@ -1,43 +1,49 @@
 import type { FC } from 'react';
-import { ArrowRight } from 'lucide-react';
-import { Button } from '@/components/ui';
+import { ArrowDown } from '@/components/ui/icons';
 import { Container } from '@/components/layout';
+import { useReveal } from '@/hooks/useReveal';
 
-export const HeroSection: FC<{ onScheduleCall: () => void }> = ({ onScheduleCall }) => (
-  <section className="relative flex min-h-[100svh] items-end overflow-hidden bg-secondary pb-24 pt-28 text-inverse sm:pb-28 lg:pb-32">
-    <img
-      src="/images/Hero.png"
-      alt="Commercial vehicles prepared for fleet operations"
-      className="absolute inset-0 h-full w-full object-cover object-center"
-    />
-    <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/40 to-black/30" />
-    <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-black/15" />
-    <Container className="relative z-base w-full">
-      <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:gap-16">
-        <div>
-          <p className="type-eyebrow text-[0.6875rem] font-medium text-white/90">
-            Growth advisory &amp; capital solutions
-          </p>
-          <h1 className="mt-5 max-w-[560px] font-display text-[1.875rem] font-medium uppercase leading-[1.2] tracking-tight sm:text-[2.25rem] lg:text-[2.5rem]">
-            Clarity to grow.
-            <br />
-            Structure to execute.
+export const HeroSection: FC = () => {
+  const reveal = useReveal<HTMLDivElement>();
+
+  return (
+    <section className="group relative flex min-h-[100svh] items-end overflow-hidden bg-secondary pb-28 pt-28 text-inverse sm:pb-32">
+      <img
+        src="/images/hero-1.png"
+        alt="Commercial vehicles prepared for fleet operations"
+        className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-[1400ms] ease-out motion-safe:group-hover:scale-[1.02]"
+      />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-black/25 to-black/20" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-black/10" />
+      <Container className="relative z-base w-full">
+        <div
+          ref={reveal.ref}
+          className={`motion-safe:transition-[opacity,transform,filter] motion-safe:duration-1000 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            reveal.visible ? 'translate-y-0 opacity-100 blur-0' : 'translate-y-8 opacity-0 blur-sm'
+          }`}
+        >
+          <h1
+            aria-label="Clarity to grow. Structure to execute."
+            className="max-w-[1040px] font-display text-[clamp(2rem,8vw,3rem)] font-medium uppercase leading-[0.98] tracking-[-0.045em] sm:text-[clamp(3.5rem,6.1vw,5rem)]"
+          >
+            <span className="block">Clarity to grow.</span>
+            <span className="mt-1 block text-white/60">Structure to execute.</span>
           </h1>
         </div>
-        <div className="max-w-[430px] lg:justify-self-end">
-          <p className="type-body text-white/90 sm:text-sm">
-            We help growth-stage businesses make better decisions, prepare for investment, and
-            execute with confidence.
-          </p>
-          <Button
-            className="mt-7 h-11 rounded-none bg-primary px-4 text-sm text-white transition-colors duration-200 hover:bg-primary-dark"
-            rightIcon={<ArrowRight size={15} />}
-            onClick={onScheduleCall}
-          >
-            Talk to Metro
-          </Button>
-        </div>
-      </div>
-    </Container>
-  </section>
-);
+      </Container>
+      <a
+        href="#trusted-by"
+        className="group/scroll absolute bottom-7 right-5 z-base inline-flex flex-col items-center gap-2 text-xs font-medium text-white transition-colors hover:text-white/75 sm:bottom-10 sm:right-10"
+      >
+        <span className="grid h-9 w-9 place-items-center rounded-full border border-white/80">
+          <ArrowDown
+            size={17}
+            className="motion-safe:animate-bounce"
+            aria-hidden="true"
+          />
+        </span>
+        <span>Scroll down</span>
+      </a>
+    </section>
+  );
+};

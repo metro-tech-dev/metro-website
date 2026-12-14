@@ -1,6 +1,6 @@
 import type { FC } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight } from '@/components/ui/icons';
 import { PRIMARY_NAV_ITEMS } from '@/config/navigation';
 import { useScrolled } from '@/hooks/useScrolled';
 
@@ -14,7 +14,7 @@ export const Navbar: FC<NavbarProps> = ({ onScheduleCall }) => {
   const solidBackground = scrolled || pathname !== '/';
 
   const linkClassName =
-    'group relative py-2 text-xs font-semibold text-white/90 transition-colors duration-200 hover:text-white focus-visible:text-white';
+    'group relative py-2 text-sm font-semibold text-white/90 transition-colors duration-200 hover:text-white focus-visible:text-white';
 
   return (
     <header

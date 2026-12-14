@@ -1,7 +1,7 @@
 import { useState, type FC } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
-import { INSIGHT_ARTICLES } from '@/data/homeData';
+import { ArrowRight } from '@/components/ui/icons';
+import { useInsights } from '@/hooks/useInsights';
 import { Accordion, Badge, type AccordionEntry } from '@/components/ui';
 import { Breadcrumbs, Container, Section, SectionHeader } from '@/components/layout';
 const tw={
@@ -43,13 +43,14 @@ const ADVISORY_FAQS: AccordionEntry[] = [
 ];
 
 export const InsightsPage: FC = () => {
-  const categories = ['All', ...Array.from(new Set(INSIGHT_ARTICLES.map((a) => a.category)))];
+  const { articles, loading, error, refresh } = useInsights();
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const categories = ['All', ...Array.from(new Set(articles.map((article) => article.category)))];
 
   const visibleArticles =
     selectedCategory === 'All'
-      ? INSIGHT_ARTICLES
-      : INSIGHT_ARTICLES.filter((article) => article.category === selectedCategory);
+      ? articles
+      : articles.filter((article) => article.category === selectedCategory);
 
   return (
     <>
@@ -70,6 +71,15 @@ export const InsightsPage: FC = () => {
             </p>
           </div>
 
+          {error && (
+            <div role="alert" className="mb-6 rounded-md bg-danger-bg p-4 text-sm text-danger">
+              <p>{error}</p>
+              <button type="button" onClick={() => void refresh()} className="mt-2 font-semibold underline">
+                Try again
+              </button>
+            </div>
+          )}
+
           <div className={tw.filters} role="group" aria-label="Filter insights by category">
             {categories.map((category) => (
               <button
@@ -85,6 +95,10 @@ export const InsightsPage: FC = () => {
             ))}
           </div>
 
+          {loading && <p className="mb-6 type-body">Loading published insights…</p>}
+          {!loading && !error && visibleArticles.length === 0 && (
+            <p className="mb-6 type-body">No published insights found in this category.</p>
+          )}
           <div className={tw.grid}>
             {visibleArticles.map((article) => (
               <article key={article.slug} className={tw.card}>

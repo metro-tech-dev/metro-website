@@ -1,21 +1,45 @@
-import type { FC, FormEvent } from 'react';
-import { ArrowRight, ChevronDown } from 'lucide-react';
+import { useState, type FC, type FormEvent } from 'react';
+import { ArrowRight, CaretDown, CheckCircle, Info } from '@/components/ui/icons';
 import { Container } from '@/components/layout';
+import { isSupabaseConfigured, requireSupabase } from '@/lib/supabase';
 
 const fieldClass =
   'mt-1 h-10 w-full rounded-sm border border-border bg-white px-3 text-xs text-foreground placeholder:text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20';
 
 export const ContactSection: FC = () => {
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState('');
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const subject = encodeURIComponent('Metro Finance enquiry');
-    const message = encodeURIComponent(
-      Array.from(formData.entries())
-        .map(([key, value]) => `${key}: ${value}`)
-        .join('\n'),
-    );
-    window.location.href = `mailto:info@metrofinancial.co?subject=${subject}&body=${message}`;
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    setSubmitting(true);
+    setSubmitted(false);
+    setError('');
+
+    try {
+      const { error: submissionError } = await requireSupabase()
+        .from('contact_submissions')
+        .insert({
+          full_name: String(formData.get('Full name') ?? '').trim(),
+          role: String(formData.get('Role') ?? '').trim(),
+          company: String(formData.get('Company') ?? '').trim(),
+          location: String(formData.get('Location') ?? ''),
+          email: String(formData.get('Email') ?? '').trim(),
+          phone: String(formData.get('Phone number') ?? '').trim(),
+          service: String(formData.get('Service') ?? ''),
+          message: String(formData.get('Message') ?? '').trim(),
+        });
+      if (submissionError) throw submissionError;
+      form.reset();
+      setSubmitted(true);
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : 'Unable to send your enquiry.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -57,7 +81,7 @@ export const ContactSection: FC = () => {
                     <option>Abuja</option>
                     <option>Other</option>
                   </select>
-                  <ChevronDown size={15} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted" />
+                  <CaretDown size={15} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted" />
                 </span>
               </label>
               <label className="text-xs font-medium">
@@ -76,11 +100,11 @@ export const ContactSection: FC = () => {
                       Select an option
                     </option>
                     <option>Growth advisory</option>
-                    <option>Capital solutions</option>
+                    <option>Capital and Funding solutions</option>
                     <option>Digital advisory</option>
                     <option>Other</option>
                   </select>
-                  <ChevronDown size={15} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted" />
+                  <CaretDown size={15} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted" />
                 </span>
               </label>
               <label className="text-xs font-medium sm:col-span-2">
@@ -93,11 +117,27 @@ export const ContactSection: FC = () => {
                 />
               </label>
             </div>
+            {submitted && (
+              <p role="status" className="mt-4 flex items-center gap-2 text-sm text-success-text">
+                <CheckCircle size={19} /> Thank you. Your enquiry has been received.
+              </p>
+            )}
+            {error && (
+              <p role="alert" className="mt-4 flex items-start gap-2 text-sm text-danger">
+                <Info size={19} className="mt-0.5 shrink-0" /> {error}
+              </p>
+            )}
+            {!isSupabaseConfigured && (
+              <p className="mt-4 text-xs text-secondaryText">
+                Enquiries are temporarily unavailable because the contact service has not been configured.
+              </p>
+            )}
             <button
               type="submit"
-              className="mt-5 flex w-full items-center justify-between bg-secondary px-4 py-3 text-xs font-semibold text-white transition-colors hover:bg-primary"
+              disabled={submitting || !isSupabaseConfigured}
+              className="mt-5 flex w-full items-center justify-between bg-secondary px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary disabled:cursor-not-allowed disabled:opacity-60"
             >
-              Send enquiry <ArrowRight size={16} />
+              {submitting ? 'Sending enquiry…' : 'Send enquiry'} <ArrowRight size={18} />
             </button>
           </form>
         </div>

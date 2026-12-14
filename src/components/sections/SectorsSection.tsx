@@ -1,50 +1,81 @@
 import type { FC } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight } from '@/components/ui/icons';
 import { SECTORS } from '@/data/homeData';
 import { Container, Section } from '@/components/layout';
+import { useReveal } from '@/hooks/useReveal';
 
-export const SectorsSection: FC<{ onScheduleCall: () => void }> = () => (
-  <Section id="sectors" variant="white" className="py-16 md:py-20 lg:py-24">
-    <Container>
-      <div className="mb-9 grid gap-5 md:grid-cols-2 md:items-end lg:mb-12">
-        <div>
-          <p className="type-eyebrow mb-4 text-muted">Priority sectors</p>
-          <h2 className="font-display text-2xl font-medium leading-tight tracking-tight sm:text-3xl">
-            Built for businesses
-            <br className="hidden sm:block" /> in motion.
-          </h2>
-        </div>
-        <div className="md:justify-self-end md:max-w-[430px]">
-          <p className="text-xs leading-relaxed text-secondaryText sm:text-sm">
-            We work with growth-stage and frontier businesses in the real economy and with investors
-            who want better access to credible businesses and projects.
-          </p>
-          <a
-            href="#contact"
-            className="mt-4 inline-flex items-center gap-2 bg-primary px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-primary-dark"
-          >
-            Talk to Metro <ArrowRight size={14} />
-          </a>
-        </div>
-      </div>
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {SECTORS.map((sector, index) => (
-          <article key={sector.id} className="min-w-0">
-            <div className="overflow-hidden">
-              <img
-                src={sector.image}
-                alt={sector.imageAlt}
-                className="aspect-[1.15/1] w-full object-cover transition-transform duration-slow hover:scale-[1.03]"
+export const SectorsSection: FC = () => {
+  const headingReveal = useReveal<HTMLDivElement>();
+  const sectorsReveal = useReveal<HTMLDivElement>();
+
+  return (
+    <Section id="sectors" variant="white" className="py-16 md:py-20 lg:py-24">
+      <Container>
+        <div
+          ref={headingReveal.ref}
+          className={`mb-9 grid gap-5 md:grid-cols-2 md:items-start lg:mb-16 motion-safe:transition-[opacity,transform,filter] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            headingReveal.visible ? 'opacity-100 blur-0' : 'translate-y-5 opacity-0 blur-sm'
+          }`}
+        >
+          <div>
+            <p className="type-eyebrow mb-4 text-sm text-muted">Priority sectors</p>
+            <h2 className="font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
+              Built for businesses
+              <br className="hidden sm:block" /> in motion.
+            </h2>
+          </div>
+          <div className="md:justify-self-end md:pt-10 md:max-w-[430px]">
+            <p className="text-base leading-relaxed text-secondaryText">
+              We work with growth-stage and frontier businesses in the real economy, and with
+              investors who want better access to credible businesses and projects. Our four focus
+              sectors form LEAF.
+            </p>
+            <a
+              href="#contact"
+              className="group mt-5 inline-flex items-center gap-2 bg-primary px-4 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-primary-dark focus-visible:bg-primary-dark"
+            >
+              Let's connect
+              <ArrowRight
+                size={18}
+                className="transition-transform duration-200 group-hover:translate-x-1"
               />
-            </div>
-            <span className="mt-4 inline-flex h-5 min-w-5 items-center justify-center bg-surface-badge px-1 text-[10px] font-semibold text-muted">
-              {['L', 'E', 'A', 'F'][index]}
-            </span>
-            <h3 className="mt-2 text-sm font-semibold text-foreground">{sector.title}</h3>
-            <p className="mt-2 text-xs leading-relaxed text-secondaryText">{sector.description}</p>
-          </article>
-        ))}
-      </div>
-    </Container>
-  </Section>
-);
+            </a>
+          </div>
+        </div>
+        <div
+          ref={sectorsReveal.ref}
+          className="grid gap-x-3 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-2"
+        >
+          {SECTORS.map((sector, index) => (
+            <article
+              key={sector.id}
+              style={{ transitionDelay: `${index * 100}ms` }}
+              className={`group min-w-0 motion-safe:transition-[opacity,transform,filter] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                sectorsReveal.visible
+                  ? 'translate-y-0 opacity-100 blur-0'
+                  : 'translate-y-6 opacity-0 blur-sm'
+              }`}
+            >
+              <div className="overflow-hidden rounded-[3px]">
+                <img
+                  src={sector.image}
+                  alt={sector.imageAlt}
+                  className="aspect-[1.2/1] w-full object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-105"
+                />
+              </div>
+              <span className="mt-5 inline-flex h-7 min-w-7 items-center justify-center rounded-[2px] bg-[#897f7d] px-2 text-base font-bold text-white">
+                {['L', 'E', 'A', 'F'][index]}
+              </span>
+              <h3 className="mt-3 text-lg font-semibold leading-snug text-foreground">
+                {sector.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-secondaryText">
+                {sector.description}
+              </p>
+            </article>
+          ))}
+        </div>
+      </Container>
+    </Section>
+  );
+};

@@ -1,102 +1,129 @@
 import type { FC } from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight, ChatCircle } from '@/components/ui/icons';
 import { FOOTER_COMPANY_LINKS } from '@/config/navigation';
 import { Container } from './Container';
+import { useReveal } from '@/hooks/useReveal';
 
-export const Footer: FC = () => (
-  <footer className="relative overflow-hidden bg-[#101111] px-0 pb-5 pt-12 text-white sm:pt-14">
-    <Container className="relative z-base">
-      <div className="grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-[1.3fr_0.7fr_0.8fr]">
-        <div className="col-span-2 lg:col-span-1">
-          <Link to="/" className="mb-5 inline-flex" aria-label="Metro Finance home">
-            <img src="/favicon.svg" />
-          </Link>
-          <h2 className="font-display text-lg font-semibold">Ready to grow with Metro?</h2>
-          <p className="mt-4 max-w-sm text-xs leading-relaxed text-white/55">
-            Metro financial partners is an emerging corporate advisory and capital solutions firm.
-          </p>
-          <a
-            href="#contact"
-            className="mt-5 flex items-center justify-between bg-primary px-3 py-3 text-xs font-semibold text-white hover:bg-primary-dark sm:inline-flex sm:justify-start"
-          >
-            Talk to Metro <span className="ml-2" aria-hidden="true">→</span>
-          </a>
+export const Footer: FC = () => {
+  const reveal = useReveal<HTMLDivElement>();
+
+  return (
+    <footer className="relative overflow-hidden bg-[#101111] px-0 pb-0 pt-16 text-white sm:pt-20">
+      <div
+        ref={reveal.ref}
+        className={`motion-safe:transition-[opacity,transform,filter] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          reveal.visible ? 'translate-y-0 opacity-100 blur-0' : 'translate-y-6 opacity-0 blur-sm'
+        }`}
+      >
+        <Container className="relative z-base">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-12 lg:grid-cols-[1.5fr_0.4fr_0.8fr] lg:gap-x-16">
+          <div className="col-span-2 lg:col-span-1">
+            <Link to="/" className="mb-6 inline-flex" aria-label="Metro Finance home">
+              <img src="/favicon.svg" alt="" width={42} height={40} />
+            </Link>
+            <h2 className="font-display text-xl font-semibold">Ready to grow with Metro?</h2>
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/55">
+              Metro financial partners is an emerging corporate advisory and capital solutions firm.
+            </p>
+            <Link
+              to="/#contact"
+              className="group mt-5 inline-flex items-center gap-2 bg-primary px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-dark"
+            >
+              Let&apos;s connect
+              <ArrowRight
+                size={17}
+                className="transition-transform duration-200 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
+          <div>
+            <p className="mb-4 text-sm font-medium text-white/40">Company</p>
+            <nav className="flex flex-col gap-4" aria-label="Footer company links">
+              {FOOTER_COMPANY_LINKS.map((item) =>
+                item.isRoute ? (
+                  <Link
+                    key={item.label}
+                    to={item.href}
+                    className="w-fit text-sm text-white/85 transition-colors hover:text-primary"
+                  >
+                    {item.label}
+                  </Link>
+                ) : (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    className="w-fit text-sm text-white/85 transition-colors hover:text-primary"
+                  >
+                    {item.label}
+                  </a>
+                ),
+              )}
+            </nav>
+          </div>
+          <div>
+            <p className="mb-4 text-sm font-medium text-white/40">Contact us</p>
+            <address className="not-italic text-sm leading-relaxed text-white/85">
+              <a href="tel:+2348104771315" className="transition-colors hover:text-primary">
+                +234 810 477 1315
+              </a>
+              <br />
+              <a href="mailto:info@metrofinancial.co" className="transition-colors hover:text-primary">
+                info@metrofinancial.co
+              </a>
+              <br />
+              Block 94, Plot 5, The Providence Street, Lekki Phase 1
+            </address>
+          </div>
         </div>
-        <div>
-          <p className="mb-4 text-xs font-medium text-white/45">
-            Company
+        <div className="mt-20 flex flex-col gap-8 pb-16 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-[470px] text-sm leading-relaxed text-white/55">
+            Disclaimer: All information provided on this website is for general informational
+            purposes only and does not constitute financial, investment, legal, or professional
+            advice. Engagements are subject to applicable terms and conditions.
           </p>
-          <nav className="flex flex-col gap-3">
-            {FOOTER_COMPANY_LINKS.map((item) =>
-              item.isRoute ? (
-                <Link
-                  key={item.label}
-                  to={item.href}
-                  className="text-xs text-white/75 hover:text-primary"
-                >
-                  {item.label}
-                </Link>
-              ) : (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  className="text-xs text-white/75 hover:text-primary"
-                >
-                  {item.label}
-                </a>
-              ),
-            )}
-          </nav>
-        </div>
-        <div>
-          <p className="mb-4 text-xs font-medium text-white/45">
-            Contact us
-          </p>
-          <address className="not-italic text-xs leading-relaxed text-white/75">
-            <a href="tel:+2348104771315" className="hover:text-primary">
-              +234 810 477 1315
+          <div className="flex shrink-0 items-center gap-6">
+            <a
+              href="https://www.linkedin.com"
+              aria-label="LinkedIn"
+              className="text-white transition-transform duration-200 hover:-translate-y-1 hover:text-primary"
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[26px] w-[26px] fill-current">
+                <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0Z" />
+              </svg>
             </a>
-            <br />
-            <a href="mailto:info@metrofinancial.co" className="hover:text-primary">
-              info@metrofinancial.co
+            <a
+              href="https://www.whatsapp.com"
+              aria-label="WhatsApp"
+              className="text-white transition-transform duration-200 hover:-translate-y-1 hover:text-primary"
+            >
+              <ChatCircle size={26} />
             </a>
-            <br />
-            Block 94, Plot 5, The Providence Street, Lekki Phase 1
-          </address>
-          <div className="mt-5 flex gap-3">
-            <a href="https://www.linkedin.com" aria-label="LinkedIn" className="grid h-6 w-6 place-items-center rounded-full border border-white/40 text-[9px] font-bold text-white/75 hover:text-primary">
-              in
-            </a>
-            <a href="https://www.instagram.com" aria-label="Instagram" className="grid h-6 w-6 place-items-center rounded-full border border-white/40 text-[9px] font-bold text-white/75 hover:text-primary">
-              ig
-            </a>
-            <a href="https://www.twitter.com" aria-label="Twitter" className="grid h-6 w-6 place-items-center rounded-full border border-white/40 text-[9px] font-bold text-white/75 hover:text-primary">
-              x
+            <a
+              href="https://www.instagram.com"
+              aria-label="Instagram"
+              className="text-white transition-transform duration-200 hover:-translate-y-1 hover:text-primary"
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[26px] w-[26px] fill-none stroke-current stroke-2">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="18" cy="6" r="0.8" className="fill-current stroke-none" />
+              </svg>
             </a>
           </div>
         </div>
+        </Container>
       </div>
-      <div className="mt-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-3xl text-[9px] leading-relaxed text-white/40">
-          Disclaimer: All information provided on this website is for general informational purposes
-          only and does not constitute financial, investment, legal, or professional advice.
-          Engagements are subject to applicable terms and conditions.
-        </p>
-        <div className="flex shrink-0 gap-4">
-          <a href="https://www.linkedin.com" aria-label="LinkedIn" className="grid h-7 w-7 place-items-center rounded-sm bg-white text-xs font-bold text-[#101111]">in</a>
-          <a href="https://www.whatsapp.com" aria-label="WhatsApp" className="grid h-7 w-7 place-items-center rounded-full border border-white text-xs font-bold text-white">w</a>
-          <a href="https://www.instagram.com" aria-label="Instagram" className="grid h-7 w-7 place-items-center rounded-md border border-white text-xs font-bold text-white">◎</a>
-        </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-16 left-0 select-none whitespace-nowrap font-display text-[clamp(7rem,24vw,22rem)] font-bold leading-[0.7] tracking-tighter text-transparent opacity-20 [-webkit-text-stroke:1px_#545a57]"
+      >
+        metro
       </div>
-    </Container>
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute -bottom-16 left-0 select-none whitespace-nowrap font-display text-[clamp(7rem,24vw,22rem)] font-bold leading-[0.7] tracking-tighter text-transparent opacity-20 [-webkit-text-stroke:1px_#545a57]"
-    >
-      metro
-    </div>
-    <p className="relative z-base mt-20 bg-[#292929] px-4 py-4 text-center text-[9px] text-white/45">
-      © {new Date().getFullYear()} Metro Financial Partners. All rights reserved.
-    </p>
-  </footer>
-);
+      <p className="relative z-base mt-16 bg-[#292929] px-4 py-5 text-center text-xs text-white/45">
+        © {new Date().getFullYear()} Metro Financial Partners. All rights reserved.
+      </p>
+    </footer>
+  );
+};
