@@ -80,10 +80,6 @@ export const InsightsPage: FC = () => {
                     className="h-full w-full object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-105"
                     loading="lazy"
                   />
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-secondary/30 mix-blend-multiply transition-opacity duration-300 group-hover:opacity-0 group-focus-within:opacity-0"
-                  />
                 </Link>
                 <div className="flex flex-1 flex-col justify-between gap-6 p-5 sm:p-6">
                   <div>

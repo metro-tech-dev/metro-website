@@ -54,10 +54,6 @@ export const InsightsSection: FC = () => {
                   alt={article.imageAlt}
                   className="aspect-[16/9] w-full object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-105"
                 />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-secondary/30 mix-blend-multiply transition-opacity duration-300 group-hover:opacity-0 group-focus-within:opacity-0"
-                />
               </Link>
               <div className="flex flex-1 flex-col pt-10">
                 <p className="text-[11px] text-muted">
