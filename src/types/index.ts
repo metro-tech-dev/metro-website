@@ -55,6 +55,7 @@ export interface TeamMember {
   bio: string;
   image: string;
   imageAlt: string;
+  linkedinUrl?: string;
 }
 
 export interface InsightArticle {
