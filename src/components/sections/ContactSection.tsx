@@ -18,6 +18,7 @@ export const ContactSection: FC = () => {
   const [statesLoading, setStatesLoading] = useState(true);
   const [statesError, setStatesError] = useState('');
   const [retryStates, setRetryStates] = useState(0);
+  const [locationValue, setLocationValue] = useState('');
 
   useEffect(() => {
     const controller = new AbortController();
@@ -48,7 +49,9 @@ export const ContactSection: FC = () => {
     setError('');
 
     try {
-      const location = String(formData.get('Location') ?? '').trim();
+      const selectedLocation = String(formData.get('Location') ?? '').trim();
+      const otherLocation = String(formData.get('Other location') ?? '').trim();
+      const location = selectedLocation === 'Other' ? otherLocation : selectedLocation;
       const service = String(formData.get('Service') ?? '').trim();
       if (!location) throw new Error('Please select your location.');
       if (!service) throw new Error('Please select the service you need.');
@@ -65,6 +68,7 @@ export const ContactSection: FC = () => {
       };
       await createContactSubmission(submission);
       form.reset();
+      setLocationValue('');
       setSubmitted(true);
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Unable to send your enquiry.');
@@ -106,12 +110,25 @@ export const ContactSection: FC = () => {
                 <Dropdown
                   name="Location"
                   aria-label="Location"
-                  defaultValue=""
+                  value={locationValue}
+                  onChange={setLocationValue}
                   required
                   disabled={statesLoading || states.length === 0}
                   placeholder={statesLoading ? 'Loading states…' : 'Select your state'}
-                  options={states.map((state) => ({ value: state, label: state }))}
+                  options={[
+                    ...states.map((state) => ({ value: state, label: state })),
+                    { value: 'Other', label: 'Other' },
+                  ]}
                 />
+                {locationValue === 'Other' && (
+                  <input
+                    className={fieldClass}
+                    name="Other location"
+                    placeholder="Enter your country or location"
+                    autoComplete="country-name"
+                    required
+                  />
+                )}
                 {statesError && (
                   <span className="mt-2 flex items-start gap-2 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] leading-relaxed text-amber-900" role="status">
                     <Info size={14} className="mt-0.5 shrink-0" />
