@@ -1,12 +1,15 @@
 import { useEffect, useId, type FC, type ReactNode } from 'react';
 import { Cross } from '@/components/ui/icons';
 import { useBodyScrollLock } from '@/hooks/useBodyScrollLock';
-const tw={
-  "backdrop":"[position:fixed] [inset:0] [z-index:var(--z-modal)] [display:flex] [align-items:center] [justify-content:center] [padding:var(--space-4)] [background-color:var(--overlay-modal)] [backdrop-filter:blur(4px)] animate-fade-in",
-  "dialog":"[position:relative] [width:100%] [max-width:580px] [max-height:90vh] [overflow-y:auto] [background-color:var(--color-surface-elevated)] [border-radius:var(--radius-md)] [padding:var(--space-6)] [box-shadow:var(--shadow-lg)] animate-slide-up md:[padding:var(--space-8)]",
-  "header":"[display:flex] [align-items:flex-start] [justify-content:space-between] [gap:var(--space-4)] [margin-bottom:var(--space-6)]",
-  "subtitle":"[margin-top:var(--space-1)] [color:var(--color-text-secondary)]",
-  "closeButton":"[display:inline-flex] [align-items:center] [justify-content:center] [width:36px] [height:36px] [border-radius:var(--radius-sm)] [color:var(--color-text-secondary)] [transition:background-color_var(--duration-fast)_var(--ease-standard)] hover:[background-color:var(--color-surface)] hover:[color:var(--color-text-primary)]",
+const tw = {
+  backdrop:
+    'fixed inset-0 z-modal flex items-center justify-center p-4 bg-secondary/75 backdrop-blur-md motion-safe:animate-fade-in',
+  dialog:
+    'relative w-full max-w-[560px] max-h-[90vh] overflow-y-auto rounded-xl border border-white/10 bg-white p-6 shadow-modal motion-safe:animate-enter-up sm:p-8',
+  header: 'mb-6 flex items-start justify-between gap-4',
+  subtitle: 'mt-2 max-w-md text-sm leading-relaxed text-secondaryText',
+  closeButton:
+    'grid h-10 w-10 shrink-0 place-items-center rounded-full border border-border bg-surface text-secondaryText transition-colors hover:border-secondary/30 hover:bg-secondary hover:text-white',
 } as const;
 interface ModalProps {
   open: boolean;

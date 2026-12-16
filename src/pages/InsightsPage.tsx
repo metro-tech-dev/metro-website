@@ -2,45 +2,8 @@ import { useState, type FC } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from '@/components/ui/icons';
 import { useInsights } from '@/hooks/useInsights';
-import { Accordion, Badge, type AccordionEntry } from '@/components/ui';
-import { Breadcrumbs, Container, Section, SectionHeader } from '@/components/layout';
-const tw={
-  "pageTop":"[padding-top:calc(var(--header-height)_+_var(--space-12))]",
-  "intro":"[max-width:640px] [margin-bottom:var(--space-8)]",
-  "introTitle":"[margin-top:var(--space-3)] [margin-bottom:var(--space-4)]",
-  "introCopy":"[color:var(--color-text-secondary)]",
-  "filters":"[display:flex] [flex-wrap:wrap] [gap:var(--space-2)] [margin-bottom:var(--space-10)]",
-  "filterButton":"[padding:var(--space-2)_var(--space-4)] [border-radius:var(--radius-sm)] [font-size:var(--text-xs)] [font-weight:var(--font-weight-semibold)] [border:var(--border-width-thin)_solid_var(--color-border)] [background-color:var(--color-surface-elevated)] [color:var(--color-text-secondary)] [transition:background-color_var(--duration-fast)_var(--ease-standard),_color_var(--duration-fast)_var(--ease-standard),_border-color_var(--duration-fast)_var(--ease-standard)] hover:[border-color:var(--color-text-primary)] hover:[color:var(--color-text-primary)]",
-  "filterActive":"[background-color:var(--color-secondary)] [border-color:var(--color-secondary)] [color:var(--color-text-inverse)]",
-  "grid":"[display:grid] [grid-template-columns:1fr] [gap:var(--grid-gap)] md:[grid-template-columns:repeat(3,_minmax(0,_1fr))]",
-  "card":"group [display:flex] [flex-direction:column] [background-color:var(--color-surface)] [border-radius:var(--radius-xs)] [overflow:hidden]",
-  "imageWrap":"[aspect-ratio:16_/_10] [overflow:hidden] [background-color:#d7e4e2]",
-  "image":"[width:100%] [height:100%] [object-fit:cover] [filter:saturate(0.45)_contrast(1.04)] [transition:transform_var(--duration-slow)_var(--ease-standard)] group-hover:[transform:scale(1.04)]",
-  "body":"[display:flex] [flex-direction:column] [justify-content:space-between] [flex:1] [gap:var(--space-5)] [padding:var(--space-6)]",
-  "excerpt":"[margin-top:var(--space-3)] [color:var(--color-text-secondary)]",
-  "readMore":"[display:inline-flex] [align-items:center] [gap:var(--space-2)] [font-size:var(--text-xs)] [font-weight:var(--font-weight-semibold)] [color:var(--color-text-primary)] hover:[color:var(--color-primary-hover)]",
-  "faqWrap":"[max-width:760px]",
-} as const;
-const ADVISORY_FAQS: AccordionEntry[] = [
-  {
-    id: 'mandate-size',
-    title: 'What transaction sizes does Metro Finance Limited advise on?',
-    content:
-      'We typically structure debt, asset-backed, and growth equity mandates ranging from ₦250 million to ₦10 billion for operating companies with proven commercial traction.',
-  },
-  {
-    id: 'timeline',
-    title: 'How long does a typical capital structuring engagement take?',
-    content:
-      'Initial financial readiness and lender structuring usually take 3 to 4 weeks, with full facility close spanning 8 to 14 weeks depending on collateral complexity and diligence scope.',
-  },
-  {
-    id: 'sectors',
-    title: 'Do you work with businesses outside logistics, energy, and agriculture?',
-    content:
-      'While our deepest sector specialization lies in real-sector value chains, we selectively partner with high-margin manufacturing, healthcare, and industrial service operators.',
-  },
-];
+import { Badge } from '@/components/ui';
+import { Breadcrumbs, Container, Section } from '@/components/layout';
 
 export const InsightsPage: FC = () => {
   const { articles, loading, error, refresh } = useInsights();
@@ -54,20 +17,18 @@ export const InsightsPage: FC = () => {
 
   return (
     <>
-      <Section variant="light" className={tw.pageTop}>
+      <Section variant="light" className="pt-[108px] sm:pt-[116px] lg:pt-[136px]">
         <Container>
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Insights' }]} />
 
-          <div className={tw.intro}>
-            <span className="type-eyebrow text-muted">
-              Insights &amp; Research
-            </span>
-            <h1 className={`type-section-title ${tw.introTitle}`}>
-              Practical thinking on growth and capital.
+          <div className="mb-10 max-w-3xl sm:mb-14">
+            <p className="type-eyebrow text-primary-text">Insights &amp; research</p>
+            <h1 className="mt-3 font-display text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
+              Ideas for your next stage of growth.
             </h1>
-            <p className={`type-body-lg ${tw.introCopy}`}>
-              Perspectives from our advisory and credit structuring teams on navigating real-sector
-              expansion, asset financing, and institutional readiness.
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-secondaryText sm:text-lg">
+              Browse perspectives from our advisory team on building resilient businesses, raising
+              capital, and making confident growth decisions.
             </p>
           </div>
 
@@ -80,13 +41,15 @@ export const InsightsPage: FC = () => {
             </div>
           )}
 
-          <div className={tw.filters} role="group" aria-label="Filter insights by category">
+          <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter insights by category">
             {categories.map((category) => (
               <button
                 key={category}
                 type="button"
-                className={`${tw.filterButton} ${
-                  selectedCategory === category ? tw.filterActive : ''
+                className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
+                  selectedCategory === category
+                    ? 'border-secondary bg-secondary text-white'
+                    : 'border-border bg-white text-secondaryText hover:border-secondary hover:text-secondary'
                 }`}
                 onClick={() => setSelectedCategory(category)}
               >
@@ -95,45 +58,62 @@ export const InsightsPage: FC = () => {
             ))}
           </div>
 
-          {loading && <p className="mb-6 type-body">Loading published insights…</p>}
+          {loading && <p className="mb-6 text-sm text-secondaryText">Loading published insights…</p>}
           {!loading && !error && visibleArticles.length === 0 && (
-            <p className="mb-6 type-body">No published insights found in this category.</p>
+            <p className="mb-6 text-sm text-secondaryText">
+              No published articles found in this category.
+            </p>
           )}
-          <div className={tw.grid}>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
             {visibleArticles.map((article) => (
-              <article key={article.slug} className={tw.card}>
-                <Link to={`/insights/${article.slug}`} className={tw.imageWrap}>
+              <article
+                key={article.slug}
+                className="group flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-white shadow-sm transition-shadow duration-300 hover:shadow-lg"
+              >
+                <Link
+                  to={`/insights/${article.slug}`}
+                  className="block aspect-[16/10] overflow-hidden bg-surface"
+                >
                   <img
                     src={article.image}
                     alt={article.imageAlt}
-                    className={tw.image}
+                    className="h-full w-full object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-105"
                     loading="lazy"
                   />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-secondary/30 mix-blend-multiply transition-opacity duration-300 group-hover:opacity-0 group-focus-within:opacity-0"
+                  />
                 </Link>
-                <div className={tw.body}>
+                <div className="flex flex-1 flex-col justify-between gap-6 p-5 sm:p-6">
                   <div>
                     <Badge variant="neutral">{article.category}</Badge>
-                    <h2 className="mt-3 type-card-title-sm">
-                      <Link to={`/insights/${article.slug}`}>{article.title}</Link>
+                    <h2 className="mt-4 font-display text-xl font-semibold leading-snug tracking-tight">
+                      <Link
+                        to={`/insights/${article.slug}`}
+                        className="transition-colors hover:text-primary-text"
+                      >
+                        {article.title}
+                      </Link>
                     </h2>
-                    <p className={`type-body ${tw.excerpt}`}>{article.excerpt}</p>
+                    <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-secondaryText">
+                      {article.excerpt}
+                    </p>
                   </div>
-                  <Link to={`/insights/${article.slug}`} className={tw.readMore}>
-                    <span>Read Article</span>
-                    <ArrowRight size={14} aria-hidden="true" />
+                  <Link
+                    to={`/insights/${article.slug}`}
+                    className="group/link inline-flex w-fit items-center gap-2 text-sm font-semibold text-primary-text"
+                  >
+                    <span>Read article</span>
+                    <ArrowRight
+                      size={16}
+                      className="transition-transform group-hover/link:translate-x-1"
+                      aria-hidden="true"
+                    />
                   </Link>
                 </div>
               </article>
             ))}
-          </div>
-        </Container>
-      </Section>
-
-      <Section variant="muted">
-        <Container>
-          <SectionHeader eyebrow="Advisory FAQs" title="Common questions from founders and CFOs." />
-          <div className={tw.faqWrap}>
-            <Accordion items={ADVISORY_FAQS} defaultOpenId="mandate-size" />
           </div>
         </Container>
       </Section>

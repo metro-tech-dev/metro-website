@@ -1,22 +1,12 @@
 import { useEffect, useState, type FC } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight } from '@/components/ui/icons';
+import { ArrowLeft, ArrowRight, Clock } from '@/components/ui/icons';
 import { getPublishedInsight } from '@/data/insights';
 import type { InsightArticle } from '@/types';
 import { useScheduleCall } from '@/context/ScheduleContext';
 import { Badge, Button } from '@/components/ui';
 import { Breadcrumbs, Container, Section } from '@/components/layout';
-const tw={
-  "pageTop":"[padding-top:calc(var(--header-height)_+_var(--space-12))]",
-  "meta":"[display:flex] [flex-wrap:wrap] [align-items:center] [gap:var(--space-3)] [margin-bottom:var(--space-4)] [color:var(--color-text-muted)]",
-  "title":"[margin-bottom:var(--space-6)]",
-  "authorRow":"[display:flex] [align-items:center] [justify-content:space-between] [padding-block:var(--space-4)] [border-top:var(--border-width-thin)_solid_var(--color-border)] [border-bottom:var(--border-width-thin)_solid_var(--color-border)] [margin-bottom:var(--space-8)]",
-  "authorName":"[font-weight:var(--font-weight-semibold)] [color:var(--color-text-primary)]",
-  "authorRole":"[font-size:var(--text-xs)] [color:var(--color-text-muted)]",
-  "heroImage":"[width:100%] [aspect-ratio:16_/_9] [object-fit:cover] [border-radius:var(--radius-xs)] [margin-bottom:var(--space-8)]",
-  "prose":"[display:flex] [flex-direction:column] [gap:var(--space-5)] [color:var(--color-text-secondary)]",
-  "ctaBanner":"[margin-top:var(--space-12)] [padding:var(--space-8)] [border-radius:var(--radius-xs)] [background-color:var(--color-surface)] [display:flex] [flex-direction:column] [align-items:flex-start] [gap:var(--space-4)]",
-} as const;
+
 export const InsightDetailPage: FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const openScheduleModal = useScheduleCall();
@@ -33,7 +23,9 @@ export const InsightDetailPage: FC = () => {
         if (active) setArticle(result);
       })
       .catch((caught: unknown) => {
-        if (active) setError(caught instanceof Error ? caught.message : 'Unable to load this article.');
+        if (active) {
+          setError(caught instanceof Error ? caught.message : 'Unable to load this article.');
+        }
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -45,25 +37,28 @@ export const InsightDetailPage: FC = () => {
 
   if (loading) {
     return (
-      <Section variant="light" className={tw.pageTop}>
-        <Container className="max-w-narrow">
-          <p className="type-body">Loading article…</p>
+      <Section variant="light" className="pt-[108px] sm:pt-[116px] lg:pt-[136px]">
+        <Container className="max-w-4xl">
+          <p className="text-sm text-secondaryText">Loading article…</p>
         </Container>
       </Section>
     );
   }
+
   if (!article) {
     return (
-      <Section variant="light" className={tw.pageTop}>
-        <Container className="max-w-narrow">
-          <h1 className="type-section-title">Article not found</h1>
-          <p className="my-4 type-body">
+      <Section variant="light" className="pt-[108px] sm:pt-[116px] lg:pt-[136px]">
+        <Container className="max-w-4xl">
+          <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Insights', to: '/insights' }]} />
+          <h1 className="font-display text-3xl font-semibold">Article not found</h1>
+          <p className="my-4 max-w-xl text-base leading-relaxed text-secondaryText">
             {error || 'The insight you requested could not be found.'}
           </p>
-          <Link to="/insights">
-            <Button variant="primary" leftIcon={<ArrowLeft size={15} />}>
-              Back to Insights
-            </Button>
+          <Link
+            to="/insights"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-primary-text"
+          >
+            <ArrowLeft size={17} /> Back to insights
           </Link>
         </Container>
       </Section>
@@ -71,8 +66,8 @@ export const InsightDetailPage: FC = () => {
   }
 
   return (
-    <Section variant="light" className={tw.pageTop}>
-      <Container className="max-w-narrow">
+    <Section variant="light" className="pb-20 pt-[108px] sm:pt-[116px] lg:pt-[136px]">
+      <Container className="max-w-6xl">
         <Breadcrumbs
           items={[
             { label: 'Home', to: '/' },
@@ -81,52 +76,72 @@ export const InsightDetailPage: FC = () => {
           ]}
         />
 
-        <div className={tw.meta}>
+        <header className="mx-auto mb-9 max-w-4xl text-center sm:mb-12">
           <Badge variant="primary">{article.category}</Badge>
-          <span className="type-caption">{article.publishedAt}</span>
-          <span className="type-caption">&bull; {article.readTime}</span>
-        </div>
-
-        <h1 className={`type-section-title ${tw.title}`}>{article.title}</h1>
-
-        <div className={tw.authorRow}>
-          <div>
-            <p className={`type-body ${tw.authorName}`}>{article.author.name}</p>
-            <p className={tw.authorRole}>{article.author.role}</p>
-          </div>
-          <Link
-            to="/insights"
-            className="type-caption text-secondaryText"
-          >
-            All Insights
-          </Link>
-        </div>
-
-        <img src={article.image} alt={article.imageAlt} className={tw.heroImage} />
-
-        <div className={tw.prose}>
-          {article.body.map((paragraph, index) => (
-            <p key={index} className="type-body-lg">
-              {paragraph}
-            </p>
-          ))}
-        </div>
-
-        <div className={tw.ctaBanner}>
-          <h2 className="type-card-title">Structuring capital for your next growth phase?</h2>
-          <p className="type-body text-secondaryText">
-            Speak directly with our advisory partners to evaluate debt, working capital, or growth
-            strategy options tailored to your business.
+          <h1 className="mt-5 font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+            {article.title}
+          </h1>
+          <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-secondaryText sm:text-lg">
+            {article.excerpt}
           </p>
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm text-secondaryText">
+            <div className="text-left">
+              <p className="font-semibold text-foreground">{article.author.name}</p>
+              <p className="mt-0.5 text-xs">{article.author.role}</p>
+            </div>
+            <span className="h-8 w-px bg-border" aria-hidden="true" />
+            <span>{article.publishedAt}</span>
+            <span className="inline-flex items-center gap-1.5">
+              <Clock size={16} aria-hidden="true" />
+              {article.readTime}
+            </span>
+          </div>
+        </header>
+
+        <figure className="mx-auto mb-12 max-w-5xl overflow-hidden rounded-xl bg-surface shadow-sm sm:mb-16">
+          <img
+            src={article.image}
+            alt={article.imageAlt}
+            className="aspect-[16/9] w-full object-cover"
+          />
+        </figure>
+
+        <article className="mx-auto max-w-[760px]">
+          <div className="space-y-6 text-base leading-[1.9] text-secondaryText sm:space-y-8 sm:text-lg">
+            {article.body.map((paragraph, index) => (
+              <p key={`${index}-${paragraph.slice(0, 24)}`}>{paragraph}</p>
+            ))}
+          </div>
+
+          <div className="mt-14 border-t border-border pt-8 sm:mt-16">
+            <Link
+              to="/insights"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-primary-text transition-colors hover:text-primary"
+            >
+              <ArrowLeft size={17} /> All insights
+            </Link>
+          </div>
+        </article>
+
+        <aside className="mx-auto mt-14 flex max-w-5xl flex-col gap-5 rounded-xl bg-secondary p-6 text-white sm:mt-20 sm:flex-row sm:items-center sm:justify-between sm:p-9">
+          <div className="max-w-2xl">
+            <p className="type-eyebrow text-white/60">Next step</p>
+            <h2 className="mt-2 font-display text-2xl font-semibold leading-tight sm:text-3xl">
+              Structuring capital for your next growth phase?
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-white/75">
+              Speak with our advisory team about the right strategy for your business.
+            </p>
+          </div>
           <Button
             variant="primary"
             size="md"
-            rightIcon={<ArrowRight size={15} />}
+            rightIcon={<ArrowRight size={17} />}
             onClick={openScheduleModal}
           >
-            Schedule a Call
+            Schedule a call
           </Button>
-        </div>
+        </aside>
       </Container>
     </Section>
   );

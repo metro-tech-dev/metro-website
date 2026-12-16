@@ -1,5 +1,4 @@
 import type { FC } from 'react';
-import { ArrowDown } from '@/components/ui/icons';
 import { Container } from '@/components/layout';
 import { useReveal } from '@/hooks/useReveal';
 
@@ -33,14 +32,16 @@ export const HeroSection: FC = () => {
       </Container>
       <a
         href="#trusted-by"
-        className="group/scroll absolute bottom-7 right-5 z-base inline-flex flex-col items-center gap-2 text-xs font-medium text-white transition-colors hover:text-white/75 sm:bottom-10 sm:right-10"
+        className="group/scroll absolute bottom-7 right-5 z-base inline-flex flex-col items-center gap-2 text-lg font-normal leading-[18px] text-white transition-colors hover:text-white/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:bottom-10 sm:right-10"
       >
-        <span className="grid h-9 w-9 place-items-center rounded-full border border-white/80">
-          <ArrowDown
-            size={17}
-            className="motion-safe:animate-bounce"
+        <span className="grid h-[60px] w-[60px] place-items-center rounded-full border-2 border-white">
+          <svg
+            viewBox="0 0 24 32"
+            className="h-8 w-6 motion-safe:animate-bounce"
             aria-hidden="true"
-          />
+          >
+            <path d="M4 1h16l-8 9zM4 11h16l-8 9zM4 21h16l-8 9z" fill="currentColor" />
+          </svg>
         </span>
         <span>Scroll down</span>
       </a>

@@ -4,6 +4,7 @@ import { ArrowRight, ChatCircle } from '@/components/ui/icons';
 import { FOOTER_COMPANY_LINKS } from '@/config/navigation';
 import { Container } from './Container';
 import { useReveal } from '@/hooks/useReveal';
+import { ENV } from '@/config/env';
 
 export const Footer: FC = () => {
   const reveal = useReveal<HTMLDivElement>();
@@ -69,8 +70,8 @@ export const Footer: FC = () => {
                 +234 810 477 1315
               </a>
               <br />
-              <a href="mailto:info@metrofinancial.co" className="transition-colors hover:text-primary">
-                info@metrofinancial.co
+              <a href={`mailto:${ENV.contactEmail}`} className="transition-colors hover:text-primary">
+                {ENV.contactEmail}
               </a>
               <br />
               Block 94, Plot 5, The Providence Street, Lekki Phase 1
@@ -117,11 +118,13 @@ export const Footer: FC = () => {
       </div>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-16 left-0 select-none whitespace-nowrap font-display text-[clamp(7rem,24vw,22rem)] font-bold leading-[0.7] tracking-tighter text-transparent opacity-20 [-webkit-text-stroke:1px_#545a57]"
+        className="pointer-events-none mt-12 flex h-[clamp(5rem,15vw,13rem)] w-full select-none items-end justify-center overflow-hidden"
       >
-        metro
+        <span className="whitespace-nowrap font-display text-[clamp(9rem,38vw,40rem)] font-bold leading-[0.68] tracking-[-0.075em] text-transparent opacity-50 [-webkit-text-stroke:1px_#545a57]">
+          metro
+        </span>
       </div>
-      <p className="relative z-base mt-16 bg-[#292929] px-4 py-5 text-center text-xs text-white/45">
+      <p className="relative z-base bg-[#292929] px-4 py-5 text-center text-xs text-white/55">
         © {new Date().getFullYear()} Metro Financial Partners. All rights reserved.
       </p>
     </footer>

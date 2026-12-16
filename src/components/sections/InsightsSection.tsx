@@ -56,7 +56,7 @@ export const InsightsSection: FC = () => {
                 />
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-secondary/20 mix-blend-multiply transition-colors duration-300 group-hover:bg-secondary/5"
+                  className="pointer-events-none absolute inset-0 bg-secondary/30 mix-blend-multiply transition-opacity duration-300 group-hover:opacity-0 group-focus-within:opacity-0"
                 />
               </Link>
               <div className="flex flex-1 flex-col pt-10">
