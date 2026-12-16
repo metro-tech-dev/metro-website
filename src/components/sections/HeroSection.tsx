@@ -1,8 +1,9 @@
 import type { FC } from 'react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Container } from '@/components/layout';
 import { useReveal } from '@/hooks/useReveal';
 
+const VIDEO_FADE_DURATION = 900;
 const HERO_VIDEOS = [
   '/videos/logistics.mp4',
   '/videos/energy.mp4',
@@ -13,10 +14,15 @@ const HERO_VIDEOS = [
 export const HeroSection: FC = () => {
   const reveal = useReveal<HTMLDivElement>();
   const [videoIndex, setVideoIndex] = useState(0);
+  const [activeLayer, setActiveLayer] = useState(0);
   const [videoAvailable, setVideoAvailable] = useState(true);
   const [reduceMotion, setReduceMotion] = useState(() =>
     window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
+  const videoRefs = useRef<Array<HTMLVideoElement | null>>([]);
+  const transitionStarted = useRef(false);
+  const waitingForNext = useRef(false);
+  const transitionTimer = useRef<number | null>(null);
 
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -25,29 +31,86 @@ export const HeroSection: FC = () => {
     return () => preference.removeEventListener('change', updatePreference);
   }, []);
 
+  useEffect(
+    () => () => {
+      if (transitionTimer.current !== null) window.clearTimeout(transitionTimer.current);
+    },
+    [],
+  );
+
+  const startTransition = () => {
+    if (transitionStarted.current || reduceMotion) return;
+
+    const outgoing = videoRefs.current[activeLayer];
+    const incoming = videoRefs.current[1 - activeLayer];
+    if (!outgoing || !incoming) return;
+    if (incoming.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) {
+      waitingForNext.current = true;
+      return;
+    }
+
+    transitionStarted.current = true;
+    waitingForNext.current = false;
+    incoming.currentTime = 0;
+    void incoming
+      .play()
+      .then(() => {
+        outgoing.pause();
+        setActiveLayer(1 - activeLayer);
+        transitionTimer.current = window.setTimeout(() => {
+          setVideoIndex((current) => (current + 1) % HERO_VIDEOS.length);
+          transitionStarted.current = false;
+        }, VIDEO_FADE_DURATION);
+      })
+      .catch((error: unknown) => {
+        transitionStarted.current = false;
+        console.error('Could not play the next hero video.', error);
+        setVideoAvailable(false);
+      });
+  };
+
   return (
-    <section className="group relative flex min-h-[100svh] items-end overflow-hidden bg-secondary pb-28 pt-28 text-inverse sm:pb-32">
-      <img
-        src="/images/hero-1.png"
-        alt="Commercial vehicles prepared for fleet operations"
-        className="absolute inset-0 h-full w-full object-cover object-center"
-      />
-      {videoAvailable && !reduceMotion && (
-        <video
-          key={HERO_VIDEOS[videoIndex]}
-          autoPlay
-          muted
-          playsInline
-          preload="metadata"
-          aria-hidden="true"
-          tabIndex={-1}
-          onEnded={() => setVideoIndex((current) => (current + 1) % HERO_VIDEOS.length)}
-          onError={() => setVideoAvailable(false)}
-          className="absolute inset-0 h-full w-full object-cover object-center"
-        >
-          <source src={HERO_VIDEOS[videoIndex]} type="video/mp4" />
-        </video>
-      )}
+    <section className="group relative flex min-h-[100svh] items-end overflow-hidden bg-secondary pb-20 pt-28 text-inverse sm:pb-24">
+      {videoAvailable &&
+        [0, 1].map((layer) => {
+          const isActive = layer === activeLayer;
+          const clipIndex = (videoIndex + (isActive ? 0 : 1)) % HERO_VIDEOS.length;
+
+          return (
+            <video
+              key={layer}
+              ref={(element) => {
+                videoRefs.current[layer] = element;
+              }}
+              src={HERO_VIDEOS[clipIndex]}
+              autoPlay={isActive && !reduceMotion}
+              muted
+              playsInline
+              preload="auto"
+              aria-hidden="true"
+              tabIndex={-1}
+              onTimeUpdate={(event) => {
+                if (
+                  isActive &&
+                  event.currentTarget.duration - event.currentTarget.currentTime <= 1.25
+                ) {
+                  startTransition();
+                }
+              }}
+              onEnded={isActive ? startTransition : undefined}
+              onCanPlay={() => {
+                if (waitingForNext.current) startTransition();
+              }}
+              onError={(event) => {
+                console.error('Could not load a hero video.', event.currentTarget.error);
+                setVideoAvailable(false);
+              }}
+              className={`absolute inset-0 h-full w-full object-cover object-center motion-safe:transition-opacity motion-safe:duration-[900ms] motion-safe:ease-in-out ${
+                isActive ? 'opacity-100' : 'opacity-0'
+              }`}
+            />
+          );
+        })}
       <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-black/25 to-black/20" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-black/10" />
       <Container className="relative z-base w-full">
