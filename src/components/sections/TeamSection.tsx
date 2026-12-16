@@ -55,34 +55,34 @@ export const TeamSection: FC = () => {
         )}
         {activeMember ? (
           <>
-            <div className="relative overflow-hidden rounded-sm bg-[#eeeeee] lg:hidden">
-              <div className="relative" style={{ height: 'min(620px, 165vw)' }}>
+            <div className="relative aspect-[0.854/1] overflow-hidden rounded-sm bg-[#eeeeee] lg:hidden">
+              <div className="absolute inset-0">
                 <img
                   src={activeMember.image}
                   alt={activeMember.imageAlt}
-                  className="absolute inset-0 h-full w-full object-cover object-center grayscale"
+                  className="absolute inset-x-0 bottom-0 top-[19.4%] h-[80.6%] w-full object-cover object-top grayscale"
                 />
-                <div className="absolute inset-x-0 top-0 z-[1] h-[132px] bg-[#eeeeee] p-8 text-[#454545]">
-                  <h3 className="font-display text-2xl font-semibold leading-tight">
+                <div className="absolute inset-x-0 top-0 z-[1] h-[calc(19.4%+32px)] bg-gradient-to-b from-[#eeeeee] via-[#eeeeee] to-transparent px-[5.8%] pt-[6.5%] text-[#171717]">
+                  <h3 className="font-display text-[clamp(1.5rem,5.5vw,2rem)] font-semibold leading-tight">
                     {activeMember.name}
                   </h3>
-                  <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-[#29a844] sm:text-sm">
+                  <p className="mt-1 text-[clamp(0.75rem,2.55vw,0.875rem)] font-semibold uppercase tracking-wide text-[#29a844]">
                     {activeMember.role}
                   </p>
                 </div>
-                <div className="absolute inset-x-0 bottom-0 bg-[#829893]/80 p-8 text-white backdrop-blur-md">
+                <div className="absolute inset-x-0 bottom-0 min-h-[24.5%] bg-[#829893]/80 p-[5.8%] text-white backdrop-blur-md">
                   {activeMember.linkedinUrl && (
                     <a
                       href={activeMember.linkedinUrl}
                       target="_blank"
                       rel="noreferrer"
                       aria-label={`${activeMember.name} on LinkedIn`}
-                      className="relative mb-3 inline-flex h-8 w-8 items-center justify-center rounded-sm bg-white text-secondary transition-colors hover:bg-primary hover:text-white"
+                      className="relative mb-3 inline-flex h-[clamp(24px,5.8vw,32px)] w-[clamp(24px,5.8vw,32px)] items-center justify-center rounded-sm bg-white text-secondary transition-colors hover:bg-primary hover:text-white"
                     >
-                      <LinkedinLogo size={19} weight="fill" />
+                      <LinkedinLogo size={20} weight="fill" />
                     </a>
                   )}
-                  <p className="max-w-xl text-xs leading-relaxed text-white/95">
+                  <p className="max-w-xl text-[clamp(0.75rem,2.55vw,0.875rem)] leading-relaxed text-white/95">
                     {activeMember.bio}
                   </p>
                 </div>
@@ -133,7 +133,7 @@ export const TeamSection: FC = () => {
                       src={member.image}
                       alt={member.imageAlt}
                       loading="lazy"
-                      className={`absolute inset-0 h-full w-full object-cover object-center grayscale transition duration-500 ${
+                      className={`absolute inset-x-0 bottom-0 top-[19.4%] h-[80.6%] w-full object-cover object-top grayscale transition duration-500 ${
                         isActive ? 'scale-100' : 'scale-105'
                       }`}
                     />
@@ -157,8 +157,8 @@ export const TeamSection: FC = () => {
                           aria-label={`${member.name}, selected profile`}
                           className="absolute inset-0 z-[1] w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
                         />
-                        <div className="pointer-events-none absolute inset-x-0 top-0 z-[2] h-[104px] bg-[#eeeeee] px-6 pt-6">
-                          <h3 className="font-display text-2xl font-semibold leading-tight text-[#454545]">
+                        <div className="pointer-events-none absolute inset-x-0 top-0 z-[2] h-[calc(19.4%+32px)] bg-gradient-to-b from-[#eeeeee] via-[#eeeeee] to-transparent px-8 pt-8 text-[#171717]">
+                          <h3 className="font-display text-[clamp(1.5rem,2.2vw,2rem)] font-semibold leading-tight">
                             {member.name}
                           </h3>
                           <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-[#29a844]">
