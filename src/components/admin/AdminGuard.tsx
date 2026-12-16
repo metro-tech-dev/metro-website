@@ -2,7 +2,6 @@ import { useEffect, useState, type FC, type PropsWithChildren } from 'react';
 import { Navigate } from 'react-router-dom';
 import { CircleNotch } from '@/components/ui/icons';
 import { isSupabaseConfigured, requireSupabase } from '@/lib/supabase';
-import { isAdminDemoEnabled, isAdminDemoSession } from '@/lib/adminDemo';
 
 type AuthState = 'checking' | 'allowed' | 'denied' | 'error';
 
@@ -13,11 +12,6 @@ export const AdminGuard: FC<PropsWithChildren> = ({ children }) => {
   );
 
   useEffect(() => {
-    if (isAdminDemoEnabled() && isAdminDemoSession()) {
-      setState('allowed');
-      return;
-    }
-
     if (!isSupabaseConfigured) {
       setState('error');
       return;

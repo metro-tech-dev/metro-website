@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, DoorOpen, LockKey } from '@/components/ui/icons';
+import { ArrowLeft, Eye, EyeSlash, LockKey } from '@/components/ui/icons';
+import { LogIn } from 'lucide-react';
 import { isSupabaseConfigured, requireSupabase } from '@/lib/supabase';
-import { startAdminDemoSession } from '@/lib/adminDemo';
 
 const fieldClass =
   'mt-2 h-12 w-full rounded-md border border-border bg-white px-4 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20';
@@ -11,6 +11,7 @@ export function AdminLoginPage() {
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
@@ -22,16 +23,6 @@ export function AdminLoginPage() {
     setLoading(true);
 
     try {
-      if (import.meta.env.DEV) {
-        const demoEmail = 'demo@metro.test';
-        const demoPassword = 'MetroDemo2026!';
-        if (email.trim().toLowerCase() === demoEmail && password === demoPassword) {
-          startAdminDemoSession();
-          navigate('/admin', { replace: true });
-          return;
-        }
-      }
-
       const client = requireSupabase();
       const { error: signInError } = await client.auth.signInWithPassword({ email, password });
       if (signInError) throw signInError;
@@ -94,8 +85,11 @@ export function AdminLoginPage() {
         <div className="absolute -bottom-16 -right-8 h-72 w-72 rounded-full border border-white/10" />
       </section>
 
-      <section className="flex min-h-screen flex-col justify-center px-6 py-12 sm:px-12 lg:px-20">
-        <Link to="/" className="mb-16 inline-flex items-center gap-2 text-sm text-secondaryText hover:text-secondary lg:hidden">
+      <section className="relative flex min-h-screen flex-col justify-center px-6 py-20 sm:px-12 lg:px-20">
+        <Link
+          to="/"
+          className="absolute left-6 top-6 inline-flex items-center gap-2 rounded-md px-2 py-1 text-sm font-medium text-secondaryText transition hover:bg-surface hover:text-secondary sm:left-12 lg:left-20 lg:top-8"
+        >
           <ArrowLeft size={18} /> Back to website
         </Link>
         <div className="mx-auto w-full max-w-md">
@@ -108,20 +102,7 @@ export function AdminLoginPage() {
             Use your invited administrator account to continue.
           </p>
 
-          {import.meta.env.DEV && (
-            <div className="mt-6 rounded-md border border-primary/20 bg-primary/5 p-4 text-sm">
-              <p className="font-semibold text-primary-text">Local demo access</p>
-              <p className="mt-1 text-secondaryText">
-                Email: <code>demo@metro.test</code>
-                <br />
-                Password: <code>MetroDemo2026!</code>
-              </p>
-              <p className="mt-2 text-xs text-secondaryText">
-                Demo access is available only in the local development server. Changes are temporary.
-              </p>
-            </div>
-          )}
-          {!isSupabaseConfigured && !import.meta.env.DEV && (
+          {!isSupabaseConfigured && (
             <p role="alert" className="mt-6 rounded-md border border-warning/40 bg-warning-bg p-4 text-sm text-foreground">
               Supabase is not configured. Add its project URL and publishable key to your local
               environment, then apply the admin portal migration.
@@ -142,36 +123,47 @@ export function AdminLoginPage() {
                 required
               />
             </label>
-            <label className="block text-sm font-medium">
-              Password
-              <input
-                autoComplete="current-password"
-                className={fieldClass}
-                type="password"
-                value={password}
-                onChange={(event) => setPassword(event.target.value)}
-                required
-              />
-            </label>
+            <div className="block text-sm font-medium">
+              <div className="flex items-center justify-between gap-4">
+                <label htmlFor="admin-password">Password</label>
+                <button
+                  type="button"
+                  onClick={() => void handlePasswordReset()}
+                  disabled={loading || !isSupabaseConfigured}
+                  className="text-xs font-semibold text-secondaryText underline-offset-4 hover:text-primary-text hover:underline disabled:opacity-50"
+                >
+                  Forgot password?
+                </button>
+              </div>
+              <span className="relative block">
+                <input
+                  id="admin-password"
+                  autoComplete="current-password"
+                  className={`${fieldClass} pr-12`}
+                  type={showPassword ? 'text' : 'password'}
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  required
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((current) => !current)}
+                  className="absolute bottom-2 right-2.5 grid h-8 w-8 place-items-center rounded-md text-muted transition-colors hover:bg-surface hover:text-foreground"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  aria-pressed={showPassword}
+                >
+                  {showPassword ? <EyeSlash size={19} /> : <Eye size={19} />}
+                </button>
+              </span>
+            </div>
             <button
               type="submit"
               disabled={loading || (!isSupabaseConfigured && !import.meta.env.DEV)}
               className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-md bg-secondary px-5 text-sm font-semibold text-white transition-colors hover:bg-primary disabled:cursor-not-allowed disabled:opacity-50"
             >
-              <DoorOpen size={19} /> {loading ? 'Signing in…' : 'Sign in securely'}
+              <LogIn size={19} /> {loading ? 'Signing in…' : 'Sign in securely'}
             </button>
           </form>
-          <button
-            type="button"
-            onClick={() => void handlePasswordReset()}
-            disabled={loading || !isSupabaseConfigured}
-            className="mt-5 text-sm font-medium text-secondaryText underline-offset-4 hover:text-primary-text hover:underline disabled:opacity-50"
-          >
-            Forgot password?
-          </button>
-          <Link to="/" className="mt-12 hidden items-center gap-2 text-sm text-secondaryText hover:text-secondary lg:inline-flex">
-            <ArrowLeft size={18} /> Back to website
-          </Link>
         </div>
       </section>
     </main>

@@ -17,6 +17,8 @@
     "@phosphor-icons/react": "2.1.10",
     "@supabase/supabase-js": "2.120.0",
     "clsx": "^2.1.1",
+    "country-state-city": "^3.2.1",
+    "lucide-react": "^1.92.0",
     "motion": "^15.0.2",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",

@@ -11,49 +11,33 @@ import {
   EnvelopeSimple,
   FilePlus,
   MagnifyingGlass,
-  DoorOpen,
-  Eraser,
-  Cross,
 } from '@/components/ui/icons';
+import { LayoutDashboard, LogOut, Menu, Pencil, Trash2, Users, X } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { isSupabaseConfigured, requireSupabase } from '@/lib/supabase';
-import { endAdminDemoSession, isAdminDemoSession } from '@/lib/adminDemo';
+import { AdminTeamPanel } from '@/components/admin/AdminTeamPanel';
+import { Dropdown } from '@/components/ui';
+import { CONTACT_SERVICES } from '@/data/contactServices';
+import {
+  getArticleCoverPath,
+  listAdminArticles,
+  listContactSubmissions,
+  removeArticle,
+  removeArticleCover,
+  saveArticle as persistArticle,
+  setArticleStatus as persistArticleStatus,
+  updateContactSubmissionStatus,
+  uploadArticleCover,
+  type AdminArticle,
+  type ArticleInput,
+  type ArticleStatus,
+  type ContactSubmission,
+  type SubmissionStatus,
+} from '@/data/adminPortal';
 
-type AdminTab = 'overview' | 'articles' | 'inbox';
-type ArticleStatus = 'draft' | 'published';
-type SubmissionStatus = 'new' | 'read' | 'archived';
-
-interface ArticleRecord {
-  id: string;
-  slug: string;
-  title: string;
-  category: string;
-  excerpt: string;
-  body: string[];
-  image: string;
-  image_alt: string;
-  author_name: string;
-  author_role: string;
-  read_time: string;
-  status: ArticleStatus;
-  published_at: string | null;
-  created_at: string;
-  updated_at: string;
-}
-
-interface SubmissionRecord {
-  id: string;
-  full_name: string;
-  role: string;
-  company: string;
-  location: string;
-  email: string;
-  phone: string;
-  service: string;
-  message: string;
-  status: SubmissionStatus;
-  created_at: string;
-}
+type AdminTab = 'overview' | 'articles' | 'team' | 'inbox';
+type ArticleRecord = AdminArticle;
+type SubmissionRecord = ContactSubmission;
 
 interface ArticleDraft {
   title: string;
@@ -86,101 +70,18 @@ const inputClass =
 const textareaClass =
   'mt-2 min-h-28 w-full rounded-lg border border-border bg-white px-3 py-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15';
 
-const DEMO_ARTICLES: ArticleRecord[] = [
-  {
-    id: 'demo-article-1',
-    slug: 'building-a-bankable-growth-plan',
-    title: 'Building a bankable growth plan',
-    category: 'Growth Strategy',
-    excerpt: 'A practical framework for connecting ambitious expansion plans with the capital and operational readiness to deliver them.',
-    body: ['Start with a clear, measurable growth plan.'],
-    image: '/images/insights-1.png',
-    image_alt: 'Business leaders reviewing a growth plan',
-    author_name: 'Amaka Okafor',
-    author_role: 'Director, Capital Advisory',
-    read_time: '5 min read',
-    status: 'published',
-    published_at: '2026-12-10T09:00:00.000Z',
-    created_at: '2026-12-08T09:00:00.000Z',
-    updated_at: '2026-12-10T09:00:00.000Z',
-  },
-  {
-    id: 'demo-article-2',
-    slug: 'financing-fleet-expansion',
-    title: 'Financing fleet expansion without straining working capital',
-    category: 'Capital Advisory',
-    excerpt: 'How logistics operators can match asset financing to real-world cash flow and fleet utilization.',
-    body: ['Match the facility tenor to the asset’s productive life.'],
-    image: '/images/insights-2.png',
-    image_alt: 'Commercial transport fleet',
-    author_name: 'Alex Johnson',
-    author_role: 'Managing Partner',
-    read_time: '4 min read',
-    status: 'published',
-    published_at: '2026-12-04T09:00:00.000Z',
-    created_at: '2026-12-02T09:00:00.000Z',
-    updated_at: '2026-12-04T09:00:00.000Z',
-  },
-  {
-    id: 'demo-article-3',
-    slug: 'getting-ready-for-investment',
-    title: 'Getting your business ready for investment',
-    category: 'Financial Readiness',
-    excerpt: 'The financial reporting and governance essentials that help investors move with confidence.',
-    body: ['Build disciplined reporting before the fundraising process begins.'],
-    image: '/images/insights-3.png',
-    image_alt: 'Executives reviewing financial reports',
-    author_name: 'Tunde Balogun',
-    author_role: 'Principal, Growth Strategy',
-    read_time: '6 min read',
-    status: 'draft',
-    published_at: null,
-    created_at: '2026-12-12T09:00:00.000Z',
-    updated_at: '2026-12-13T09:00:00.000Z',
-  },
-];
-
-const DEMO_SUBMISSIONS: SubmissionRecord[] = [
-  {
-    id: 'demo-submission-1',
-    full_name: 'Adaeze Okoro',
-    role: 'Chief Financial Officer',
-    company: 'Northstar Logistics',
-    location: 'Lagos',
-    email: 'adaeze@example.test',
-    phone: '+234 800 000 0101',
-    service: 'Capital and Funding solutions',
-    message: 'We are exploring asset financing to expand our regional delivery fleet and would like to discuss a suitable structure.',
-    status: 'new',
-    created_at: '2026-12-14T08:30:00.000Z',
-  },
-  {
-    id: 'demo-submission-2',
-    full_name: 'Chidi Eze',
-    role: 'Founder',
-    company: 'Harvest Ridge Foods',
-    location: 'Abuja',
-    email: 'chidi@example.test',
-    phone: '+234 800 000 0102',
-    service: 'Growth advisory',
-    message: 'We are preparing to scale our processing capacity and want to strengthen our growth plan before speaking with investors.',
-    status: 'read',
-    created_at: '2026-12-13T11:15:00.000Z',
-  },
-  {
-    id: 'demo-submission-3',
-    full_name: 'Ngozi Bello',
-    role: 'Managing Director',
-    company: 'Lumen Energy Services',
-    location: 'Lagos',
-    email: 'ngozi@example.test',
-    phone: '+234 800 000 0103',
-    service: 'Digital advisory',
-    message: 'We would like to explore operational systems that can improve reporting across our growing locations.',
-    status: 'archived',
-    created_at: '2026-12-11T14:45:00.000Z',
-  },
-];
+const TeamNavigationIcon = ({
+  size,
+}: {
+  size: number;
+  weight?: 'fill' | 'regular';
+}) => <Users size={size} />;
+const OverviewNavigationIcon = ({
+  size,
+}: {
+  size: number;
+  weight?: 'fill' | 'regular';
+}) => <LayoutDashboard size={size} />;
 
 function formatDate(value: string) {
   return new Intl.DateTimeFormat('en', { dateStyle: 'medium' }).format(new Date(value));
@@ -240,7 +141,6 @@ function downloadSubmissions(rows: SubmissionRecord[]) {
 
 export function AdminPage() {
   const navigate = useNavigate();
-  const demoMode = isAdminDemoSession();
   const [activeTab, setActiveTab] = useState<AdminTab>('overview');
   const [articles, setArticles] = useState<ArticleRecord[]>([]);
   const [submissions, setSubmissions] = useState<SubmissionRecord[]>([]);
@@ -250,44 +150,51 @@ export function AdminPage() {
   const [search, setSearch] = useState('');
   const [articleFilter, setArticleFilter] = useState<'all' | ArticleStatus>('all');
   const [submissionFilter, setSubmissionFilter] = useState<'all' | SubmissionStatus>('all');
+  const [serviceFilter, setServiceFilter] = useState('all');
   const [editorOpen, setEditorOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [editing, setEditing] = useState<ArticleRecord | null>(null);
   const [draft, setDraft] = useState<ArticleDraft>(emptyDraft);
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [imagePreview, setImagePreview] = useState('');
   const [selectedSubmission, setSelectedSubmission] = useState<SubmissionRecord | null>(null);
 
+  useEffect(() => {
+    if (!imageFile) {
+      setImagePreview('');
+      return;
+    }
+
+    const previewUrl = URL.createObjectURL(imageFile);
+    setImagePreview(previewUrl);
+    return () => URL.revokeObjectURL(previewUrl);
+  }, [imageFile]);
+
   const loadWorkspace = useCallback(async () => {
-    if (demoMode) return;
     setLoading(true);
     setError('');
     try {
-      const client = requireSupabase();
-      const [articleResult, submissionResult] = await Promise.all([
-        client.from('articles').select('*').order('updated_at', { ascending: false }),
-        client.from('contact_submissions').select('*').order('created_at', { ascending: false }),
+      const [nextArticles, nextSubmissions] = await Promise.all([
+        listAdminArticles(),
+        listContactSubmissions(),
       ]);
-      if (articleResult.error) throw articleResult.error;
-      if (submissionResult.error) throw submissionResult.error;
-      setArticles((articleResult.data ?? []) as ArticleRecord[]);
-      setSubmissions((submissionResult.data ?? []) as SubmissionRecord[]);
+      setArticles(nextArticles);
+      setSubmissions(nextSubmissions);
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Unable to load admin data.');
     } finally {
       setLoading(false);
     }
-  }, [demoMode]);
+  }, []);
 
   useEffect(() => {
-    if (demoMode) {
-      setArticles(DEMO_ARTICLES);
-      setSubmissions(DEMO_SUBMISSIONS);
-      setLoading(false);
-    } else if (isSupabaseConfigured) void loadWorkspace();
+    if (isSupabaseConfigured) void loadWorkspace();
     else {
       setLoading(false);
       setError('Configure Supabase environment variables to use the admin workspace.');
     }
-  }, [demoMode, loadWorkspace]);
+  }, [loadWorkspace]);
 
   const newSubmissionCount = useMemo(
     () => submissions.filter((submission) => submission.status === 'new').length,
@@ -315,26 +222,39 @@ export function AdminPage() {
     () =>
       submissions.filter((submission) => {
         const matchesStatus = submissionFilter === 'all' || submission.status === submissionFilter;
+        const matchesService = serviceFilter === 'all' || submission.service === serviceFilter;
         const query = search.trim().toLowerCase();
         const matchesSearch =
           !query ||
-          [submission.full_name, submission.company, submission.email, submission.service].some(
-            (value) => value.toLowerCase().includes(query),
-          );
-        return matchesStatus && matchesSearch;
+          [
+            submission.full_name,
+            submission.role,
+            submission.company,
+            submission.location,
+            submission.email,
+            submission.phone,
+            submission.service,
+            submission.message,
+          ].some((value) => value.toLowerCase().includes(query));
+        return matchesStatus && matchesService && matchesSearch;
       }),
-    [search, submissionFilter, submissions],
+    [search, serviceFilter, submissionFilter, submissions],
   );
+  const visibleSelectedSubmission = filteredSubmissions.find(
+    (submission) => submission.id === selectedSubmission?.id,
+  ) ?? null;
 
   const startNewArticle = () => {
     setEditing(null);
     setDraft(emptyDraft);
+    setImageFile(null);
     setEditorOpen(true);
     setError('');
   };
 
   const startEditArticle = (article: ArticleRecord) => {
     setEditing(article);
+    setImageFile(null);
     setDraft({
       title: article.title,
       slug: article.slug,
@@ -356,9 +276,10 @@ export function AdminPage() {
     setSaving(true);
     setError('');
     setNotice('');
+    let uploadedCoverPath: string | null = null;
+    let articlePersisted = false;
 
     try {
-      const client = requireSupabase();
       const body = draft.body
         .split(/\n\s*\n/)
         .map((paragraph) => paragraph.trim())
@@ -366,7 +287,7 @@ export function AdminPage() {
       if (body.length === 0) throw new Error('Add at least one article paragraph.');
 
       const currentStatus = editing?.status ?? 'draft';
-      const articleData = {
+      const baseData: ArticleInput = {
         slug: slugify(draft.slug || draft.title),
         title: draft.title.trim(),
         category: draft.category.trim(),
@@ -381,37 +302,51 @@ export function AdminPage() {
         published_at:
           currentStatus === 'published' ? editing?.published_at ?? new Date().toISOString() : null,
       };
-      if (!articleData.slug) throw new Error('Enter a title or a valid URL slug.');
-
-      if (demoMode) {
-        const now = new Date().toISOString();
-        const demoArticle: ArticleRecord = {
-          ...articleData,
-          id: editing?.id ?? `demo-${Date.now()}`,
-          created_at: editing?.created_at ?? now,
-          updated_at: now,
-        };
-        setArticles((current) =>
-          editing
-            ? current.map((article) => (article.id === editing.id ? demoArticle : article))
-            : [demoArticle, ...current],
-        );
-        setEditorOpen(false);
-        setNotice(editing ? 'Demo article changes saved for this session.' : 'Demo draft created for this session.');
-        return;
+      if (!baseData.slug) throw new Error('Enter a title or a valid URL slug.');
+      if (!baseData.title || !baseData.category || !baseData.excerpt) {
+        throw new Error('Add a title, category, and short excerpt.');
       }
 
-      const query = editing
-        ? client.from('articles').update(articleData).eq('id', editing.id)
-        : client.from('articles').insert(articleData);
-      const { error: saveError } = await query;
-      if (saveError) throw saveError;
+      const cover = imageFile
+        ? await uploadArticleCover(imageFile, baseData.slug)
+        : null;
+      uploadedCoverPath = cover?.path ?? null;
+      const articleData: ArticleInput = {
+        ...baseData,
+        image: cover?.publicUrl ?? baseData.image,
+      };
+      if (!articleData.image) throw new Error('Add a cover image URL or choose an image file.');
+      await persistArticle(articleData, editing?.id);
+      articlePersisted = true;
 
       setEditorOpen(false);
+      setImageFile(null);
       setNotice(editing ? 'Article changes saved.' : 'Draft article created.');
+      const oldCoverPath = editing ? getArticleCoverPath(editing.image) : null;
+      if (oldCoverPath && oldCoverPath !== cover?.path && articleData.image !== editing?.image) {
+        try {
+          await removeArticleCover(oldCoverPath);
+        } catch (caught) {
+          setError(
+            `The article was saved, but its previous cover could not be removed. ${
+              caught instanceof Error ? caught.message : 'Please clean it up from Supabase Storage.'
+            }`,
+          );
+        }
+      }
       await loadWorkspace();
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Unable to save article.');
+      let message = caught instanceof Error ? caught.message : 'Unable to save article.';
+      if (uploadedCoverPath && !articlePersisted) {
+        try {
+          await removeArticleCover(uploadedCoverPath);
+        } catch (cleanupError) {
+          const cleanupMessage =
+            cleanupError instanceof Error ? cleanupError.message : 'Could not clean up the uploaded file.';
+          message = `${message} ${cleanupMessage}`;
+        }
+      }
+      setError(message);
     } finally {
       setSaving(false);
     }
@@ -421,45 +356,37 @@ export function AdminPage() {
     setError('');
     setNotice('');
     const status: ArticleStatus = article.status === 'published' ? 'draft' : 'published';
-    const publishedAt =
-      status === 'published' ? article.published_at ?? new Date().toISOString() : null;
-    if (demoMode) {
-      setArticles((current) =>
-        current.map((item) => (item.id === article.id ? { ...item, status, published_at: publishedAt } : item)),
-      );
-      setNotice(status === 'published' ? 'Demo article published for this session.' : 'Demo article moved to drafts.');
-      return;
+    try {
+      await persistArticleStatus(article, status);
+      setNotice(status === 'published' ? 'Article published.' : 'Article moved to drafts.');
+      await loadWorkspace();
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : 'Unable to update article status.');
     }
-    const { error: updateError } = await requireSupabase()
-      .from('articles')
-      .update({ status, published_at: publishedAt })
-      .eq('id', article.id);
-    if (updateError) {
-      setError(`Could not update article status: ${updateError.message}`);
-      return;
-    }
-    setNotice(status === 'published' ? 'Article published.' : 'Article moved to drafts.');
-    await loadWorkspace();
   };
 
   const deleteArticle = async (article: ArticleRecord) => {
     if (!window.confirm(`Delete “${article.title}”? This cannot be undone.`)) return;
     setError('');
-    if (demoMode) {
+    try {
+      await removeArticle(article.id);
       setArticles((current) => current.filter((item) => item.id !== article.id));
-      setNotice('Demo article removed for this session.');
-      return;
+      setNotice('Article deleted.');
+      const coverPath = getArticleCoverPath(article.image);
+      if (coverPath) {
+        try {
+          await removeArticleCover(coverPath);
+        } catch (caught) {
+          setError(
+            `Article deleted, but its cover could not be removed from Storage. ${
+              caught instanceof Error ? caught.message : ''
+            }`,
+          );
+        }
+      }
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : 'Unable to delete article.');
     }
-    const { error: deleteError } = await requireSupabase()
-      .from('articles')
-      .delete()
-      .eq('id', article.id);
-    if (deleteError) {
-      setError(`Could not delete article: ${deleteError.message}`);
-      return;
-    }
-    setNotice('Article deleted.');
-    await loadWorkspace();
   };
 
   const updateSubmissionStatus = async (
@@ -467,36 +394,23 @@ export function AdminPage() {
     status: SubmissionStatus,
   ) => {
     setError('');
-    if (demoMode) {
+    try {
+      await updateContactSubmissionStatus(submission.id, status);
       const updatedSubmission = { ...submission, status };
+      setSelectedSubmission(updatedSubmission);
       setSubmissions((current) =>
         current.map((item) => (item.id === submission.id ? updatedSubmission : item)),
       );
-      setSelectedSubmission(updatedSubmission);
-      setNotice(`Demo enquiry marked ${status} for this session.`);
-      return;
+      setNotice(`Contact request marked ${status}.`);
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : 'Unable to update contact request.');
     }
-    const { error: updateError } = await requireSupabase()
-      .from('contact_submissions')
-      .update({ status })
-      .eq('id', submission.id);
-    if (updateError) {
-      setError(`Could not update enquiry: ${updateError.message}`);
-      return;
-    }
-    setSelectedSubmission({ ...submission, status });
-    setNotice(`Enquiry marked ${status}.`);
-    await loadWorkspace();
   };
 
   const signOut = async () => {
-    if (demoMode) {
-      endAdminDemoSession();
-      navigate('/admin/login', { replace: true });
-      return;
-    }
     const { error: signOutError } = await requireSupabase().auth.signOut();
     if (signOutError) setError(`Unable to sign out: ${signOutError.message}`);
+    else navigate('/admin/login', { replace: true });
   };
 
   const updateDraft = <K extends keyof ArticleDraft>(field: K, value: ArticleDraft[K]) => {
@@ -510,6 +424,8 @@ export function AdminPage() {
       onClick={() => {
         setActiveTab(tab);
         setSearch('');
+        setSelectedSubmission(null);
+        setSidebarOpen(false);
       }}
       className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition ${
         activeTab === tab
@@ -535,8 +451,9 @@ export function AdminPage() {
           Workspace
         </p>
         <nav className="space-y-1">
-          {tabButton('overview', 'Overview', Article)}
+          {tabButton('overview', 'Overview', OverviewNavigationIcon)}
           {tabButton('articles', 'Blog management', Article)}
+          {tabButton('team', 'Team members', TeamNavigationIcon)}
           {tabButton('inbox', 'Form responses', EnvelopeSimple, newSubmissionCount)}
         </nav>
         <div className="mt-auto space-y-3">
@@ -553,14 +470,23 @@ export function AdminPage() {
             onClick={() => void signOut()}
             className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-white/65 transition hover:bg-white/5 hover:text-white"
           >
-            <DoorOpen size={19} /> Sign out
+            <LogOut size={19} /> Sign out
           </button>
         </div>
       </aside>
 
       <div className="lg:pl-64">
         <header className="sticky top-0 z-20 border-b border-border bg-white/95 px-5 py-4 backdrop-blur sm:px-8">
-          <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4">
+          <div className="mx-auto flex max-w-[1440px] items-center gap-4">
+            <button
+              type="button"
+              onClick={() => setSidebarOpen(true)}
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-border text-secondaryText hover:bg-surface lg:hidden"
+              aria-label="Open admin navigation"
+              aria-expanded={sidebarOpen}
+            >
+              <Menu size={21} />
+            </button>
             <div>
               <p className="text-xs font-medium text-muted">Metro Finance / Admin</p>
               <h1 className="mt-1 font-display text-xl font-semibold sm:text-2xl">
@@ -568,37 +494,83 @@ export function AdminPage() {
                   ? 'Overview'
                   : activeTab === 'articles'
                     ? 'Blog management'
+                    : activeTab === 'team'
+                      ? 'Team members'
                     : 'Form responses'}
               </h1>
             </div>
-            <button
-              type="button"
-              onClick={() => void signOut()}
-              className="grid h-10 w-10 place-items-center rounded-lg border border-border text-secondaryText hover:bg-surface lg:hidden"
-              aria-label="Sign out"
-            >
-              <DoorOpen size={19} />
-            </button>
-            <div className="hidden items-center gap-3 lg:flex">
+            <div className="ml-auto hidden items-center gap-3 lg:flex">
               <span className="grid h-9 w-9 place-items-center rounded-full bg-primary/10 text-sm font-bold text-primary-text">
                 M
               </span>
               <span className="text-sm font-medium">Metro Admin</span>
             </div>
           </div>
-          <nav className="mx-auto mt-4 flex max-w-[1440px] gap-2 overflow-x-auto lg:hidden">
-            {tabButton('overview', 'Overview', Article)}
-            {tabButton('articles', 'Blog', Article)}
-            {tabButton('inbox', 'Responses', EnvelopeSimple, newSubmissionCount)}
-          </nav>
         </header>
 
+        {sidebarOpen && (
+          <div className="fixed inset-0 z-40 lg:hidden">
+            <button
+              type="button"
+              onClick={() => setSidebarOpen(false)}
+              className="absolute inset-0 bg-black/35"
+              aria-label="Close admin navigation"
+            />
+            <aside
+              role="dialog"
+              aria-modal="true"
+              aria-label="Admin navigation"
+              className="absolute inset-y-0 left-0 flex w-[min(84vw,340px)] flex-col bg-[#101b17] px-5 py-6 shadow-2xl motion-safe:animate-enter-up"
+            >
+              <div className="mb-10 flex items-center justify-between">
+                <Link
+                  to="/"
+                  onClick={() => setSidebarOpen(false)}
+                  className="inline-flex w-fit"
+                  aria-label="Metro Finance home"
+                >
+                  <img src="/images/logo.svg" alt="" width={132} height={40} />
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setSidebarOpen(false)}
+                  aria-label="Close admin navigation"
+                  className="grid h-10 w-10 place-items-center rounded-lg text-white/70 hover:bg-white/10 hover:text-white"
+                >
+                  <X size={21} />
+                </button>
+              </div>
+              <p className="mb-3 px-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/35">
+                Workspace
+              </p>
+              <nav className="space-y-1">
+                {tabButton('overview', 'Overview', OverviewNavigationIcon)}
+                {tabButton('articles', 'Blog management', Article)}
+                {tabButton('team', 'Team members', TeamNavigationIcon)}
+                {tabButton('inbox', 'Form responses', EnvelopeSimple, newSubmissionCount)}
+              </nav>
+              <div className="mt-auto space-y-3">
+                <a
+                  href="/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-white/65 transition hover:bg-white/5 hover:text-white"
+                >
+                  <ArrowSquareOut size={19} /> View website
+                </a>
+                <button
+                  type="button"
+                  onClick={() => void signOut()}
+                  className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-white/65 transition hover:bg-white/5 hover:text-white"
+                >
+                  <LogOut size={19} /> Sign out
+                </button>
+              </div>
+            </aside>
+          </div>
+        )}
+
         <main className="mx-auto max-w-[1440px] px-5 py-7 sm:px-8 sm:py-9">
-          {demoMode && (
-            <div className="mb-5 rounded-xl border border-primary/20 bg-primary/5 px-4 py-3 text-sm text-primary-text">
-              Demo preview · sample content only · changes last for this browser session
-            </div>
-          )}
           {error && (
             <div role="alert" className="mb-5 flex items-start gap-3 rounded-xl border border-danger/20 bg-danger-bg p-4 text-sm text-danger">
               <span className="font-semibold">Something went wrong:</span> {error}
@@ -622,7 +594,7 @@ export function AdminPage() {
               onTabChange={setActiveTab}
             />
           ) : activeTab === 'articles' ? (
-            <section>
+            <section className="motion-safe:animate-enter-up">
               <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                   <p className="text-sm text-secondaryText">Create, edit, and publish website insights.</p>
@@ -693,7 +665,7 @@ export function AdminPage() {
                             className="grid h-10 w-10 place-items-center rounded-lg border border-border text-secondaryText hover:bg-surface"
                             aria-label={`Edit ${article.title}`}
                           >
-                            <Article size={18} />
+                            <Pencil size={18} />
                           </button>
                           <button
                             type="button"
@@ -708,7 +680,7 @@ export function AdminPage() {
                             className="grid h-10 w-10 place-items-center rounded-lg border border-border text-danger hover:bg-danger-bg"
                             aria-label={`Delete ${article.title}`}
                           >
-                            <Eraser size={18} />
+                            <Trash2 size={18} />
                           </button>
                         </div>
                       </div>
@@ -717,17 +689,24 @@ export function AdminPage() {
                 )}
               </div>
             </section>
+          ) : activeTab === 'team' ? (
+            <AdminTeamPanel />
           ) : (
-            <section>
+            <section className="motion-safe:animate-enter-up">
               <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <p className="text-sm text-secondaryText">Review and manage contact form enquiries.</p>
+                  <p className="text-sm text-secondaryText">
+                    Review complete requests submitted through the website contact form.
+                  </p>
                   <div className="mt-4 flex gap-2">
-                    {(['all', 'new', 'read', 'archived'] as const).map((filter) => (
+                    {(['all', 'new', 'read', 'replied', 'archived'] as const).map((filter) => (
                       <button
                         key={filter}
                         type="button"
-                        onClick={() => setSubmissionFilter(filter)}
+                        onClick={() => {
+                          setSubmissionFilter(filter);
+                          setSelectedSubmission(null);
+                        }}
                         className={`rounded-full px-3 py-1.5 text-xs font-semibold capitalize ${
                           submissionFilter === filter
                             ? 'bg-secondary text-white'
@@ -748,14 +727,43 @@ export function AdminPage() {
                   <DownloadSimple size={18} /> Export CSV
                 </button>
               </div>
-              <SearchField value={search} onChange={setSearch} placeholder="Search name, company, email…" />
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <SearchField
+                  value={search}
+                  onChange={(value) => {
+                    setSearch(value);
+                    setSelectedSubmission(null);
+                  }}
+                  placeholder="Search name, role, company, location, email, phone, service, or message…"
+                />
+                <div className="w-full sm:min-w-56 sm:max-w-72">
+                  <Dropdown
+                    name="service-filter"
+                    aria-label="Filter by requested service"
+                    value={serviceFilter}
+                    onChange={(service) => {
+                      setServiceFilter(service);
+                      setSelectedSubmission(null);
+                    }}
+                    placeholder="All requested services"
+                    options={[
+                      { value: 'all', label: 'All requested services' },
+                      ...CONTACT_SERVICES,
+                    ]}
+                  />
+                </div>
+              </div>
               <div className="mt-4 grid gap-4 xl:grid-cols-[minmax(0,1.15fr)_minmax(320px,0.85fr)]">
                 <div className="overflow-hidden rounded-xl border border-border bg-white">
                   {filteredSubmissions.length === 0 ? (
                     <EmptyState
                       icon={<EnvelopeSimple size={26} />}
                       title="No enquiries found"
-                      description="New contact form submissions will appear here."
+                      description={
+                        submissionFilter === 'all' && serviceFilter === 'all' && !search.trim()
+                          ? 'New contact form submissions will appear here.'
+                          : 'There are no requests matching the filters you selected.'
+                      }
                     />
                   ) : (
                     <div className="divide-y divide-border">
@@ -777,7 +785,8 @@ export function AdminPage() {
                             <div className="min-w-0">
                               <p className="truncate font-semibold">{submission.full_name}</p>
                               <p className="mt-1 truncate text-sm text-secondaryText">
-                                {submission.company} · {submission.service}
+                                {submission.role ? `${submission.role} · ` : ''}
+                                {submission.company} · {submission.location}
                               </p>
                             </div>
                             <span className="shrink-0 text-[11px] text-muted">
@@ -787,7 +796,10 @@ export function AdminPage() {
                           <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-secondaryText">
                             {submission.message}
                           </p>
-                          <span className="mt-3 inline-flex rounded-full bg-surface px-2.5 py-1 text-[11px] font-semibold capitalize text-secondaryText">
+                          <span className="mt-3 inline-flex rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-semibold text-primary-text">
+                            {submission.service}
+                          </span>
+                          <span className="ml-2 inline-flex rounded-full bg-surface px-2.5 py-1 text-[11px] font-semibold capitalize text-secondaryText">
                             {submission.status}
                           </span>
                         </button>
@@ -795,10 +807,12 @@ export function AdminPage() {
                     </div>
                   )}
                 </div>
-                {selectedSubmission ? (
+                {visibleSelectedSubmission ? (
                   <SubmissionDetails
-                    submission={selectedSubmission}
-                    onStatusChange={(status) => void updateSubmissionStatus(selectedSubmission, status)}
+                    submission={visibleSelectedSubmission}
+                    onStatusChange={(status) =>
+                      void updateSubmissionStatus(visibleSelectedSubmission, status)
+                    }
                   />
                 ) : (
                   <div className="hidden min-h-64 place-items-center rounded-xl border border-dashed border-border bg-white p-8 text-center text-sm text-muted xl:grid">
@@ -812,10 +826,10 @@ export function AdminPage() {
       </div>
 
       {editorOpen && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#08100dcc] p-0 backdrop-blur-sm sm:items-center sm:p-5">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#08100dcc] p-0 backdrop-blur-sm motion-safe:animate-fade-in sm:items-center sm:p-5">
           <form
             onSubmit={saveArticle}
-            className="max-h-[94vh] w-full max-w-3xl overflow-y-auto rounded-t-2xl bg-white p-5 shadow-2xl sm:rounded-2xl sm:p-7"
+            className="max-h-[94svh] w-full max-w-3xl overflow-y-auto rounded-t-2xl bg-white p-5 shadow-2xl motion-safe:animate-enter-up sm:rounded-2xl sm:p-7"
           >
             <div className="mb-6 flex items-start justify-between gap-4">
               <div>
@@ -830,7 +844,7 @@ export function AdminPage() {
                 className="grid h-10 w-10 place-items-center rounded-lg border border-border hover:bg-surface"
                 aria-label="Close editor"
               >
-                <Cross size={20} />
+                <X size={20} />
               </button>
             </div>
             {error && <p role="alert" className="mb-4 rounded-lg bg-danger-bg p-3 text-sm text-danger">{error}</p>}
@@ -855,10 +869,39 @@ export function AdminPage() {
                 Article body <span className="font-normal text-muted">(separate paragraphs with a blank line)</span>
                 <textarea className={`${textareaClass} min-h-48`} value={draft.body} onChange={(event) => updateDraft('body', event.target.value)} required />
               </label>
-              <label className="text-sm font-medium sm:col-span-2">
-                Cover image URL
-                <input className={inputClass} type="url" value={draft.image} onChange={(event) => updateDraft('image', event.target.value)} required />
-              </label>
+              <div className="space-y-3 sm:col-span-2">
+                <label className="block text-sm font-medium">
+                  Upload cover image
+                  <input
+                    className={`${inputClass} h-auto py-2`}
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/avif"
+                    onChange={(event) => setImageFile(event.target.files?.[0] ?? null)}
+                  />
+                </label>
+                <p className="text-xs text-muted">
+                  JPG, PNG, WebP, or AVIF · up to 8 MB · uploads to the private-write, public-read
+                  article-covers bucket.
+                </p>
+                <label className="block text-sm font-medium">
+                  Or use an existing cover image URL
+                  <input
+                    className={inputClass}
+                    type="url"
+                    value={draft.image}
+                    onChange={(event) => updateDraft('image', event.target.value)}
+                    required={!imageFile}
+                    placeholder="https://…"
+                  />
+                </label>
+                {(imagePreview || draft.image) && (
+                  <img
+                    src={imagePreview || draft.image}
+                    alt=""
+                    className="mt-2 aspect-[16/7] max-h-56 w-full rounded-lg bg-surface object-cover"
+                  />
+                )}
+              </div>
               <label className="text-sm font-medium sm:col-span-2">
                 Image description for accessibility
                 <input className={inputClass} value={draft.image_alt} onChange={(event) => updateDraft('image_alt', event.target.value)} required />
@@ -913,7 +956,7 @@ function Overview({
   ];
 
   return (
-    <div>
+    <div className="motion-safe:animate-enter-up">
       <div className="mb-7">
         <p className="text-sm text-secondaryText">A quick view of your publishing and enquiry activity.</p>
       </div>
@@ -1047,7 +1090,9 @@ function SubmissionDetails({
             {submission.status}
           </span>
           <h2 className="mt-3 font-display text-xl font-semibold">{submission.full_name}</h2>
-          <p className="mt-1 text-sm text-secondaryText">{submission.role} · {submission.company}</p>
+          <p className="mt-1 text-sm text-secondaryText">
+            {[submission.role, submission.company].filter(Boolean).join(' · ') || 'Contact request'}
+          </p>
         </div>
         <time className="inline-flex shrink-0 items-center gap-1 text-xs text-muted">
           <CalendarBlank size={15} /> {formatDate(submission.created_at)}
@@ -1064,6 +1109,11 @@ function SubmissionDetails({
         <a href={`mailto:${submission.email}?subject=${encodeURIComponent('Re: Metro Finance enquiry')}`} className="inline-flex h-10 items-center gap-2 rounded-lg bg-secondary px-3 text-sm font-semibold text-white hover:bg-primary">
           <EnvelopeSimple size={17} /> Reply
         </a>
+        {submission.status !== 'replied' && (
+          <button type="button" onClick={() => onStatusChange('replied')} className="inline-flex h-10 items-center gap-2 rounded-lg border border-border px-3 text-sm font-semibold hover:bg-surface">
+            <CheckCircle size={17} /> Mark replied
+          </button>
+        )}
         {submission.status !== 'archived' ? (
           <button type="button" onClick={() => onStatusChange('archived')} className="inline-flex h-10 items-center gap-2 rounded-lg border border-border px-3 text-sm font-semibold hover:bg-surface">
             <Archive size={17} /> Archive

@@ -1,7 +1,11 @@
-import { useState, type FC, type FormEvent } from 'react';
-import { ArrowRight, CaretDown, CheckCircle, Info } from '@/components/ui/icons';
+import { useEffect, useState, type FC, type FormEvent } from 'react';
+import { ArrowRight, CheckCircle, Info } from '@/components/ui/icons';
 import { Container } from '@/components/layout';
-import { isSupabaseConfigured, requireSupabase } from '@/lib/supabase';
+import { Dropdown } from '@/components/ui';
+import { createContactSubmission, type ContactSubmissionInput } from '@/data/adminPortal';
+import { CONTACT_SERVICES } from '@/data/contactServices';
+import { fetchNigeriaStates, NIGERIA_STATES_FALLBACK } from '@/data/nigeriaStates';
+import { isSupabaseConfigured } from '@/lib/supabase';
 
 const fieldClass =
   'mt-1 h-10 w-full rounded-sm border border-border bg-white px-3 text-xs text-foreground placeholder:text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20';
@@ -10,6 +14,30 @@ export const ContactSection: FC = () => {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
+  const [states, setStates] = useState<string[]>([]);
+  const [statesLoading, setStatesLoading] = useState(true);
+  const [statesError, setStatesError] = useState('');
+  const [retryStates, setRetryStates] = useState(0);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setStatesLoading(true);
+    setStatesError('');
+    void fetchNigeriaStates(controller.signal)
+      .then(setStates)
+      .catch((_caught: unknown) => {
+        if (controller.signal.aborted) return;
+        setStates(NIGERIA_STATES_FALLBACK);
+        setStatesError(
+          'We could not refresh the state directory. Your saved list of Nigerian states is ready to use.',
+        );
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setStatesLoading(false);
+      });
+
+    return () => controller.abort();
+  }, [retryStates]);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -20,19 +48,22 @@ export const ContactSection: FC = () => {
     setError('');
 
     try {
-      const { error: submissionError } = await requireSupabase()
-        .from('contact_submissions')
-        .insert({
-          full_name: String(formData.get('Full name') ?? '').trim(),
-          role: String(formData.get('Role') ?? '').trim(),
-          company: String(formData.get('Company') ?? '').trim(),
-          location: String(formData.get('Location') ?? ''),
-          email: String(formData.get('Email') ?? '').trim(),
-          phone: String(formData.get('Phone number') ?? '').trim(),
-          service: String(formData.get('Service') ?? ''),
-          message: String(formData.get('Message') ?? '').trim(),
-        });
-      if (submissionError) throw submissionError;
+      const location = String(formData.get('Location') ?? '').trim();
+      const service = String(formData.get('Service') ?? '').trim();
+      if (!location) throw new Error('Please select your location.');
+      if (!service) throw new Error('Please select the service you need.');
+
+      const submission: ContactSubmissionInput = {
+        full_name: String(formData.get('Full name') ?? '').trim(),
+        role: String(formData.get('Role') ?? '').trim(),
+        company: String(formData.get('Company') ?? '').trim(),
+        location,
+        email: String(formData.get('Email') ?? '').trim(),
+        phone: String(formData.get('Phone number') ?? '').trim(),
+        service,
+        message: String(formData.get('Message') ?? '').trim(),
+      };
+      await createContactSubmission(submission);
       form.reset();
       setSubmitted(true);
     } catch (caught) {
@@ -72,17 +103,30 @@ export const ContactSection: FC = () => {
               </label>
               <label className="text-xs font-medium">
                 Location
-                <span className="relative block">
-                  <select className={`${fieldClass} appearance-none pr-9`} name="Location" defaultValue="" required>
-                    <option value="" disabled>
-                      Select an option
-                    </option>
-                    <option>Lagos</option>
-                    <option>Abuja</option>
-                    <option>Other</option>
-                  </select>
-                  <CaretDown size={15} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted" />
-                </span>
+                <Dropdown
+                  name="Location"
+                  aria-label="Location"
+                  defaultValue=""
+                  required
+                  disabled={statesLoading || states.length === 0}
+                  placeholder={statesLoading ? 'Loading states…' : 'Select your state'}
+                  options={states.map((state) => ({ value: state, label: state }))}
+                />
+                {statesError && (
+                  <span className="mt-2 flex items-start gap-2 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] leading-relaxed text-amber-900" role="status">
+                    <Info size={14} className="mt-0.5 shrink-0" />
+                    <span>
+                      {statesError}{' '}
+                      <button
+                        type="button"
+                        onClick={() => setRetryStates((attempt) => attempt + 1)}
+                        className="font-semibold underline underline-offset-2"
+                      >
+                        Refresh list
+                      </button>
+                    </span>
+                  </span>
+                )}
               </label>
               <label className="text-xs font-medium">
                 Email
@@ -94,18 +138,14 @@ export const ContactSection: FC = () => {
               </label>
               <label className="text-xs font-medium sm:col-span-2">
                 What do you need?
-                <span className="relative block">
-                  <select className={`${fieldClass} appearance-none pr-9`} name="Service" defaultValue="" required>
-                    <option value="" disabled>
-                      Select an option
-                    </option>
-                    <option>Growth advisory</option>
-                    <option>Capital and Funding solutions</option>
-                    <option>Digital advisory</option>
-                    <option>Other</option>
-                  </select>
-                  <CaretDown size={15} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted" />
-                </span>
+                <Dropdown
+                  name="Service"
+                  aria-label="Requested service"
+                  defaultValue=""
+                  required
+                  placeholder="Select an option"
+                  options={CONTACT_SERVICES}
+                />
               </label>
               <label className="text-xs font-medium sm:col-span-2">
                 Message
@@ -118,7 +158,7 @@ export const ContactSection: FC = () => {
               </label>
             </div>
             {submitted && (
-              <p role="status" className="mt-4 flex items-center gap-2 text-sm text-success-text">
+              <p role="status" className="mt-4 flex items-center gap-2 text-sm text-success-text motion-safe:animate-enter-up">
                 <CheckCircle size={19} /> Thank you. Your enquiry has been received.
               </p>
             )}
