@@ -21,7 +21,7 @@ export const ServicesSection: FC = () => {
           }`}
         >
           <p className="type-eyebrow mb-4 text-sm text-muted">What we offer</p>
-          <h2 className="font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
+          <h2 className="font-display text-2xl font-medium leading-tight tracking-tight sm:text-3xl lg:text-4xl">
             We are a growth advisory and capital solutions firm.
           </h2>
         </div>
@@ -42,7 +42,7 @@ export const ServicesSection: FC = () => {
               <article
                 key={service.id}
                 style={{ transitionDelay: `${index * 90}ms` }}
-                className={`group flex min-h-[236px] flex-col bg-surface p-6 sm:p-8 ${placement} motion-safe:transition-[opacity,transform,filter,box-shadow] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                className={`group flex min-h-[236px] flex-col bg-surface p-5 sm:p-8 ${placement} motion-safe:transition-[opacity,transform,filter,box-shadow] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   cardsReveal.visible
                     ? 'translate-y-0 opacity-100 blur-0'
                     : 'translate-y-6 opacity-0 blur-sm'
@@ -56,10 +56,10 @@ export const ServicesSection: FC = () => {
                   <Icon size={24} />
                 </IconBox>
                 <div className="mt-8">
-                  <h3 className="font-display text-2xl font-semibold leading-snug tracking-tight lg:text-xl">
+                  <h3 className="font-display text-xl font-semibold leading-snug tracking-tight sm:text-2xl lg:text-xl">
                     {service.title}
                   </h3>
-                  <p className="mt-3 max-w-[620px] text-base leading-relaxed text-secondaryText lg:text-sm">
+                  <p className="mt-3 max-w-[620px] text-sm leading-relaxed text-secondaryText sm:text-base lg:text-sm">
                     {service.description}
                   </p>
                 </div>
@@ -68,7 +68,7 @@ export const ServicesSection: FC = () => {
           })}
           <article
             style={{ transitionDelay: `${SERVICES.length * 90}ms` }}
-            className={`group relative flex min-h-[300px] flex-col justify-between overflow-hidden bg-secondary p-6 text-white md:col-start-1 md:row-start-2 md:col-span-4 md:min-h-[236px] sm:p-8 motion-safe:transition-[opacity,transform,filter,box-shadow] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            className={`group relative flex min-h-[300px] flex-col justify-between overflow-hidden bg-secondary p-5 text-white md:col-start-1 md:row-start-2 md:col-span-4 md:min-h-[236px] sm:p-8 motion-safe:transition-[opacity,transform,filter,box-shadow] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] ${
               cardsReveal.visible
                 ? 'translate-y-0 opacity-100 blur-0'
                 : 'translate-y-6 opacity-0 blur-sm'
@@ -80,7 +80,7 @@ export const ServicesSection: FC = () => {
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-black/10" />
-            <h3 className="relative max-w-[280px] font-display text-2xl font-medium uppercase leading-tight">
+            <h3 className="relative max-w-[280px] font-display text-xl font-medium uppercase leading-tight sm:text-2xl">
               Built around
               <br />
               follow-through.
