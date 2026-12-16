@@ -55,9 +55,9 @@ export const HeroSection: FC = () => {
     void incoming
       .play()
       .then(() => {
-        outgoing.pause();
         setActiveLayer(1 - activeLayer);
         transitionTimer.current = window.setTimeout(() => {
+          outgoing.pause();
           setVideoIndex((current) => (current + 1) % HERO_VIDEOS.length);
           transitionStarted.current = false;
         }, VIDEO_FADE_DURATION);
