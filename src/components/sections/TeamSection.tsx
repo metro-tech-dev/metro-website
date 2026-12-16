@@ -4,6 +4,90 @@ import { getTeamMembers } from '@/data/teamPortal';
 import { TEAM_MEMBERS } from '@/data/teamMembers';
 import { Container, Section } from '@/components/layout';
 
+type TeamMember = (typeof TEAM_MEMBERS)[number];
+
+/**
+ * Card layout follows the design (550 x 642):
+ * - the grayscale photo fills the entire card, edge to edge, top to bottom
+ * - name and role sit directly on the photo (no header background)
+ * - a soft dark fade at the top keeps the text readable on any photo
+ * - a translucent green-grey footer holds the LinkedIn icon and bio
+ * Sizes use container units (cqw) so the card scales like the design.
+ */
+const CARD_BASE =
+  'relative overflow-hidden rounded-sm bg-[#eeeeee] [container-type:inline-size]';
+
+// Focus point of the portrait inside the card.
+// '50% 0%' keeps the top of the photo; raise the second number to shift
+// the image up (shows more chin/neck), lower it to show more headroom.
+const PHOTO_POSITION = '50% 0%';
+
+// Header text colours. If you later switch to photos with a plain light-grey
+// top (like the design), set NAME_COLOR to 'text-[#2b2b2b]', ROLE_COLOR to
+// 'text-[#2fb84c]', and set SHOW_TOP_FADE to false.
+const NAME_COLOR = 'text-white';
+const ROLE_COLOR = 'text-[#5ee07f]';
+const SHOW_TOP_FADE = true;
+
+const MemberPhoto: FC<{ member: TeamMember; className?: string; eager?: boolean }> = ({
+  member,
+  className = '',
+  eager = false,
+}) => (
+  <>
+    <img
+      src={member.image}
+      alt={member.imageAlt}
+      loading={eager ? 'eager' : 'lazy'}
+      style={{ objectPosition: PHOTO_POSITION }}
+      className={`absolute inset-0 h-full w-full object-cover grayscale ${className}`}
+    />
+    {SHOW_TOP_FADE && (
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-[34%] bg-gradient-to-b from-black/60 via-black/25 to-transparent"
+      />
+    )}
+  </>
+);
+
+const MemberHeader: FC<{ member: TeamMember }> = ({ member }) => (
+  <div className="pointer-events-none absolute inset-x-0 top-0 z-[2] px-[5.8cqw] pt-[5.8cqw]">
+    <h3
+      className={`font-display text-[clamp(1.4rem,5.8cqw,2.1rem)] font-semibold leading-tight tracking-tight [text-shadow:0_1px_6px_rgba(0,0,0,0.35)] ${NAME_COLOR}`}
+    >
+      {member.name}
+    </h3>
+    <p
+      className={`mt-[0.8cqw] text-[clamp(0.6875rem,2.55cqw,0.875rem)] font-semibold uppercase tracking-[0.02em] [text-shadow:0_1px_4px_rgba(0,0,0,0.35)] ${ROLE_COLOR}`}
+    >
+      {member.role}
+    </p>
+  </div>
+);
+
+const MemberFooter: FC<{ member: TeamMember }> = ({ member }) => (
+  <div className="absolute inset-x-0 bottom-0 z-[2] min-h-[24.2%] bg-[#829893]/70 px-[5.8cqw] py-[5cqw] text-white backdrop-blur-sm">
+    {member.linkedinUrl && (
+      <a
+        href={member.linkedinUrl}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={`${member.name} on LinkedIn`}
+        className="relative z-[3] mb-[2.2cqw] inline-block text-white transition-opacity hover:opacity-80"
+      >
+        {/* The icon itself is the white rounded square with a see-through "in" */}
+        <span className="block h-[clamp(1.5rem,5.8cqw,2rem)] w-[clamp(1.5rem,5.8cqw,2rem)]">
+          <LinkedinLogo size="100%" weight="fill" />
+        </span>
+      </a>
+    )}
+    <p className="max-w-xl text-[clamp(0.75rem,2.55cqw,0.875rem)] leading-[1.55] text-white">
+      {member.bio}
+    </p>
+  </div>
+);
+
 export const TeamSection: FC = () => {
   const [members, setMembers] = useState(TEAM_MEMBERS);
   const [activeId, setActiveId] = useState(TEAM_MEMBERS[0]?.id ?? '');
@@ -48,45 +132,20 @@ export const TeamSection: FC = () => {
             product development. We learn how a business works before shaping what it needs next.
           </p>
         </div>
+
         {loadError && (
           <p role="status" className="mb-4 text-sm text-muted">
             Showing saved team profiles. {loadError}
           </p>
         )}
+
         {activeMember ? (
           <>
-            <div className="relative aspect-[0.854/1] overflow-hidden rounded-sm bg-[#eeeeee] lg:hidden">
-              <div className="absolute inset-0">
-                <img
-                  src={activeMember.image}
-                  alt={activeMember.imageAlt}
-                  className="absolute inset-x-0 bottom-0 top-[19.4%] h-[80.6%] w-full object-cover object-top grayscale"
-                />
-                <div className="absolute inset-x-0 top-0 z-[1] h-[calc(19.4%+32px)] bg-gradient-to-b from-[#eeeeee] via-[#eeeeee] to-transparent px-[5.8%] pt-[6.5%] text-[#171717]">
-                  <h3 className="font-display text-[clamp(1.5rem,5.5vw,2rem)] font-semibold leading-tight">
-                    {activeMember.name}
-                  </h3>
-                  <p className="mt-1 text-[clamp(0.75rem,2.55vw,0.875rem)] font-semibold uppercase tracking-wide text-[#29a844]">
-                    {activeMember.role}
-                  </p>
-                </div>
-                <div className="absolute inset-x-0 bottom-0 min-h-[24.5%] bg-[#829893]/80 p-[5.8%] text-white backdrop-blur-md">
-                  {activeMember.linkedinUrl && (
-                    <a
-                      href={activeMember.linkedinUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`${activeMember.name} on LinkedIn`}
-                      className="relative mb-3 inline-flex h-[clamp(24px,5.8vw,32px)] w-[clamp(24px,5.8vw,32px)] items-center justify-center rounded-sm bg-white text-secondary transition-colors hover:bg-primary hover:text-white"
-                    >
-                      <LinkedinLogo size={20} weight="fill" />
-                    </a>
-                  )}
-                  <p className="max-w-xl text-[clamp(0.75rem,2.55vw,0.875rem)] leading-relaxed text-white/95">
-                    {activeMember.bio}
-                  </p>
-                </div>
-              </div>
+            {/* Mobile and tablet: one large card plus a thumbnail strip */}
+            <div className={`${CARD_BASE} aspect-[0.854/1] lg:hidden`}>
+              <MemberPhoto member={activeMember} eager />
+              <MemberHeader member={activeMember} />
+              <MemberFooter member={activeMember} />
             </div>
 
             <div
@@ -102,86 +161,53 @@ export const TeamSection: FC = () => {
                     key={member.id}
                     type="button"
                     onClick={() => setActiveId(member.id)}
-                    onMouseEnter={() => setActiveId(member.id)}
                     aria-pressed={isActive}
                     aria-label={`View ${member.name}, ${member.role}`}
-                    className="group/thumb overflow-hidden rounded-sm"
+                    className={`overflow-hidden rounded-sm bg-[#eeeeee] transition-opacity duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${
+                      isActive ? 'opacity-100' : 'opacity-60 hover:opacity-100'
+                    }`}
                   >
                     <img
                       src={member.image}
                       alt=""
                       loading="lazy"
-                      className="aspect-[0.68] w-full object-cover object-center grayscale transition duration-300"
+                      style={{ objectPosition: PHOTO_POSITION }}
+                      className="aspect-[0.68] w-full object-cover grayscale"
                     />
                   </button>
                 );
               })}
             </div>
 
+            {/* Desktop: expanding accordion row, the active card matches the design */}
             <div className="hidden gap-2 lg:flex" style={{ height: 500 }}>
               {members.map((member) => {
                 const isActive = member.id === activeMember.id;
                 return (
                   <article
                     key={member.id}
-                    className={`group/card relative min-w-0 overflow-hidden rounded-sm bg-[#eeeeee] transition-[flex] duration-500 motion-reduce:transition-none ${
-                      isActive ? 'flex-[3]' : 'flex-1'
-                    }`}
+                    className={`${CARD_BASE} min-w-0 transition-[flex] duration-500 motion-reduce:transition-none`}
                     style={{ flex: isActive ? '3 1 0%' : '1 1 0%' }}
                   >
-                    <img
-                      src={member.image}
-                      alt={member.imageAlt}
-                      loading="lazy"
-                      className={`absolute inset-x-0 bottom-0 top-[19.4%] h-[80.6%] w-full object-cover object-top grayscale transition duration-500 ${
-                        isActive ? 'scale-100' : 'scale-105'
-                      }`}
+                    <MemberPhoto
+                      member={member}
+                      className={`transition duration-500 ${isActive ? 'scale-100' : 'scale-105'}`}
                     />
-                    {!isActive && (
+
+                    {isActive ? (
+                      <>
+                        <MemberHeader member={member} />
+                        <MemberFooter member={member} />
+                      </>
+                    ) : (
                       <button
                         type="button"
                         onClick={() => setActiveId(member.id)}
                         onMouseEnter={() => setActiveId(member.id)}
                         onFocus={() => setActiveId(member.id)}
                         aria-label={`Show ${member.name}, ${member.role}`}
-                        className="absolute inset-0 z-[1] w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                        className="absolute inset-0 z-[2] h-full w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
                       />
-                    )}
-                    {isActive && (
-                      <>
-                        <button
-                          type="button"
-                          onClick={() => setActiveId(member.id)}
-                          onMouseEnter={() => setActiveId(member.id)}
-                          onFocus={() => setActiveId(member.id)}
-                          aria-label={`${member.name}, selected profile`}
-                          className="absolute inset-0 z-[1] w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
-                        />
-                        <div className="pointer-events-none absolute inset-x-0 top-0 z-[2] h-[calc(19.4%+32px)] bg-gradient-to-b from-[#eeeeee] via-[#eeeeee] to-transparent px-8 pt-8 text-[#171717]">
-                          <h3 className="font-display text-[clamp(1.5rem,2.2vw,2rem)] font-semibold leading-tight">
-                            {member.name}
-                          </h3>
-                          <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-[#29a844]">
-                            {member.role}
-                          </p>
-                        </div>
-                        <div className="absolute inset-x-0 bottom-0 z-[2] bg-[#829893]/80 p-5 text-white backdrop-blur-md">
-                          {member.linkedinUrl && (
-                            <a
-                              href={member.linkedinUrl}
-                              target="_blank"
-                              rel="noreferrer"
-                              aria-label={`${member.name} on LinkedIn`}
-                              className="relative z-[3] mb-3 inline-flex h-8 w-8 items-center justify-center rounded-sm bg-white text-secondary transition-colors hover:bg-primary hover:text-white"
-                            >
-                              <LinkedinLogo size={19} weight="fill" />
-                            </a>
-                          )}
-                          <p className="max-w-xl text-xs leading-relaxed text-white/95 sm:text-sm">
-                            {member.bio}
-                          </p>
-                        </div>
-                      </>
                     )}
                   </article>
                 );
