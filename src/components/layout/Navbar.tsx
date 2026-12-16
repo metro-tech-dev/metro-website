@@ -4,11 +4,7 @@ import { ArrowRight } from '@/components/ui/icons';
 import { PRIMARY_NAV_ITEMS } from '@/config/navigation';
 import { useScrolled } from '@/hooks/useScrolled';
 
-interface NavbarProps {
-  onScheduleCall: () => void;
-}
-
-export const Navbar: FC<NavbarProps> = ({ onScheduleCall }) => {
+export const Navbar: FC = () => {
   const scrolled = useScrolled(64);
   const { pathname } = useLocation();
   const solidBackground = scrolled || pathname !== '/';
@@ -58,13 +54,12 @@ export const Navbar: FC<NavbarProps> = ({ onScheduleCall }) => {
             );
           })}
         </nav>
-        <button
-          type="button"
-          onClick={onScheduleCall}
+        <Link
+          to="/#contact"
           className="inline-flex h-11 items-center gap-2 justify-self-end rounded-sm bg-secondary px-4 text-xs font-semibold text-white shadow-sm transition-colors duration-200 hover:bg-primary focus-visible:bg-primary"
         >
-          Contact Sales <ArrowRight size={15} aria-hidden="true" />
-        </button>
+          Let&apos;s connect <ArrowRight size={15} aria-hidden="true" />
+        </Link>
       </div>
     </header>
   );

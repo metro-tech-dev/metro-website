@@ -12,7 +12,7 @@ export const PageLayout: FC = () => {
   const openScheduleModal = () => setScheduleOpen(true);
   return (
     <ScheduleContext.Provider value={{ openScheduleModal }}>
-      <Navbar onScheduleCall={openScheduleModal} />
+      <Navbar />
       <main><Outlet /></main>
       <Footer />
       <Modal
