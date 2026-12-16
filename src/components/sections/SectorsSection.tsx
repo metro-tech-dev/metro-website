@@ -60,6 +60,8 @@ export const SectorsSection: FC = () => {
                 <img
                   src={sector.image}
                   alt={sector.imageAlt}
+                  loading="lazy"
+                  decoding="async"
                   className="aspect-[1.2/1] w-full object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-105"
                 />
               </div>

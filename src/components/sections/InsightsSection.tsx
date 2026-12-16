@@ -52,6 +52,8 @@ export const InsightsSection: FC = () => {
                 <img
                   src={article.image}
                   alt={article.imageAlt}
+                  loading="lazy"
+                  decoding="async"
                   className="aspect-[16/9] w-full object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-105"
                 />
               </Link>
