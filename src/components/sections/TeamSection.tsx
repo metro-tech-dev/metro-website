@@ -1,5 +1,4 @@
 import { useEffect, useState, type FC } from 'react';
-import { ArrowUpRight } from 'lucide-react';
 import { LinkedinLogo } from '@/components/ui/icons';
 import { getTeamMembers } from '@/data/teamPortal';
 import { TEAM_MEMBERS } from '@/data/teamMembers';
@@ -56,36 +55,34 @@ export const TeamSection: FC = () => {
         )}
         {activeMember ? (
           <>
-            <div className="relative overflow-hidden rounded-md bg-surface lg:hidden">
+            <div className="relative overflow-hidden rounded-sm bg-[#eeeeee] lg:hidden">
               <div className="relative" style={{ height: 'min(620px, 165vw)' }}>
                 <img
                   src={activeMember.image}
                   alt={activeMember.imageAlt}
-                  className="absolute inset-0 h-full w-full object-cover object-center"
+                  className="absolute inset-0 h-full w-full object-cover object-center grayscale"
                 />
-                <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/20" />
-                <div className="absolute inset-x-0 top-0 p-6 text-white sm:p-8">
+                <div className="absolute inset-x-0 top-0 z-[1] h-[132px] bg-[#eeeeee] p-8 text-[#454545]">
                   <h3 className="font-display text-2xl font-semibold leading-tight">
                     {activeMember.name}
                   </h3>
-                  <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-primary sm:text-sm">
+                  <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-[#29a844] sm:text-sm">
                     {activeMember.role}
                   </p>
                 </div>
-                <div className="absolute inset-x-0 bottom-0 bg-[#78918b]/80 p-5 text-white backdrop-blur-md sm:p-6">
+                <div className="absolute inset-x-0 bottom-0 bg-[#829893]/80 p-8 text-white backdrop-blur-md">
                   {activeMember.linkedinUrl && (
                     <a
                       href={activeMember.linkedinUrl}
                       target="_blank"
                       rel="noreferrer"
                       aria-label={`${activeMember.name} on LinkedIn`}
-                      className="relative mb-3 inline-flex h-9 w-9 items-center justify-center rounded-sm bg-white text-secondary transition-colors hover:bg-primary hover:text-white"
+                      className="relative mb-3 inline-flex h-8 w-8 items-center justify-center rounded-sm bg-white text-secondary transition-colors hover:bg-primary hover:text-white"
                     >
                       <LinkedinLogo size={19} weight="fill" />
-                      <ArrowUpRight size={11} className="absolute -right-1 -top-1" />
                     </a>
                   )}
-                  <p className="max-w-xl text-sm leading-relaxed text-white/95">
+                  <p className="max-w-xl text-xs leading-relaxed text-white/95">
                     {activeMember.bio}
                   </p>
                 </div>
@@ -108,16 +105,13 @@ export const TeamSection: FC = () => {
                     onMouseEnter={() => setActiveId(member.id)}
                     aria-pressed={isActive}
                     aria-label={`View ${member.name}, ${member.role}`}
-                    className={`group/thumb overflow-hidden rounded-sm border-2 transition-colors ${
-                      isActive ? 'border-primary' : 'border-transparent'
-                    }`}
+                    className="group/thumb overflow-hidden rounded-sm"
                   >
                     <img
                       src={member.image}
                       alt=""
                       loading="lazy"
-                      className="aspect-[0.78] w-full object-cover object-center transition duration-300"
-                      style={{ filter: isActive ? 'grayscale(0)' : 'grayscale(1)' }}
+                      className="aspect-[0.68] w-full object-cover object-center grayscale transition duration-300"
                     />
                   </button>
                 );
@@ -130,7 +124,7 @@ export const TeamSection: FC = () => {
                 return (
                   <article
                     key={member.id}
-                    className={`group/card relative min-w-0 overflow-hidden rounded-md bg-surface transition-[flex] duration-500 motion-reduce:transition-none ${
+                    className={`group/card relative min-w-0 overflow-hidden rounded-sm bg-[#eeeeee] transition-[flex] duration-500 motion-reduce:transition-none ${
                       isActive ? 'flex-[3]' : 'flex-1'
                     }`}
                     style={{ flex: isActive ? '3 1 0%' : '1 1 0%' }}
@@ -139,10 +133,9 @@ export const TeamSection: FC = () => {
                       src={member.image}
                       alt={member.imageAlt}
                       loading="lazy"
-                      className={`absolute inset-0 h-full w-full object-cover object-center transition duration-500 ${
+                      className={`absolute inset-0 h-full w-full object-cover object-center grayscale transition duration-500 ${
                         isActive ? 'scale-100' : 'scale-105'
                       }`}
-                      style={{ filter: isActive ? 'grayscale(0)' : 'grayscale(1)' }}
                     />
                     {!isActive && (
                       <button
@@ -164,25 +157,24 @@ export const TeamSection: FC = () => {
                           aria-label={`${member.name}, selected profile`}
                           className="absolute inset-0 z-[1] w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
                         />
-                        <div className="pointer-events-none absolute inset-x-0 top-0 z-[2] bg-gradient-to-b from-white/90 via-white/45 to-transparent px-6 pb-12 pt-6">
-                          <h3 className="font-display text-2xl font-semibold leading-tight text-foreground">
+                        <div className="pointer-events-none absolute inset-x-0 top-0 z-[2] h-[104px] bg-[#eeeeee] px-6 pt-6">
+                          <h3 className="font-display text-2xl font-semibold leading-tight text-[#454545]">
                             {member.name}
                           </h3>
-                          <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-primary-text">
+                          <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-[#29a844]">
                             {member.role}
                           </p>
                         </div>
-                        <div className="absolute inset-x-0 bottom-0 z-[2] bg-[#78918b]/80 p-5 text-white backdrop-blur-md">
+                        <div className="absolute inset-x-0 bottom-0 z-[2] bg-[#829893]/80 p-5 text-white backdrop-blur-md">
                           {member.linkedinUrl && (
                             <a
                               href={member.linkedinUrl}
                               target="_blank"
                               rel="noreferrer"
                               aria-label={`${member.name} on LinkedIn`}
-                              className="relative z-[3] mb-3 inline-flex h-9 w-9 items-center justify-center rounded-sm bg-white text-secondary transition-colors hover:bg-primary hover:text-white"
+                              className="relative z-[3] mb-3 inline-flex h-8 w-8 items-center justify-center rounded-sm bg-white text-secondary transition-colors hover:bg-primary hover:text-white"
                             >
                               <LinkedinLogo size={19} weight="fill" />
-                              <ArrowUpRight size={11} className="absolute -right-1 -top-1" />
                             </a>
                           )}
                           <p className="max-w-xl text-xs leading-relaxed text-white/95 sm:text-sm">
