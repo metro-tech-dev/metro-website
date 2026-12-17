@@ -12,10 +12,9 @@ import {
   FilePlus,
   MagnifyingGlass,
 } from '@/components/ui/icons';
-import { LayoutDashboard, LogOut, Menu, Pencil, Trash2, Users, X } from 'lucide-react';
+import { LayoutDashboard, LogOut, Menu, Pencil, Trash2, X } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { isSupabaseConfigured, requireSupabase } from '@/lib/supabase';
-import { AdminTeamPanel } from '@/components/admin/AdminTeamPanel';
 import { Dropdown } from '@/components/ui';
 import { CONTACT_SERVICES } from '@/data/contactServices';
 import {
@@ -35,7 +34,7 @@ import {
   type SubmissionStatus,
 } from '@/data/adminPortal';
 
-type AdminTab = 'overview' | 'articles' | 'team' | 'inbox';
+type AdminTab = 'overview' | 'articles' | 'inbox';
 type ArticleRecord = AdminArticle;
 type SubmissionRecord = ContactSubmission;
 
@@ -70,12 +69,6 @@ const inputClass =
 const textareaClass =
   'mt-2 min-h-28 w-full rounded-lg border border-border bg-white px-3 py-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15';
 
-const TeamNavigationIcon = ({
-  size,
-}: {
-  size: number;
-  weight?: 'fill' | 'regular';
-}) => <Users size={size} />;
 const OverviewNavigationIcon = ({
   size,
 }: {
@@ -453,7 +446,6 @@ export function AdminPage() {
         <nav className="space-y-1">
           {tabButton('overview', 'Overview', OverviewNavigationIcon)}
           {tabButton('articles', 'Blog management', Article)}
-          {tabButton('team', 'Team members', TeamNavigationIcon)}
           {tabButton('inbox', 'Form responses', EnvelopeSimple, newSubmissionCount)}
         </nav>
         <div className="mt-auto space-y-3">
@@ -494,8 +486,6 @@ export function AdminPage() {
                   ? 'Overview'
                   : activeTab === 'articles'
                     ? 'Blog management'
-                    : activeTab === 'team'
-                      ? 'Team members'
                     : 'Form responses'}
               </h1>
             </div>
@@ -546,7 +536,6 @@ export function AdminPage() {
               <nav className="space-y-1">
                 {tabButton('overview', 'Overview', OverviewNavigationIcon)}
                 {tabButton('articles', 'Blog management', Article)}
-                {tabButton('team', 'Team members', TeamNavigationIcon)}
                 {tabButton('inbox', 'Form responses', EnvelopeSimple, newSubmissionCount)}
               </nav>
               <div className="mt-auto space-y-3">
@@ -689,8 +678,6 @@ export function AdminPage() {
                 )}
               </div>
             </section>
-          ) : activeTab === 'team' ? (
-            <AdminTeamPanel />
           ) : (
             <section className="motion-safe:animate-enter-up">
               <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
