@@ -70,7 +70,7 @@ export const HeroSection: FC = () => {
   };
 
   return (
-    <section className="group relative flex min-h-[100svh] items-end overflow-hidden bg-secondary pb-20 pt-28 text-inverse sm:pb-24">
+    <section className="group relative flex min-h-[100svh] items-end overflow-hidden bg-secondary pb-32 pt-28 text-inverse sm:pb-24">
       {videoAvailable &&
         [0, 1].map((layer) => {
           const isActive = layer === activeLayer;
