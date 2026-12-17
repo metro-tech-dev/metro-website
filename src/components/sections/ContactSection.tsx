@@ -119,6 +119,7 @@ export const ContactSection: FC = () => {
                     ...states.map((state) => ({ value: state, label: state })),
                     { value: 'Other', label: 'Other' },
                   ]}
+                  noResultsOption={{ value: 'Other', label: 'Other' }}
                 />
                 {locationValue === 'Other' && (
                   <input

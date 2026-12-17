@@ -17,6 +17,7 @@ export interface DropdownOption {
 
 interface DropdownProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
   options: DropdownOption[];
+  noResultsOption?: DropdownOption;
   placeholder: string;
   name: string;
   defaultValue?: string;
@@ -29,6 +30,7 @@ interface DropdownProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'>
 
 export const Dropdown: FC<DropdownProps> = ({
   options,
+  noResultsOption,
   placeholder,
   name,
   defaultValue = '',
@@ -54,6 +56,7 @@ export const Dropdown: FC<DropdownProps> = ({
       ? options.filter((option) => option.label.toLocaleLowerCase().includes(search))
       : options;
   }, [options, query]);
+  const canSelectNoResultsOption = filteredOptions.length === 0 && query.trim().length > 0;
 
   useEffect(() => {
     const form = rootRef.current?.closest('form');
@@ -104,7 +107,9 @@ export const Dropdown: FC<DropdownProps> = ({
         openDropdown();
         return;
       }
-      setHighlightedIndex((current) => Math.min(current + 1, filteredOptions.length - 1));
+      setHighlightedIndex((current) =>
+        Math.min(current + 1, canSelectNoResultsOption && noResultsOption ? 0 : filteredOptions.length - 1),
+      );
     } else if (event.key === 'ArrowUp') {
       event.preventDefault();
       if (!open) {
@@ -114,7 +119,9 @@ export const Dropdown: FC<DropdownProps> = ({
       setHighlightedIndex((current) => Math.max(current - 1, 0));
     } else if (event.key === 'Enter' && open) {
       event.preventDefault();
-      const option = filteredOptions[highlightedIndex];
+      const option =
+        filteredOptions[highlightedIndex] ??
+        (canSelectNoResultsOption ? noResultsOption : undefined);
       if (option) selectOption(option);
     } else if (event.key === 'Escape' && open) {
       event.preventDefault();
@@ -147,7 +154,15 @@ export const Dropdown: FC<DropdownProps> = ({
           aria-haspopup="listbox"
           aria-autocomplete="list"
           aria-controls={`${id}-listbox`}
-          aria-activedescendant={open && filteredOptions[highlightedIndex] ? `${id}-option-${highlightedIndex}` : undefined}
+          aria-activedescendant={
+            open
+              ? filteredOptions[highlightedIndex]
+                ? `${id}-option-${highlightedIndex}`
+                : canSelectNoResultsOption && noResultsOption
+                  ? `${id}-no-results-option`
+                  : undefined
+              : undefined
+          }
           autoComplete="off"
           disabled={disabled}
           value={open ? query : selectedOption?.label ?? ''}
@@ -219,6 +234,23 @@ export const Dropdown: FC<DropdownProps> = ({
                 </button>
               );
             })
+          ) : canSelectNoResultsOption && noResultsOption ? (
+            <button
+              id={`${id}-no-results-option`}
+              type="button"
+              role="option"
+              aria-selected={selectedValue === noResultsOption.value}
+              onMouseEnter={() => setHighlightedIndex(0)}
+              onMouseDown={(event) => event.preventDefault()}
+              onClick={() => selectOption(noResultsOption)}
+              className={`w-full rounded-md px-3 py-2 text-left text-xs transition-colors sm:py-2.5 sm:text-sm ${
+                highlightedIndex === 0
+                  ? 'bg-surface text-secondary'
+                  : 'text-foreground hover:bg-surface hover:text-secondary'
+              }`}
+            >
+              No matching options. Use {noResultsOption.label} instead.
+            </button>
           ) : (
             <p className="px-3 py-2 text-xs text-muted sm:text-sm" role="status">
               No matching options.
