@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useMemo, useState, type ComponentType, type FormEvent } from 'react';
 import {
   Archive,
   Article,
@@ -69,12 +69,14 @@ const inputClass =
 const textareaClass =
   'mt-2 min-h-28 w-full rounded-lg border border-border bg-white px-3 py-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15';
 
-const OverviewNavigationIcon = ({
-  size,
-}: {
+interface NavigationIconProps {
   size: number;
   weight?: 'fill' | 'regular';
-}) => <LayoutDashboard size={size} />;
+}
+
+type NavigationIcon = ComponentType<NavigationIconProps>;
+
+const OverviewNavigationIcon: NavigationIcon = ({ size }) => <LayoutDashboard size={size} />;
 
 function formatDate(value: string) {
   return new Intl.DateTimeFormat('en', { dateStyle: 'medium' }).format(new Date(value));
@@ -410,7 +412,7 @@ export function AdminPage() {
     setDraft((current) => ({ ...current, [field]: value }));
   };
 
-  const tabButton = (tab: AdminTab, label: string, Icon: typeof Article, count?: number) => (
+  const tabButton = (tab: AdminTab, label: string, Icon: NavigationIcon, count?: number) => (
     <button
       key={tab}
       type="button"
