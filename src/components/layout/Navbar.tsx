@@ -7,15 +7,22 @@ import { useScrolled } from '@/hooks/useScrolled';
 export const Navbar: FC = () => {
   const scrolled = useScrolled(64);
   const { pathname } = useLocation();
-  const solidBackground = scrolled || pathname !== '/';
+  const isHomePage = pathname === '/';
+  const solidBackground = scrolled || !isHomePage;
 
   const linkClassName =
     'group relative py-2 text-sm font-semibold text-white/90 transition-colors duration-200 hover:text-white focus-visible:text-white';
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-header text-white transition-[background-color,box-shadow,backdrop-filter] duration-300 ${
-        solidBackground ? 'bg-secondary/95 shadow-nav backdrop-blur-md' : 'bg-transparent'
+      className={`fixed z-header text-white transition-[background-color,box-shadow,backdrop-filter] duration-300 ${
+        isHomePage
+          ? `inset-x-3 top-3 rounded-md sm:inset-x-5 sm:top-4 lg:inset-x-8 ${
+              solidBackground ? 'bg-secondary/95 shadow-nav backdrop-blur-md' : 'bg-transparent'
+            }`
+          : `inset-x-0 top-0 ${
+              solidBackground ? 'bg-secondary/95 shadow-nav backdrop-blur-md' : 'bg-transparent'
+            }`
       }`}
     >
       <div className="mx-auto grid h-[68px] max-w-content grid-cols-[1fr_auto] items-center px-gutter transition-[height] duration-300 md:px-gutter-md lg:h-[76px] lg:grid-cols-[1fr_auto_1fr] lg:px-gutter-lg">
