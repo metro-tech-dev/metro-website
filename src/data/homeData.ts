@@ -45,7 +45,7 @@ export const SECTORS: SectorItem[] = [
     title: 'Logistics and mobility',
     description:
       'Expanding fleets and routes while managing rising operating costs, cash flow, and asset financing.',
-    image: '/images/logistics.jpg',
+    image: '/images/logistics.jpeg',
     imageAlt: 'Worker handling manufactured rolls at an industrial facility',
   },
   {
@@ -54,7 +54,7 @@ export const SECTORS: SectorItem[] = [
     title: 'Energy',
     description:
       'Funding capital-intensive projects while managing infrastructure costs, regulatory demands, and market uncertainty.',
-    image: '/images/energy.jpg',
+    image: '/images/energy.jpeg',
     imageAlt: 'Stacked shipping containers at a commercial freight port',
   },
   {
@@ -63,7 +63,7 @@ export const SECTORS: SectorItem[] = [
     title: 'Agribusiness',
     description:
       'Scaling production and processing while managing seasonal cash flow, supply-chain constraints, and working capital.',
-    image: '/images/agribusiness.jpg',
+    image: '/images/agribusiness.jpeg',
     imageAlt: 'Wind turbines and solar panels at a renewable energy site',
   },
   {
@@ -72,7 +72,7 @@ export const SECTORS: SectorItem[] = [
     title: 'Financial services',
     description:
       'Supporting financial services businesses with growth strategy, capital planning, and operational structuring.',
-    image: '/images/finance.jpg',
+    image: '/images/finance.jpeg',
     imageAlt: 'Colleagues reviewing charts and a business report',
   },
 ];

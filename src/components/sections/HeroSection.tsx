@@ -1,28 +1,23 @@
 import type { FC } from 'react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Container } from '@/components/layout';
 import { useReveal } from '@/hooks/useReveal';
 
-const VIDEO_FADE_DURATION = 900;
-const HERO_VIDEOS = [
-  '/videos/logistics.mp4',
-  '/videos/energy.mp4',
-  '/videos/agribusiness.mp4',
-  '/videos/finance.mp4',
+const SLIDE_DURATION = 2000;
+
+const HERO_IMAGES = [
+  { src: '/hero/logistics.jpeg', label: 'Logistics and mobility' },
+  { src: '/hero/energy.jpeg', label: 'Energy' },
+  { src: '/hero/agribusiness.jpeg', label: 'Agribusiness' },
+  { src: '/hero/finance.jpg', label: 'Financial services' },
 ];
 
 export const HeroSection: FC = () => {
   const reveal = useReveal<HTMLDivElement>();
-  const [videoIndex, setVideoIndex] = useState(0);
-  const [activeLayer, setActiveLayer] = useState(0);
-  const [videoAvailable, setVideoAvailable] = useState(true);
+  const [activeIndex, setActiveIndex] = useState(0);
   const [reduceMotion, setReduceMotion] = useState(() =>
     window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
-  const videoRefs = useRef<Array<HTMLVideoElement | null>>([]);
-  const transitionStarted = useRef(false);
-  const waitingForNext = useRef(false);
-  const transitionTimer = useRef<number | null>(null);
 
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -31,86 +26,40 @@ export const HeroSection: FC = () => {
     return () => preference.removeEventListener('change', updatePreference);
   }, []);
 
-  useEffect(
-    () => () => {
-      if (transitionTimer.current !== null) window.clearTimeout(transitionTimer.current);
-    },
-    [],
-  );
+  // Auto-advance. The timer restarts whenever the slide changes, so clicking a
+  // dot gives the new picture its full time on screen. Disabled for people who
+  // prefer reduced motion.
+  useEffect(() => {
+    if (reduceMotion || HERO_IMAGES.length < 2) return;
 
-  const startTransition = () => {
-    if (transitionStarted.current || reduceMotion) return;
+    const timer = window.setTimeout(() => {
+      if (document.hidden) return;
+      setActiveIndex((current) => (current + 1) % HERO_IMAGES.length);
+    }, SLIDE_DURATION);
 
-    const outgoing = videoRefs.current[activeLayer];
-    const incoming = videoRefs.current[1 - activeLayer];
-    if (!outgoing || !incoming) return;
-    if (incoming.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) {
-      waitingForNext.current = true;
-      return;
-    }
-
-    transitionStarted.current = true;
-    waitingForNext.current = false;
-    incoming.currentTime = 0;
-    void incoming
-      .play()
-      .then(() => {
-        setActiveLayer(1 - activeLayer);
-        transitionTimer.current = window.setTimeout(() => {
-          outgoing.pause();
-          setVideoIndex((current) => (current + 1) % HERO_VIDEOS.length);
-          transitionStarted.current = false;
-        }, VIDEO_FADE_DURATION);
-      })
-      .catch((error: unknown) => {
-        transitionStarted.current = false;
-        console.error('Could not play the next hero video.', error);
-        setVideoAvailable(false);
-      });
-  };
+    return () => window.clearTimeout(timer);
+  }, [activeIndex, reduceMotion]);
 
   return (
     <section className="group relative flex min-h-[100svh] items-end overflow-hidden bg-secondary pb-32 pt-28 text-inverse sm:pb-24">
-      {videoAvailable &&
-        [0, 1].map((layer) => {
-          const isActive = layer === activeLayer;
-          const clipIndex = (videoIndex + (isActive ? 0 : 1)) % HERO_VIDEOS.length;
+      {HERO_IMAGES.map((image, index) => {
+        const isActive = index === activeIndex;
 
-          return (
-            <video
-              key={layer}
-              ref={(element) => {
-                videoRefs.current[layer] = element;
-              }}
-              src={HERO_VIDEOS[clipIndex]}
-              autoPlay={isActive && !reduceMotion}
-              muted
-              playsInline
-              preload="auto"
-              aria-hidden="true"
-              tabIndex={-1}
-              onTimeUpdate={(event) => {
-                if (
-                  isActive &&
-                  event.currentTarget.duration - event.currentTarget.currentTime <= 1.25
-                ) {
-                  startTransition();
-                }
-              }}
-              onEnded={isActive ? startTransition : undefined}
-              onCanPlay={() => {
-                if (waitingForNext.current) startTransition();
-              }}
-              onError={(event) => {
-                console.error('Could not load a hero video.', event.currentTarget.error);
-                setVideoAvailable(false);
-              }}
-              className={`absolute inset-0 h-full w-full object-cover object-center motion-safe:transition-opacity motion-safe:duration-[900ms] motion-safe:ease-in-out ${
-                isActive ? 'opacity-100' : 'opacity-0'
-              }`}
-            />
-          );
-        })}
+        return (
+          <img
+            key={image.src}
+            src={image.src}
+            alt=""
+            aria-hidden="true"
+            decoding="async"
+            fetchPriority={index === 0 ? 'high' : 'auto'}
+            loading={index === 0 ? 'eager' : 'lazy'}
+            className={`absolute inset-0 h-full w-full object-cover object-center motion-safe:transition-[opacity,transform] motion-safe:duration-[1200ms] motion-safe:ease-in-out ${
+              isActive ? 'scale-100 opacity-100' : 'scale-105 opacity-0'
+            }`}
+          />
+        );
+      })}
       <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-black/25 to-black/20" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-black/10" />
       <Container className="relative z-base w-full">
@@ -129,6 +78,31 @@ export const HeroSection: FC = () => {
           </h1>
         </div>
       </Container>
+
+      {HERO_IMAGES.length > 1 && (
+        <div
+          role="group"
+          aria-label="Choose a hero image"
+          className="absolute bottom-7 left-5 z-base flex items-center gap-2 sm:bottom-10 sm:left-10"
+        >
+          {HERO_IMAGES.map((image, index) => {
+            const isActive = index === activeIndex;
+            return (
+              <button
+                key={image.src}
+                type="button"
+                onClick={() => setActiveIndex(index)}
+                aria-label={`Show ${image.label}`}
+                aria-current={isActive}
+                className={`h-2 rounded-full transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${
+                  isActive ? 'w-8 bg-white' : 'w-2 bg-white/50 hover:bg-white/80'
+                }`}
+              />
+            );
+          })}
+        </div>
+      )}
+
       <a
         href="#trusted-by"
         className="group/scroll absolute bottom-7 right-5 z-base inline-flex flex-col items-center gap-1.5 text-sm font-normal leading-4 text-white transition-colors hover:text-white/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:bottom-10 sm:right-10 sm:gap-2 sm:text-base sm:leading-[18px]"
