@@ -1,10 +1,9 @@
 import type { FC } from 'react';
 import { useEffect, useState } from 'react';
-import { Layers, Users } from 'lucide-react';
+import { Handshake, Layers, Users } from '@/components/ui/icons';
 import { IMPACT_METRICS, type ImpactMetricValue } from '@/data/impactMetrics';
 import { Container, Section } from '@/components/layout';
 import { IconBox } from '@/components/ui';
-import { Handshake } from '@/components/ui/icons';
 import { useReveal } from '@/hooks/useReveal';
 
 const icons = {

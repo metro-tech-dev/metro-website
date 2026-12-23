@@ -1,6 +1,5 @@
 import type { FC } from 'react';
-import { Cpu, Landmark, TrendingUp } from 'lucide-react';
-import { ArrowRight } from '@/components/ui/icons';
+import { ArrowRight, Cpu, Landmark, TrendingUp } from '@/components/ui/icons';
 import { SERVICES } from '@/data/homeData';
 import { Container, Section } from '@/components/layout';
 import { IconBox } from '@/components/ui';

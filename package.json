@@ -13,19 +13,12 @@
     "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\" index.html"
   },
   "dependencies": {
-    "@hookform/resolvers": "^7.0.12",
-    "@phosphor-icons/react": "2.1.10",
     "@supabase/supabase-js": "2.120.0",
-    "clsx": "^2.1.1",
     "country-state-city": "^3.2.1",
     "lucide-react": "^1.92.0",
-    "motion": "^15.0.2",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "react-hook-form": "^7.93.0",
-    "react-router-dom": "^7.5.0",
-    "tailwind-merge": "^3.7.3",
-    "zod": "^4.6.7"
+    "react-router-dom": "^7.5.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.24.0",

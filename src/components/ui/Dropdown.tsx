@@ -229,7 +229,7 @@ export const Dropdown: FC<DropdownProps> = ({
                 >
                   <span>{option.label}</span>
                   {selected && (
-                    <CheckCircle size={16} weight="fill" className="shrink-0 text-primary-text" />
+                    <CheckCircle size={16} className="shrink-0 text-primary-text" />
                   )}
                 </button>
               );

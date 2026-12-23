@@ -24,7 +24,7 @@ export const PageLayout: FC = () => {
         <div className="overflow-hidden rounded-xl border border-border bg-surface">
           <div className="grid h-24 place-items-center bg-secondary text-primary">
             <div className="grid h-12 w-12 place-items-center rounded-full bg-white/10 ring-1 ring-white/15">
-              <CalendarBlank size={24} weight="duotone" />
+              <CalendarBlank size={24} />
             </div>
           </div>
           <div className="p-5 sm:p-6">

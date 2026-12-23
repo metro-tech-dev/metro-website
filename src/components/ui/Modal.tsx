@@ -1,5 +1,5 @@
 import { useEffect, useId, type FC, type ReactNode } from 'react';
-import { X } from 'lucide-react';
+import { X } from '@/components/ui/icons';
 import { useBodyScrollLock } from '@/hooks/useBodyScrollLock';
 const tw = {
   backdrop:

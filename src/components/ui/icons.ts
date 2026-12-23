@@ -1,35 +1,67 @@
-// Use individual client-side exports instead of the package barrel, which also loads SSR modules.
-export { Archive } from '@phosphor-icons/react/dist/csr/Archive';
-export { ArrowDown } from '@phosphor-icons/react/dist/csr/ArrowDown';
-export { ArrowLeft } from '@phosphor-icons/react/dist/csr/ArrowLeft';
-export { ArrowRight } from '@phosphor-icons/react/dist/csr/ArrowRight';
-export { ArrowSquareOut } from '@phosphor-icons/react/dist/csr/ArrowSquareOut';
-export { ArrowUp } from '@phosphor-icons/react/dist/csr/ArrowUp';
-export { CaretRight } from '@phosphor-icons/react/dist/csr/CaretRight';
-export { Article } from '@phosphor-icons/react/dist/csr/Article';
-export { Bank } from '@phosphor-icons/react/dist/csr/Bank';
-export { Briefcase } from '@phosphor-icons/react/dist/csr/Briefcase';
-export { CalendarBlank } from '@phosphor-icons/react/dist/csr/CalendarBlank';
-export { CaretDown } from '@phosphor-icons/react/dist/csr/CaretDown';
-export { ChatCircle } from '@phosphor-icons/react/dist/csr/ChatCircle';
-export { CheckCircle } from '@phosphor-icons/react/dist/csr/CheckCircle';
-export { CircleNotch } from '@phosphor-icons/react/dist/csr/CircleNotch';
-export { Clock } from '@phosphor-icons/react/dist/csr/Clock';
-export { Cross } from '@phosphor-icons/react/dist/csr/Cross';
-export { Cube } from '@phosphor-icons/react/dist/csr/Cube';
-export { DoorOpen } from '@phosphor-icons/react/dist/csr/DoorOpen';
-export { DownloadSimple } from '@phosphor-icons/react/dist/csr/DownloadSimple';
-export { EnvelopeSimple } from '@phosphor-icons/react/dist/csr/EnvelopeSimple';
-export { Eraser } from '@phosphor-icons/react/dist/csr/Eraser';
-export { Eye } from '@phosphor-icons/react/dist/csr/Eye';
-export { EyeSlash } from '@phosphor-icons/react/dist/csr/EyeSlash';
-export { FilePlus } from '@phosphor-icons/react/dist/csr/FilePlus';
-export { Globe } from '@phosphor-icons/react/dist/csr/Globe';
-export { Handshake } from '@phosphor-icons/react/dist/csr/Handshake';
-export { HouseSimple } from '@phosphor-icons/react/dist/csr/HouseSimple';
-export { Info } from '@phosphor-icons/react/dist/csr/Info';
-export { List } from '@phosphor-icons/react/dist/csr/List';
-export { LinkedinLogo } from '@phosphor-icons/react/dist/csr/LinkedinLogo';
-export { LockKey } from '@phosphor-icons/react/dist/csr/LockKey';
-export { MagicWand } from '@phosphor-icons/react/dist/csr/MagicWand';
-export { MagnifyingGlass } from '@phosphor-icons/react/dist/csr/MagnifyingGlass';
+/**
+ * File: src/components/ui/icons.ts
+ * Purpose: Single entry point for all UI icons, re-exported from lucide-react.
+ * Used by: All layout, section, UI, and page components that display icons.
+ * Notes: Import icons from here rather than directly from lucide-react so the icon library stays swappable in one place.
+ */
+
+import { createElement, type FC, type SVGProps } from 'react';
+
+export {
+  Archive,
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUp,
+  BookOpen,
+  Briefcase,
+  Calendar as CalendarBlank,
+  ChevronDown as CaretDown,
+  ChevronRight as CaretRight,
+  CheckCircle2 as CheckCircle,
+  Clock,
+  Cpu,
+  Download as DownloadSimple,
+  ExternalLink as ArrowSquareOut,
+  Eye,
+  EyeOff as EyeSlash,
+  FilePlus2 as FilePlus,
+  FileText as Article,
+  Globe,
+  Handshake,
+  Home as HouseSimple,
+  Info,
+  Landmark,
+  Layers,
+  LayoutDashboard,
+  Loader2 as CircleNotch,
+  Lock as LockKey,
+  LogIn,
+  LogOut,
+  Mail as EnvelopeSimple,
+  Menu,
+  MessageCircle as ChatCircle,
+  Pencil,
+  Search as MagnifyingGlass,
+  Trash2,
+  TrendingUp,
+  Users,
+  X,
+  X as Cross,
+} from 'lucide-react';
+export type { LucideIcon } from 'lucide-react';
+
+export const LinkedinLogo: FC<SVGProps<SVGSVGElement>> = ({ className = '', ...props }) =>
+  createElement(
+    'svg',
+    {
+      'aria-hidden': true,
+      viewBox: '0 0 24 24',
+      fill: 'currentColor',
+      className,
+      ...props,
+    },
+    createElement('path', {
+      d: 'M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0Z',
+    }),
+  );

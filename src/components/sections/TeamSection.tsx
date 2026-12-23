@@ -78,7 +78,7 @@ const MemberFooter: FC<{ member: TeamMember }> = ({ member }) => (
       >
         {/* The icon itself is the white rounded square with a see-through "in" */}
         <span className="block h-[clamp(1.5rem,5.8cqw,2rem)] w-[clamp(1.5rem,5.8cqw,2rem)]">
-          <LinkedinLogo size="100%" weight="fill" />
+          <LinkedinLogo className="h-full w-full" />
         </span>
       </a>
     )}

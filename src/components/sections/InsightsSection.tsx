@@ -1,7 +1,6 @@
 import type { FC } from 'react';
 import { Link } from 'react-router-dom';
-import { BookOpen, Clock } from 'lucide-react';
-import { ArrowRight } from '@/components/ui/icons';
+import { BookOpen, Clock, ArrowRight } from '@/components/ui/icons';
 import { Container, Section } from '@/components/layout';
 import { useReveal } from '@/hooks/useReveal';
 import { useInsights } from '@/hooks/useInsights';
