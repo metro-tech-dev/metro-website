@@ -1,3 +1,9 @@
+/**
+ * File: src/components/layout/Navbar.tsx
+ * Purpose: Renders the site header and primary navigation.
+ * Used by: PageLayout.
+ * Notes: Uses shared navigation config.
+ */
 import type { FC } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight } from '@/components/ui/icons';
@@ -35,10 +41,7 @@ export const Navbar: FC = () => {
             className="h-auto w-[104px] sm:w-[120px]"
           />
         </Link>
-        <nav
-          className="hidden items-center gap-8 lg:flex"
-          aria-label="Primary navigation"
-        >
+        <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary navigation">
           {PRIMARY_NAV_ITEMS.map((item) => {
             const className = linkClassName;
             const underline = (

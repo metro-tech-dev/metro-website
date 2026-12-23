@@ -1,3 +1,9 @@
+/**
+ * File: src/components/sections/HeroSection.tsx
+ * Purpose: Renders the homepage hero and featured imagery.
+ * Used by: HomePage.
+ * Notes: Uses responsive hero assets.
+ */
 import type { FC } from 'react';
 import { useEffect, useState } from 'react';
 import { Container } from '@/components/layout';
@@ -18,7 +24,7 @@ export const HeroSection: FC = () => {
   const [reduceMotion, setReduceMotion] = useState(() =>
     typeof window !== 'undefined'
       ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      : false,
+      : false
   );
 
   useEffect(() => {
@@ -128,4 +134,3 @@ export const HeroSection: FC = () => {
     </section>
   );
 };
-  

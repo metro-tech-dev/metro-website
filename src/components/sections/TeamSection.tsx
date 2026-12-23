@@ -1,3 +1,9 @@
+/**
+ * File: src/components/sections/TeamSection.tsx
+ * Purpose: Displays team member profiles.
+ * Used by: HomePage.
+ * Notes: Profile content comes from teamMembers.
+ */
 import { useEffect, useState, type FC } from 'react';
 import { LinkedinLogo } from '@/components/ui/icons';
 import { getTeamMembers } from '@/data/teamPortal';
@@ -14,8 +20,7 @@ type TeamMember = (typeof TEAM_MEMBERS)[number];
  * - a translucent green-grey footer holds the LinkedIn icon and bio
  * Sizes use container units (cqw) so the card scales like the design.
  */
-const CARD_BASE =
-  'relative overflow-hidden rounded-sm bg-[#eeeeee] [container-type:inline-size]';
+const CARD_BASE = 'relative overflow-hidden rounded-sm bg-[#eeeeee] [container-type:inline-size]';
 
 // Focus point of the portrait inside the card.
 // '50% 0%' keeps the top of the photo; raise the second number to shift
@@ -101,7 +106,7 @@ export const TeamSection: FC = () => {
         if (!active) return;
         setMembers(rows);
         setActiveId((current) =>
-          rows.some((member) => member.id === current) ? current : rows[0]?.id ?? '',
+          rows.some((member) => member.id === current) ? current : (rows[0]?.id ?? '')
         );
       })
       .catch((caught: unknown) => {

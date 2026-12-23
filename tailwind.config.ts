@@ -1,3 +1,9 @@
+/**
+ * File: tailwind.config.ts
+ * Purpose: Configures Tailwind content scanning and design tokens.
+ * Used by: Tailwind build.
+ * Notes: Shared theme values belong here.
+ */
 import type { Config } from 'tailwindcss';
 
 export default {

@@ -1,3 +1,9 @@
+/**
+ * File: src/components/sections/ImpactSection.tsx
+ * Purpose: Presents company impact metrics.
+ * Used by: HomePage.
+ * Notes: Metric content comes from impactMetrics.
+ */
 import type { FC } from 'react';
 import { useEffect, useState } from 'react';
 import { Handshake, Layers, Users } from '@/components/ui/icons';

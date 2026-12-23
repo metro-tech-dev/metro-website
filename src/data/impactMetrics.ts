@@ -1,3 +1,9 @@
+/**
+ * File: src/data/impactMetrics.ts
+ * Purpose: Defines metrics shown in the impact section.
+ * Used by: ImpactSection.
+ * Notes: Stores presentation data.
+ */
 export interface ImpactMetricValue {
   id: string;
   icon: 'users' | 'handshake' | 'layers';

@@ -21,7 +21,7 @@ type AuthState = 'checking' | 'allowed' | 'denied' | 'error';
 export const AdminGuard: FC<PropsWithChildren> = ({ children }) => {
   const [state, setState] = useState<AuthState>('checking');
   const [failureMessage, setFailureMessage] = useState(
-    'Configure Supabase and apply the admin portal migration before signing in.',
+    'Configure Supabase and apply the admin portal migration before signing in.'
   );
 
   useEffect(() => {

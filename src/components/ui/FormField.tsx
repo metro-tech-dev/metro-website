@@ -15,13 +15,7 @@ export interface FormFieldProps {
   htmlFor?: string;
 }
 
-export const FormField: FC<FormFieldProps> = ({
-  label,
-  required,
-  error,
-  children,
-  htmlFor,
-}) => (
+export const FormField: FC<FormFieldProps> = ({ label, required, error, children, htmlFor }) => (
   <div className="flex w-full flex-col gap-2">
     <label
       htmlFor={htmlFor}

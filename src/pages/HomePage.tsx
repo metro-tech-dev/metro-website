@@ -1,3 +1,9 @@
+/**
+ * File: src/pages/HomePage.tsx
+ * Purpose: Composes homepage sections in display order.
+ * Used by: application route table.
+ * Notes: Section order defines the homepage experience.
+ */
 import type { FC } from 'react';
 import {
   ContactSection,

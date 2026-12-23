@@ -1,3 +1,9 @@
+/**
+ * File: src/data/teamMembers.ts
+ * Purpose: Defines team member profile content.
+ * Used by: TeamSection.
+ * Notes: Image paths reference public assets.
+ */
 import type { TeamMember } from '@/types';
 
 export const TEAM_MEMBERS: TeamMember[] = [

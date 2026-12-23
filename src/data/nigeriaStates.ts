@@ -1,3 +1,9 @@
+/**
+ * File: src/data/nigeriaStates.ts
+ * Purpose: Provides Nigerian state and location options for forms.
+ * Used by: contact and admin forms.
+ * Notes: Static reference data.
+ */
 export const NIGERIA_STATES_FALLBACK = [
   'Abia',
   'Adamawa',
@@ -43,7 +49,7 @@ export async function fetchNigeriaStates(_signal?: AbortSignal): Promise<string[
   const states = State.getStatesOfCountry('NG')
     .map((state) => state.name.trim())
     .map((name) =>
-      name === 'Abuja Federal Capital Territory' ? 'Federal Capital Territory' : name,
+      name === 'Abuja Federal Capital Territory' ? 'Federal Capital Territory' : name
     )
     .filter(Boolean);
 
@@ -51,7 +57,5 @@ export async function fetchNigeriaStates(_signal?: AbortSignal): Promise<string[
     throw new Error('The local Nigeria state directory is temporarily unavailable.');
   }
 
-  return [...new Set([...states, 'Federal Capital Territory'])].sort((a, b) =>
-    a.localeCompare(b),
-  );
+  return [...new Set([...states, 'Federal Capital Territory'])].sort((a, b) => a.localeCompare(b));
 }

@@ -1,3 +1,9 @@
+/**
+ * File: src/data/adminPortal.ts
+ * Purpose: Provides data operations for the administration portal.
+ * Used by: AdminPage.
+ * Notes: Keeps external data access outside UI components.
+ */
 import { requireSupabase } from '@/lib/supabase';
 
 export type ArticleStatus = 'draft' | 'published';
@@ -46,10 +52,7 @@ export interface ContactSubmissionInput {
   message: string;
 }
 
-export type ArticleInput = Omit<
-  AdminArticle,
-  'id' | 'created_at' | 'updated_at'
->;
+export type ArticleInput = Omit<AdminArticle, 'id' | 'created_at' | 'updated_at'>;
 
 const ARTICLE_IMAGE_BUCKET = 'article-covers';
 
@@ -68,7 +71,7 @@ export async function listContactSubmissions(): Promise<ContactSubmission[]> {
   const { data, error } = await requireSupabase()
     .from('contact_submissions')
     .select(
-      'id, full_name, role, company, location, email, phone, service, message, status, created_at',
+      'id, full_name, role, company, location, email, phone, service, message, status, created_at'
     )
     .order('created_at', { ascending: false })
     .returns<ContactSubmission[]>();
@@ -93,10 +96,10 @@ export async function saveArticle(article: ArticleInput, id?: string): Promise<v
 
 export async function setArticleStatus(
   article: Pick<AdminArticle, 'id' | 'published_at'>,
-  status: ArticleStatus,
+  status: ArticleStatus
 ): Promise<void> {
   const publishedAt =
-    status === 'published' ? article.published_at ?? new Date().toISOString() : null;
+    status === 'published' ? (article.published_at ?? new Date().toISOString()) : null;
   const { error } = await requireSupabase()
     .from('articles')
     .update({ status, published_at: publishedAt })
@@ -112,7 +115,7 @@ export async function removeArticle(id: string): Promise<void> {
 
 export async function updateContactSubmissionStatus(
   id: string,
-  status: SubmissionStatus,
+  status: SubmissionStatus
 ): Promise<void> {
   const { error } = await requireSupabase()
     .from('contact_submissions')
@@ -124,7 +127,7 @@ export async function updateContactSubmissionStatus(
 
 export async function uploadArticleCover(
   file: File,
-  articleSlug: string,
+  articleSlug: string
 ): Promise<{ path: string; publicUrl: string }> {
   const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/avif'];
   const maxBytes = 8 * 1024 * 1024;

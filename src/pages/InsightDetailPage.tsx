@@ -1,3 +1,9 @@
+/**
+ * File: src/pages/InsightDetailPage.tsx
+ * Purpose: Renders an individual insight article route.
+ * Used by: application route table.
+ * Notes: Resolves content using the route slug.
+ */
 import { useEffect, useState, type FC } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Clock } from '@/components/ui/icons';
@@ -49,7 +55,12 @@ export const InsightDetailPage: FC = () => {
     return (
       <Section variant="light" className="pt-[108px] sm:pt-[116px] lg:pt-[136px]">
         <Container className="max-w-4xl">
-          <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Insights', to: '/insights' }]} />
+          <Breadcrumbs
+            items={[
+              { label: 'Home', to: '/' },
+              { label: 'Insights', to: '/insights' },
+            ]}
+          />
           <h1 className="font-display text-3xl font-semibold">Article not found</h1>
           <p className="my-4 max-w-xl text-base leading-relaxed text-secondaryText">
             {error || 'The insight you requested could not be found.'}

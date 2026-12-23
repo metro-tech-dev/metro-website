@@ -1,3 +1,9 @@
+/**
+ * File: src/hooks/useReveal.ts
+ * Purpose: Triggers reveal behavior when elements enter the viewport.
+ * Used by: homepage sections.
+ * Notes: Uses IntersectionObserver with cleanup.
+ */
 import { useEffect, useRef, useState } from 'react';
 
 /**

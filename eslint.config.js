@@ -1,3 +1,9 @@
+/**
+ * File: eslint.config.js
+ * Purpose: Configures ESLint rules for the project.
+ * Used by: npm run lint.
+ * Notes: Uses ESLint flat configuration.
+ */
 import js from '@eslint/js';
 import globals from 'globals';
 import reactHooks from 'eslint-plugin-react-hooks';

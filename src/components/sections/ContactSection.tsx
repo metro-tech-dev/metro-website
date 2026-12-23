@@ -1,3 +1,9 @@
+/**
+ * File: src/components/sections/ContactSection.tsx
+ * Purpose: Renders the contact form and contact information section.
+ * Used by: HomePage.
+ * Notes: Submission operations are delegated to data helpers.
+ */
 import { useEffect, useState, type FC, type FormEvent } from 'react';
 import { ArrowRight, CheckCircle, Info } from '@/components/ui/icons';
 import { Container } from '@/components/layout';
@@ -32,7 +38,7 @@ export const ContactSection: FC = () => {
         if (controller.signal.aborted) return;
         setStates(NIGERIA_STATES_FALLBACK);
         setStatesError(
-          'We could not refresh the state directory. Your saved list of Nigerian states is ready to use.',
+          'We could not refresh the state directory. Your saved list of Nigerian states is ready to use.'
         );
       })
       .finally(() => {
@@ -80,7 +86,10 @@ export const ContactSection: FC = () => {
   };
 
   return (
-    <section id="contact" className="relative overflow-hidden bg-background-dark py-12 text-white sm:py-16 lg:py-20">
+    <section
+      id="contact"
+      className="relative overflow-hidden bg-background-dark py-12 text-white sm:py-16 lg:py-20"
+    >
       <img
         src="/images/contact-us.jpg"
         alt=""
@@ -141,7 +150,10 @@ export const ContactSection: FC = () => {
                   />
                 )}
                 {statesError && (
-                  <span className="mt-2 flex items-start gap-2 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] leading-relaxed text-amber-900" role="status">
+                  <span
+                    className="mt-2 flex items-start gap-2 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] leading-relaxed text-amber-900"
+                    role="status"
+                  >
                     <Info size={14} className="mt-0.5 shrink-0" />
                     <span>
                       {statesError}{' '}
@@ -158,11 +170,22 @@ export const ContactSection: FC = () => {
               </label>
               <label className="text-xs font-medium">
                 Email
-                <input className={fieldClass} name="Email" type="email" placeholder="you@email.com" required />
+                <input
+                  className={fieldClass}
+                  name="Email"
+                  type="email"
+                  placeholder="you@email.com"
+                  required
+                />
               </label>
               <label className="text-xs font-medium">
                 Phone Number
-                <input className={fieldClass} name="Phone number" type="tel" placeholder="+00 000 0000" />
+                <input
+                  className={fieldClass}
+                  name="Phone number"
+                  type="tel"
+                  placeholder="+00 000 0000"
+                />
               </label>
               <label className="text-xs font-medium sm:col-span-2">
                 What do you need?
@@ -186,7 +209,10 @@ export const ContactSection: FC = () => {
               </label>
             </div>
             {submitted && (
-              <p role="status" className="mt-4 flex items-center gap-2 text-sm text-success-text motion-safe:animate-enter-up">
+              <p
+                role="status"
+                className="mt-4 flex items-center gap-2 text-sm text-success-text motion-safe:animate-enter-up"
+              >
                 <CheckCircle size={19} /> Thank you. Your enquiry has been received.
               </p>
             )}
@@ -197,7 +223,8 @@ export const ContactSection: FC = () => {
             )}
             {!isSupabaseConfigured && (
               <p className="mt-4 text-xs text-secondaryText">
-                Enquiries are temporarily unavailable because the contact service has not been configured.
+                Enquiries are temporarily unavailable because the contact service has not been
+                configured.
               </p>
             )}
             <button

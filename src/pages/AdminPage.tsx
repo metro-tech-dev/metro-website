@@ -114,7 +114,7 @@ function downloadSubmissions(rows: SubmissionRecord[]) {
       row.status,
     ]
       .map(csvEscape)
-      .join(','),
+      .join(',')
   );
   const blob = new Blob([[headers.map(csvEscape).join(','), ...csvRows].join('\r\n')], {
     type: 'text/csv;charset=utf-8',
@@ -186,11 +186,11 @@ export function AdminPage() {
 
   const newSubmissionCount = useMemo(
     () => submissions.filter((submission) => submission.status === 'new').length,
-    [submissions],
+    [submissions]
   );
   const publishedCount = useMemo(
     () => articles.filter((article) => article.status === 'published').length,
-    [articles],
+    [articles]
   );
   const filteredArticles = useMemo(
     () =>
@@ -200,11 +200,11 @@ export function AdminPage() {
         const matchesSearch =
           !query ||
           [article.title, article.category, article.author_name].some((value) =>
-            value.toLowerCase().includes(query),
+            value.toLowerCase().includes(query)
           );
         return matchesStatus && matchesSearch;
       }),
-    [articleFilter, articles, search],
+    [articleFilter, articles, search]
   );
   const filteredSubmissions = useMemo(
     () =>
@@ -226,11 +226,10 @@ export function AdminPage() {
           ].some((value) => value.toLowerCase().includes(query));
         return matchesStatus && matchesService && matchesSearch;
       }),
-    [search, serviceFilter, submissionFilter, submissions],
+    [search, serviceFilter, submissionFilter, submissions]
   );
-  const visibleSelectedSubmission = filteredSubmissions.find(
-    (submission) => submission.id === selectedSubmission?.id,
-  ) ?? null;
+  const visibleSelectedSubmission =
+    filteredSubmissions.find((submission) => submission.id === selectedSubmission?.id) ?? null;
 
   const startNewArticle = () => {
     setEditing(null);
@@ -288,16 +287,16 @@ export function AdminPage() {
         read_time: draft.read_time.trim(),
         status: currentStatus,
         published_at:
-          currentStatus === 'published' ? editing?.published_at ?? new Date().toISOString() : null,
+          currentStatus === 'published'
+            ? (editing?.published_at ?? new Date().toISOString())
+            : null,
       };
       if (!baseData.slug) throw new Error('Enter a title or a valid URL slug.');
       if (!baseData.title || !baseData.category || !baseData.excerpt) {
         throw new Error('Add a title, category, and short excerpt.');
       }
 
-      const cover = imageFile
-        ? await uploadArticleCover(imageFile, baseData.slug)
-        : null;
+      const cover = imageFile ? await uploadArticleCover(imageFile, baseData.slug) : null;
       uploadedCoverPath = cover?.path ?? null;
       const articleData: ArticleInput = {
         ...baseData,
@@ -318,7 +317,7 @@ export function AdminPage() {
           setError(
             `The article was saved, but its previous cover could not be removed. ${
               caught instanceof Error ? caught.message : 'Please clean it up from Supabase Storage.'
-            }`,
+            }`
           );
         }
       }
@@ -330,7 +329,9 @@ export function AdminPage() {
           await removeArticleCover(uploadedCoverPath);
         } catch (cleanupError) {
           const cleanupMessage =
-            cleanupError instanceof Error ? cleanupError.message : 'Could not clean up the uploaded file.';
+            cleanupError instanceof Error
+              ? cleanupError.message
+              : 'Could not clean up the uploaded file.';
           message = `${message} ${cleanupMessage}`;
         }
       }
@@ -368,7 +369,7 @@ export function AdminPage() {
           setError(
             `Article deleted, but its cover could not be removed from Storage. ${
               caught instanceof Error ? caught.message : ''
-            }`,
+            }`
           );
         }
       }
@@ -377,17 +378,14 @@ export function AdminPage() {
     }
   };
 
-  const updateSubmissionStatus = async (
-    submission: SubmissionRecord,
-    status: SubmissionStatus,
-  ) => {
+  const updateSubmissionStatus = async (submission: SubmissionRecord, status: SubmissionStatus) => {
     setError('');
     try {
       await updateContactSubmissionStatus(submission.id, status);
       const updatedSubmission = { ...submission, status };
       setSelectedSubmission(updatedSubmission);
       setSubmissions((current) =>
-        current.map((item) => (item.id === submission.id ? updatedSubmission : item)),
+        current.map((item) => (item.id === submission.id ? updatedSubmission : item))
       );
       setNotice(`Contact request marked ${status}.`);
     } catch (caught) {
@@ -427,7 +425,9 @@ export function AdminPage() {
       <Icon size={19} strokeWidth={activeTab === tab ? 2.2 : 1.8} />
       {label}
       {count !== undefined && count > 0 && (
-        <span className="ml-auto rounded-full bg-primary px-2 py-0.5 text-xs text-white">{count}</span>
+        <span className="ml-auto rounded-full bg-primary px-2 py-0.5 text-xs text-white">
+          {count}
+        </span>
       )}
     </button>
   );
@@ -559,12 +559,18 @@ export function AdminPage() {
 
         <main className="mx-auto max-w-[1440px] px-5 py-7 sm:px-8 sm:py-9">
           {error && (
-            <div role="alert" className="mb-5 flex items-start gap-3 rounded-xl border border-danger/20 bg-danger-bg p-4 text-sm text-danger">
+            <div
+              role="alert"
+              className="mb-5 flex items-start gap-3 rounded-xl border border-danger/20 bg-danger-bg p-4 text-sm text-danger"
+            >
               <span className="font-semibold">Something went wrong:</span> {error}
             </div>
           )}
           {notice && (
-            <div role="status" className="mb-5 flex items-center gap-2 rounded-xl border border-success/20 bg-success-bg p-4 text-sm text-success-text">
+            <div
+              role="status"
+              className="mb-5 flex items-center gap-2 rounded-xl border border-success/20 bg-success-bg p-4 text-sm text-success-text"
+            >
               <CheckCircle size={19} /> {notice}
             </div>
           )}
@@ -584,7 +590,9 @@ export function AdminPage() {
             <section className="motion-safe:animate-enter-up">
               <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <p className="text-sm text-secondaryText">Create, edit, and publish website insights.</p>
+                  <p className="text-sm text-secondaryText">
+                    Create, edit, and publish website insights.
+                  </p>
                   <div className="mt-4 flex gap-2">
                     {(['all', 'published', 'draft'] as const).map((filter) => (
                       <button
@@ -610,7 +618,11 @@ export function AdminPage() {
                   <FilePlus size={19} /> New article
                 </button>
               </div>
-              <SearchField value={search} onChange={setSearch} placeholder="Search title, category, author…" />
+              <SearchField
+                value={search}
+                onChange={setSearch}
+                placeholder="Search title, category, author…"
+              />
               <div className="mt-4 overflow-hidden rounded-xl border border-border bg-white">
                 {filteredArticles.length === 0 ? (
                   <EmptyState
@@ -621,7 +633,10 @@ export function AdminPage() {
                 ) : (
                   <div className="divide-y divide-border">
                     {filteredArticles.map((article) => (
-                      <div key={article.id} className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:px-5">
+                      <div
+                        key={article.id}
+                        className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:px-5"
+                      >
                         <img
                           src={article.image}
                           alt=""
@@ -818,7 +833,9 @@ export function AdminPage() {
           >
             <div className="mb-6 flex items-start justify-between gap-4">
               <div>
-                <p className="type-eyebrow text-primary-text">{editing ? 'Edit article' : 'New draft'}</p>
+                <p className="type-eyebrow text-primary-text">
+                  {editing ? 'Edit article' : 'New draft'}
+                </p>
                 <h2 className="mt-1 font-display text-2xl font-semibold">
                   {editing ? 'Update your article' : 'Create a blog article'}
                 </h2>
@@ -832,27 +849,62 @@ export function AdminPage() {
                 <X size={20} />
               </button>
             </div>
-            {error && <p role="alert" className="mb-4 rounded-lg bg-danger-bg p-3 text-sm text-danger">{error}</p>}
+            {error && (
+              <p role="alert" className="mb-4 rounded-lg bg-danger-bg p-3 text-sm text-danger">
+                {error}
+              </p>
+            )}
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="text-sm font-medium sm:col-span-2">
                 Article title
-                <input className={inputClass} value={draft.title} onChange={(event) => updateDraft('title', event.target.value)} required maxLength={180} />
+                <input
+                  className={inputClass}
+                  value={draft.title}
+                  onChange={(event) => updateDraft('title', event.target.value)}
+                  required
+                  maxLength={180}
+                />
               </label>
               <label className="text-sm font-medium">
                 URL slug
-                <input className={inputClass} value={draft.slug} onChange={(event) => updateDraft('slug', event.target.value)} placeholder={slugify(draft.title) || 'article-url-slug'} />
+                <input
+                  className={inputClass}
+                  value={draft.slug}
+                  onChange={(event) => updateDraft('slug', event.target.value)}
+                  placeholder={slugify(draft.title) || 'article-url-slug'}
+                />
               </label>
               <label className="text-sm font-medium">
                 Category
-                <input className={inputClass} value={draft.category} onChange={(event) => updateDraft('category', event.target.value)} required maxLength={80} />
+                <input
+                  className={inputClass}
+                  value={draft.category}
+                  onChange={(event) => updateDraft('category', event.target.value)}
+                  required
+                  maxLength={80}
+                />
               </label>
               <label className="text-sm font-medium sm:col-span-2">
                 Short excerpt
-                <textarea className={`${textareaClass} min-h-20`} value={draft.excerpt} onChange={(event) => updateDraft('excerpt', event.target.value)} required maxLength={500} />
+                <textarea
+                  className={`${textareaClass} min-h-20`}
+                  value={draft.excerpt}
+                  onChange={(event) => updateDraft('excerpt', event.target.value)}
+                  required
+                  maxLength={500}
+                />
               </label>
               <label className="text-sm font-medium sm:col-span-2">
-                Article body <span className="font-normal text-muted">(separate paragraphs with a blank line)</span>
-                <textarea className={`${textareaClass} min-h-48`} value={draft.body} onChange={(event) => updateDraft('body', event.target.value)} required />
+                Article body{' '}
+                <span className="font-normal text-muted">
+                  (separate paragraphs with a blank line)
+                </span>
+                <textarea
+                  className={`${textareaClass} min-h-48`}
+                  value={draft.body}
+                  onChange={(event) => updateDraft('body', event.target.value)}
+                  required
+                />
               </label>
               <div className="space-y-3 sm:col-span-2">
                 <label className="block text-sm font-medium">
@@ -889,27 +941,56 @@ export function AdminPage() {
               </div>
               <label className="text-sm font-medium sm:col-span-2">
                 Image description for accessibility
-                <input className={inputClass} value={draft.image_alt} onChange={(event) => updateDraft('image_alt', event.target.value)} required />
+                <input
+                  className={inputClass}
+                  value={draft.image_alt}
+                  onChange={(event) => updateDraft('image_alt', event.target.value)}
+                  required
+                />
               </label>
               <label className="text-sm font-medium">
                 Author name
-                <input className={inputClass} value={draft.author_name} onChange={(event) => updateDraft('author_name', event.target.value)} required />
+                <input
+                  className={inputClass}
+                  value={draft.author_name}
+                  onChange={(event) => updateDraft('author_name', event.target.value)}
+                  required
+                />
               </label>
               <label className="text-sm font-medium">
                 Author role
-                <input className={inputClass} value={draft.author_role} onChange={(event) => updateDraft('author_role', event.target.value)} required />
+                <input
+                  className={inputClass}
+                  value={draft.author_role}
+                  onChange={(event) => updateDraft('author_role', event.target.value)}
+                  required
+                />
               </label>
               <label className="text-sm font-medium sm:col-span-2">
                 Reading time
-                <input className={inputClass} value={draft.read_time} onChange={(event) => updateDraft('read_time', event.target.value)} required />
+                <input
+                  className={inputClass}
+                  value={draft.read_time}
+                  onChange={(event) => updateDraft('read_time', event.target.value)}
+                  required
+                />
               </label>
             </div>
             <div className="mt-7 flex flex-col-reverse justify-end gap-3 border-t border-border pt-5 sm:flex-row">
-              <button type="button" onClick={() => setEditorOpen(false)} className="h-11 rounded-lg border border-border px-5 text-sm font-semibold hover:bg-surface">
+              <button
+                type="button"
+                onClick={() => setEditorOpen(false)}
+                className="h-11 rounded-lg border border-border px-5 text-sm font-semibold hover:bg-surface"
+              >
                 Cancel
               </button>
-              <button type="submit" disabled={saving} className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-secondary px-5 text-sm font-semibold text-white hover:bg-primary disabled:opacity-50">
-                <FilePlus size={18} /> {saving ? 'Saving…' : editing ? 'Save changes' : 'Save as draft'}
+              <button
+                type="submit"
+                disabled={saving}
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-secondary px-5 text-sm font-semibold text-white hover:bg-primary disabled:opacity-50"
+              >
+                <FilePlus size={18} />{' '}
+                {saving ? 'Saving…' : editing ? 'Save changes' : 'Save as draft'}
               </button>
             </div>
           </form>
@@ -935,15 +1016,32 @@ function Overview({
   const recentSubmissions = submissions.slice(0, 5);
   const recentArticles = articles.slice(0, 4);
   const stats = [
-    { label: 'Published articles', value: publishedCount, icon: Article, tone: 'bg-primary/10 text-primary-text' },
-    { label: 'Drafts in progress', value: articles.length - publishedCount, icon: Article, tone: 'bg-warning-bg text-warning' },
-    { label: 'New enquiries', value: newSubmissionCount, icon: EnvelopeSimple, tone: 'bg-secondary/10 text-secondary' },
+    {
+      label: 'Published articles',
+      value: publishedCount,
+      icon: Article,
+      tone: 'bg-primary/10 text-primary-text',
+    },
+    {
+      label: 'Drafts in progress',
+      value: articles.length - publishedCount,
+      icon: Article,
+      tone: 'bg-warning-bg text-warning',
+    },
+    {
+      label: 'New enquiries',
+      value: newSubmissionCount,
+      icon: EnvelopeSimple,
+      tone: 'bg-secondary/10 text-secondary',
+    },
   ];
 
   return (
     <div className="motion-safe:animate-enter-up">
       <div className="mb-7">
-        <p className="text-sm text-secondaryText">A quick view of your publishing and enquiry activity.</p>
+        <p className="text-sm text-secondaryText">
+          A quick view of your publishing and enquiry activity.
+        </p>
       </div>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {stats.map(({ label, value, icon: Icon, tone }) => (
@@ -963,19 +1061,30 @@ function Overview({
               <h2 className="font-semibold">Recent enquiries</h2>
               <p className="mt-1 text-xs text-muted">Latest contact form submissions</p>
             </div>
-            <button type="button" onClick={() => onTabChange('inbox')} className="inline-flex items-center gap-1 text-xs font-semibold text-primary-text">
+            <button
+              type="button"
+              onClick={() => onTabChange('inbox')}
+              className="inline-flex items-center gap-1 text-xs font-semibold text-primary-text"
+            >
               Open inbox <ArrowRight size={15} />
             </button>
           </div>
           {recentSubmissions.length ? (
             <div className="divide-y divide-border">
               {recentSubmissions.map((submission) => (
-                <div key={submission.id} className="flex items-center justify-between gap-3 px-5 py-4">
+                <div
+                  key={submission.id}
+                  className="flex items-center justify-between gap-3 px-5 py-4"
+                >
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold">{submission.full_name}</p>
-                    <p className="mt-1 truncate text-xs text-muted">{submission.company} · {submission.service}</p>
+                    <p className="mt-1 truncate text-xs text-muted">
+                      {submission.company} · {submission.service}
+                    </p>
                   </div>
-                  <span className="shrink-0 text-xs text-muted">{formatDate(submission.created_at)}</span>
+                  <span className="shrink-0 text-xs text-muted">
+                    {formatDate(submission.created_at)}
+                  </span>
                 </div>
               ))}
             </div>
@@ -989,7 +1098,11 @@ function Overview({
               <h2 className="font-semibold">Recently updated articles</h2>
               <p className="mt-1 text-xs text-muted">Drafts and published insights</p>
             </div>
-            <button type="button" onClick={() => onTabChange('articles')} className="inline-flex items-center gap-1 text-xs font-semibold text-primary-text">
+            <button
+              type="button"
+              onClick={() => onTabChange('articles')}
+              className="inline-flex items-center gap-1 text-xs font-semibold text-primary-text"
+            >
               Manage blog <ArrowRight size={15} />
             </button>
           </div>
@@ -1084,27 +1197,60 @@ function SubmissionDetails({
         </time>
       </div>
       <div className="mt-5 space-y-2 border-y border-border py-4 text-sm">
-        <p><span className="text-muted">Email:</span> <a className="text-primary-text hover:underline" href={`mailto:${submission.email}`}>{submission.email}</a></p>
-        {submission.phone && <p><span className="text-muted">Phone:</span> <a className="hover:underline" href={`tel:${submission.phone}`}>{submission.phone}</a></p>}
-        <p><span className="text-muted">Location:</span> {submission.location}</p>
-        <p><span className="text-muted">Interested in:</span> {submission.service}</p>
+        <p>
+          <span className="text-muted">Email:</span>{' '}
+          <a className="text-primary-text hover:underline" href={`mailto:${submission.email}`}>
+            {submission.email}
+          </a>
+        </p>
+        {submission.phone && (
+          <p>
+            <span className="text-muted">Phone:</span>{' '}
+            <a className="hover:underline" href={`tel:${submission.phone}`}>
+              {submission.phone}
+            </a>
+          </p>
+        )}
+        <p>
+          <span className="text-muted">Location:</span> {submission.location}
+        </p>
+        <p>
+          <span className="text-muted">Interested in:</span> {submission.service}
+        </p>
       </div>
-      <p className="whitespace-pre-wrap py-5 text-sm leading-relaxed text-secondaryText">{submission.message}</p>
+      <p className="whitespace-pre-wrap py-5 text-sm leading-relaxed text-secondaryText">
+        {submission.message}
+      </p>
       <div className="flex flex-wrap gap-2 border-t border-border pt-4">
-        <a href={`mailto:${submission.email}?subject=${encodeURIComponent('Re: Metro Finance enquiry')}`} className="inline-flex h-10 items-center gap-2 rounded-lg bg-secondary px-3 text-sm font-semibold text-white hover:bg-primary">
+        <a
+          href={`mailto:${submission.email}?subject=${encodeURIComponent('Re: Metro Finance enquiry')}`}
+          className="inline-flex h-10 items-center gap-2 rounded-lg bg-secondary px-3 text-sm font-semibold text-white hover:bg-primary"
+        >
           <EnvelopeSimple size={17} /> Reply
         </a>
         {submission.status !== 'replied' && (
-          <button type="button" onClick={() => onStatusChange('replied')} className="inline-flex h-10 items-center gap-2 rounded-lg border border-border px-3 text-sm font-semibold hover:bg-surface">
+          <button
+            type="button"
+            onClick={() => onStatusChange('replied')}
+            className="inline-flex h-10 items-center gap-2 rounded-lg border border-border px-3 text-sm font-semibold hover:bg-surface"
+          >
             <CheckCircle size={17} /> Mark replied
           </button>
         )}
         {submission.status !== 'archived' ? (
-          <button type="button" onClick={() => onStatusChange('archived')} className="inline-flex h-10 items-center gap-2 rounded-lg border border-border px-3 text-sm font-semibold hover:bg-surface">
+          <button
+            type="button"
+            onClick={() => onStatusChange('archived')}
+            className="inline-flex h-10 items-center gap-2 rounded-lg border border-border px-3 text-sm font-semibold hover:bg-surface"
+          >
             <Archive size={17} /> Archive
           </button>
         ) : (
-          <button type="button" onClick={() => onStatusChange('read')} className="inline-flex h-10 items-center gap-2 rounded-lg border border-border px-3 text-sm font-semibold hover:bg-surface">
+          <button
+            type="button"
+            onClick={() => onStatusChange('read')}
+            className="inline-flex h-10 items-center gap-2 rounded-lg border border-border px-3 text-sm font-semibold hover:bg-surface"
+          >
             <Clock size={17} /> Restore
           </button>
         )}

@@ -1,3 +1,9 @@
+/**
+ * File: src/pages/InsightsPage.tsx
+ * Purpose: Renders the insights listing route.
+ * Used by: application route table.
+ * Notes: Uses the shared insights hook.
+ */
 import { useState, type FC } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from '@/components/ui/icons';
@@ -35,13 +41,21 @@ export const InsightsPage: FC = () => {
           {error && (
             <div role="alert" className="mb-6 rounded-md bg-danger-bg p-4 text-sm text-danger">
               <p>{error}</p>
-              <button type="button" onClick={() => void refresh()} className="mt-2 font-semibold underline">
+              <button
+                type="button"
+                onClick={() => void refresh()}
+                className="mt-2 font-semibold underline"
+              >
                 Try again
               </button>
             </div>
           )}
 
-          <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter insights by category">
+          <div
+            className="mb-8 flex flex-wrap gap-2"
+            role="group"
+            aria-label="Filter insights by category"
+          >
             {categories.map((category) => (
               <button
                 key={category}
@@ -58,7 +72,9 @@ export const InsightsPage: FC = () => {
             ))}
           </div>
 
-          {loading && <p className="mb-6 text-sm text-secondaryText">Loading published insights…</p>}
+          {loading && (
+            <p className="mb-6 text-sm text-secondaryText">Loading published insights…</p>
+          )}
           {!loading && !error && visibleArticles.length === 0 && (
             <p className="mb-6 text-sm text-secondaryText">
               No published articles found in this category.

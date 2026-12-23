@@ -1,3 +1,9 @@
+/**
+ * File: src/hooks/useBodyScrollLock.ts
+ * Purpose: Locks body scrolling while an overlay is active.
+ * Used by: Modal.
+ * Notes: Restores the previous body style on cleanup.
+ */
 import { useEffect } from 'react';
 
 /**

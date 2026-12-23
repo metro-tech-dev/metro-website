@@ -46,7 +46,7 @@ export async function getPublishedInsights(): Promise<InsightArticle[]> {
   const { data, error } = await client
     .from('articles')
     .select(
-      'slug, category, published_at, read_time, title, excerpt, image, image_alt, author_name, author_role, body',
+      'slug, category, published_at, read_time, title, excerpt, image, image_alt, author_name, author_role, body'
     )
     .eq('status', 'published')
     .order('published_at', { ascending: false });

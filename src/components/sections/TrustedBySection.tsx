@@ -1,3 +1,9 @@
+/**
+ * File: src/components/sections/TrustedBySection.tsx
+ * Purpose: Displays partner and client logos.
+ * Used by: HomePage.
+ * Notes: Logo paths come from homeData.
+ */
 import type { FC } from 'react';
 import { TRUSTED_CLIENTS } from '@/data/homeData';
 import { Container } from '@/components/layout';

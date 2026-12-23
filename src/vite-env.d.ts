@@ -1,3 +1,9 @@
+/**
+ * File: src/vite-env.d.ts
+ * Purpose: Provides Vite client and asset type declarations.
+ * Used by: TypeScript project.
+ * Notes: Keeps browser and asset imports typed.
+ */
 /// <reference types="vite/client" />
 
 interface ImportMetaEnv {

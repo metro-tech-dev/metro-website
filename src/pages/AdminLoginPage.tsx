@@ -94,13 +94,27 @@ export function AdminLoginPage() {
           </p>
 
           {!isSupabaseConfigured && (
-            <p role="alert" className="mt-6 rounded-md border border-warning/40 bg-warning-bg p-4 text-sm text-foreground">
+            <p
+              role="alert"
+              className="mt-6 rounded-md border border-warning/40 bg-warning-bg p-4 text-sm text-foreground"
+            >
               Supabase is not configured. Add its project URL and publishable key to your local
               environment, then apply the admin portal migration.
             </p>
           )}
-          {error && <p role="alert" className="mt-6 rounded-md bg-danger-bg p-4 text-sm text-danger">{error}</p>}
-          {message && <p role="status" className="mt-6 rounded-md bg-success-bg p-4 text-sm text-success-text">{message}</p>}
+          {error && (
+            <p role="alert" className="mt-6 rounded-md bg-danger-bg p-4 text-sm text-danger">
+              {error}
+            </p>
+          )}
+          {message && (
+            <p
+              role="status"
+              className="mt-6 rounded-md bg-success-bg p-4 text-sm text-success-text"
+            >
+              {message}
+            </p>
+          )}
 
           <form onSubmit={handleLogin} className="mt-8 space-y-5">
             <label className="block text-sm font-medium">

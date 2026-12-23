@@ -1,3 +1,9 @@
+/**
+ * File: src/components/ui/Dropdown.tsx
+ * Purpose: Implements the shared searchable dropdown and select control.
+ * Used by: forms and admin pages.
+ * Notes: Supports keyboard interaction and option filtering.
+ */
 import {
   useEffect,
   useId,
@@ -108,7 +114,10 @@ export const Dropdown: FC<DropdownProps> = ({
         return;
       }
       setHighlightedIndex((current) =>
-        Math.min(current + 1, canSelectNoResultsOption && noResultsOption ? 0 : filteredOptions.length - 1),
+        Math.min(
+          current + 1,
+          canSelectNoResultsOption && noResultsOption ? 0 : filteredOptions.length - 1
+        )
       );
     } else if (event.key === 'ArrowUp') {
       event.preventDefault();
@@ -143,7 +152,9 @@ export const Dropdown: FC<DropdownProps> = ({
             : 'border-border hover:border-secondary/50 hover:shadow-md'
         } ${disabled ? 'cursor-not-allowed bg-surface' : ''}`}
       >
-        {open && <MagnifyingGlass size={16} className="ml-3 shrink-0 text-muted" aria-hidden="true" />}
+        {open && (
+          <MagnifyingGlass size={16} className="ml-3 shrink-0 text-muted" aria-hidden="true" />
+        )}
         <input
           ref={inputRef}
           id={id}
@@ -165,7 +176,7 @@ export const Dropdown: FC<DropdownProps> = ({
           }
           autoComplete="off"
           disabled={disabled}
-          value={open ? query : selectedOption?.label ?? ''}
+          value={open ? query : (selectedOption?.label ?? '')}
           placeholder={open ? 'Type to filter…' : placeholder}
           onFocus={() => {
             if (!open && !disabled) openDropdown();
@@ -228,9 +239,7 @@ export const Dropdown: FC<DropdownProps> = ({
                   }`}
                 >
                   <span>{option.label}</span>
-                  {selected && (
-                    <CheckCircle size={16} className="shrink-0 text-primary-text" />
-                  )}
+                  {selected && <CheckCircle size={16} className="shrink-0 text-primary-text" />}
                 </button>
               );
             })

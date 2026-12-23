@@ -1,3 +1,9 @@
+/**
+ * File: src/types/index.ts
+ * Purpose: Defines shared application data and component types.
+ * Used by: data, hooks, and components.
+ * Notes: Keep cross-feature interfaces centralized.
+ */
 export type IconName =
   | 'globe'
   | 'box'

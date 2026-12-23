@@ -1,3 +1,9 @@
+/**
+ * File: src/components/sections/SectorsSection.tsx
+ * Purpose: Presents the sectors served by the company.
+ * Used by: HomePage.
+ * Notes: Image paths reference public assets.
+ */
 import type { FC } from 'react';
 import { ArrowRight } from '@/components/ui/icons';
 import { SECTORS } from '@/data/homeData';

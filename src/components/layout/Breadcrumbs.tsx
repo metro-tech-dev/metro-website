@@ -1,3 +1,9 @@
+/**
+ * File: src/components/layout/Breadcrumbs.tsx
+ * Purpose: Renders accessible breadcrumb navigation for nested pages.
+ * Used by: insight detail route.
+ * Notes: Breadcrumb links reflect the current route hierarchy.
+ */
 import type { FC } from 'react';
 import { Link } from 'react-router-dom';
 import { CaretRight, HouseSimple } from '@/components/ui/icons';

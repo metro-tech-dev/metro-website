@@ -1,3 +1,9 @@
+/**
+ * File: src/components/sections/ServicesSection.tsx
+ * Purpose: Presents the company service offerings.
+ * Used by: HomePage.
+ * Notes: Uses shared section and UI components.
+ */
 import type { FC } from 'react';
 import { ArrowRight, Cpu, Landmark, TrendingUp } from '@/components/ui/icons';
 import { SERVICES } from '@/data/homeData';

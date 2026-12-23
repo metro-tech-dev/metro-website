@@ -1,3 +1,9 @@
+/**
+ * File: src/App.tsx
+ * Purpose: Defines the application routes and shared route guards.
+ * Used by: src/main.tsx.
+ * Notes: Route elements use React Router and lazy loading.
+ */
 import { lazy, Suspense, useLayoutEffect, type FC } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { PageLayout } from '@/components/layout';
@@ -5,21 +11,21 @@ import { HomePage } from '@/pages/HomePage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 
 const InsightsPage = lazy(() =>
-  import('@/pages/InsightsPage').then(({ InsightsPage }) => ({ default: InsightsPage })),
+  import('@/pages/InsightsPage').then(({ InsightsPage }) => ({ default: InsightsPage }))
 );
 const InsightDetailPage = lazy(() =>
   import('@/pages/InsightDetailPage').then(({ InsightDetailPage }) => ({
     default: InsightDetailPage,
-  })),
+  }))
 );
 const AdminGuard = lazy(() =>
-  import('@/components/admin/AdminGuard').then(({ AdminGuard }) => ({ default: AdminGuard })),
+  import('@/components/admin/AdminGuard').then(({ AdminGuard }) => ({ default: AdminGuard }))
 );
 const AdminPage = lazy(() =>
-  import('@/pages/AdminPage').then(({ AdminPage }) => ({ default: AdminPage })),
+  import('@/pages/AdminPage').then(({ AdminPage }) => ({ default: AdminPage }))
 );
 const AdminLoginPage = lazy(() =>
-  import('@/pages/AdminLoginPage').then(({ AdminLoginPage }) => ({ default: AdminLoginPage })),
+  import('@/pages/AdminLoginPage').then(({ AdminLoginPage }) => ({ default: AdminLoginPage }))
 );
 
 const ScrollToTop: FC = () => {

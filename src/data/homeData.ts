@@ -1,9 +1,10 @@
-import type {
-  ClientLogo,
-  InsightArticle,
-  SectorItem,
-  ServiceItem,
-} from '@/types';
+/**
+ * File: src/data/homeData.ts
+ * Purpose: Defines structured presentation data for homepage content.
+ * Used by: homepage sections.
+ * Notes: Includes public partner logo paths.
+ */
+import type { ClientLogo, InsightArticle, SectorItem, ServiceItem } from '@/types';
 
 export const TRUSTED_CLIENTS: ClientLogo[] = [
   { id: 'sapphire-credit', name: 'SapphireCredit', logo: '/patners/SappireCredit.svg' },
@@ -86,8 +87,7 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
     title: 'Why Modular Design Wins for Agri-Brands',
     excerpt:
       'Strong top-line momentum rarely guarantees credit approval when debt service timing clashes with working capital cycles.',
-    image:
-      '/images/insights-1.png',
+    image: '/images/insights-1.png',
     imageAlt: 'Business leader reviewing financial documents in a modern office',
     author: {
       name: 'Amaka Okafor',
@@ -107,8 +107,7 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
     title: 'Why Modular Design Wins for Agri-Brands',
     excerpt:
       'How haulage and distribution operators balance asset acquisition tenors with day-to-day maintenance and fuel liquidity.',
-    image:
-      '/images/insights-2.png',
+    image: '/images/insights-2.png',
     imageAlt: 'Advisory team discussing operational expansion metrics together',
     author: {
       name: 'Alex Johnson',
@@ -128,8 +127,7 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
     title: 'Why Modular Design Wins for Agri-Brands',
     excerpt:
       'Practical steps founders can take six months ahead of a raise to compress due diligence timelines and improve terms.',
-    image:
-      '/images/insights-3.png',
+    image: '/images/insights-3.png',
     imageAlt: 'Executives reviewing quarterly performance dashboards in boardroom',
     author: {
       name: 'Tunde Balogun',

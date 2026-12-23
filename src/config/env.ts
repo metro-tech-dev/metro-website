@@ -1,3 +1,9 @@
+/**
+ * File: src/config/env.ts
+ * Purpose: Reads and exposes public runtime environment configuration.
+ * Used by: Supabase and data modules.
+ * Notes: Never put secrets in client environment variables.
+ */
 interface EnvConfig {
   appName: string;
   appTagline: string;

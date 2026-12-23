@@ -1,3 +1,9 @@
+/**
+ * File: src/components/ui/Modal.tsx
+ * Purpose: Implements the shared accessible modal dialog.
+ * Used by: admin pages.
+ * Notes: Locks body scrolling while open.
+ */
 import { useEffect, useId, type FC, type ReactNode } from 'react';
 import { X } from '@/components/ui/icons';
 import { useBodyScrollLock } from '@/hooks/useBodyScrollLock';

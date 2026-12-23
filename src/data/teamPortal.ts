@@ -1,3 +1,9 @@
+/**
+ * File: src/data/teamPortal.ts
+ * Purpose: Provides team portal data operations.
+ * Used by: team administration UI.
+ * Notes: Keeps external data access outside components.
+ */
 import { TEAM_MEMBERS } from '@/data/teamMembers';
 import { isSupabaseConfigured, requireSupabase } from '@/lib/supabase';
 

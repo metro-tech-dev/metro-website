@@ -1,3 +1,9 @@
+/**
+ * File: src/hooks/useScrolled.ts
+ * Purpose: Tracks whether the document crossed a scroll threshold.
+ * Used by: Navbar and BackToTop.
+ * Notes: Registers and cleans up a passive scroll listener.
+ */
 import { useEffect, useState } from 'react';
 
 /**

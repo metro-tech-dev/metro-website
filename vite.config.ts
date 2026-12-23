@@ -1,3 +1,9 @@
+/**
+ * File: vite.config.ts
+ * Purpose: Configures the Vite development server and production build.
+ * Used by: npm scripts.
+ * Notes: Includes React integration and chunk settings.
+ */
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';

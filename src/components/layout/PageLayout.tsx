@@ -1,3 +1,9 @@
+/**
+ * File: src/components/layout/PageLayout.tsx
+ * Purpose: Composes the shared header, page content, and footer.
+ * Used by: route pages.
+ * Notes: Provides common site chrome.
+ */
 import { useState, type FC } from 'react';
 import { Outlet } from 'react-router-dom';
 import { ScheduleContext } from '@/context/ScheduleContext';
@@ -13,7 +19,9 @@ export const PageLayout: FC = () => {
   return (
     <ScheduleContext.Provider value={{ openScheduleModal }}>
       <Navbar />
-      <main><Outlet /></main>
+      <main>
+        <Outlet />
+      </main>
       <Footer />
       <Modal
         open={scheduleOpen}
@@ -29,13 +37,16 @@ export const PageLayout: FC = () => {
           </div>
           <div className="p-5 sm:p-6">
             <p className="text-sm leading-relaxed text-secondaryText">
-              Share your goals and the support you need. Our team will respond within one business day.
+              Share your goals and the support you need. Our team will respond within one business
+              day.
             </p>
             <a
               href={`mailto:${ENV.contactEmail}?subject=${encodeURIComponent('Schedule a conversation with Metro Finance')}`}
               className="mt-5 inline-flex h-12 w-full items-center justify-between rounded-md bg-primary px-4 text-sm font-semibold text-white transition-colors hover:bg-primary-dark"
             >
-              <span className="flex items-center gap-2"><EnvelopeSimple size={19} /> Email our team</span>
+              <span className="flex items-center gap-2">
+                <EnvelopeSimple size={19} /> Email our team
+              </span>
               <ArrowRight size={18} />
             </a>
           </div>

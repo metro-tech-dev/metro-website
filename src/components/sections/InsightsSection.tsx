@@ -1,3 +1,9 @@
+/**
+ * File: src/components/sections/InsightsSection.tsx
+ * Purpose: Displays featured insights on the homepage.
+ * Used by: HomePage.
+ * Notes: Insight content comes from shared data.
+ */
 import type { FC } from 'react';
 import { Link } from 'react-router-dom';
 import { BookOpen, Clock, ArrowRight } from '@/components/ui/icons';
@@ -26,7 +32,9 @@ export const InsightsSection: FC = () => {
         <div
           ref={headingReveal.ref}
           className={`mb-10 flex items-end justify-between gap-6 lg:mb-14 motion-safe:transition-[opacity,transform,filter] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            headingReveal.visible ? 'translate-y-0 opacity-100 blur-0' : 'translate-y-5 opacity-0 blur-sm'
+            headingReveal.visible
+              ? 'translate-y-0 opacity-100 blur-0'
+              : 'translate-y-5 opacity-0 blur-sm'
           }`}
         >
           <div>
@@ -54,11 +62,7 @@ export const InsightsSection: FC = () => {
           {loading && (
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label="Loading insights">
               {[0, 1, 2].map((item) => (
-                <div
-                  key={item}
-                  className="flex flex-col bg-surface p-4"
-                  aria-hidden="true"
-                >
+                <div key={item} className="flex flex-col bg-surface p-4" aria-hidden="true">
                   <div className="aspect-[16/9] w-full animate-pulse rounded-sm bg-border/60" />
                   <div className="pt-8">
                     <div className="h-3 w-28 animate-pulse rounded bg-border/70" />
