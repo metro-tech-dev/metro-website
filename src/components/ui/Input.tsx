@@ -1,3 +1,21 @@
+/**
+ * File: src/components/ui/Input.tsx
+ * Purpose: Shared single-line text input styled with project design tokens.
+ * Used by: Form views across the application.
+ * Notes: Uses FORM_CONTROL_BASE_CLASS from formStyles.ts for consistent states.
+ */
+
 import type { FC, InputHTMLAttributes } from 'react';
-interface InputProps extends InputHTMLAttributes<HTMLInputElement>{hasError?:boolean}
-export const Input:FC<InputProps>=({hasError=false,className='',...props})=> <input className={`h-11 w-full rounded-input border border-border bg-surface-elevated px-3 text-sm text-foreground placeholder:text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:cursor-not-allowed disabled:bg-disabled-bg disabled:text-disabled-text ${hasError?'border-danger':''} ${className}`} aria-invalid={hasError||undefined} {...props}/>;
+import { FORM_CONTROL_BASE_CLASS, FORM_CONTROL_ERROR_CLASS } from './formStyles';
+
+export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+  hasError?: boolean;
+}
+
+export const Input: FC<InputProps> = ({ hasError = false, className = '', ...props }) => (
+  <input
+    className={`h-11 ${FORM_CONTROL_BASE_CLASS} ${hasError ? FORM_CONTROL_ERROR_CLASS : ''} ${className}`}
+    aria-invalid={hasError || undefined}
+    {...props}
+  />
+);
