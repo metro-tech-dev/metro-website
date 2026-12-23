@@ -2,6 +2,7 @@ import { useEffect, useState, type FC, type FormEvent } from 'react';
 import { ArrowRight, CheckCircle, Info } from '@/components/ui/icons';
 import { Container } from '@/components/layout';
 import { Dropdown } from '@/components/ui';
+import { useReveal } from '@/hooks/useReveal';
 import { createContactSubmission, type ContactSubmissionInput } from '@/data/adminPortal';
 import { CONTACT_SERVICES } from '@/data/contactServices';
 import { fetchNigeriaStates, NIGERIA_STATES_FALLBACK } from '@/data/nigeriaStates';
@@ -11,6 +12,7 @@ const fieldClass =
   'mt-1 h-10 w-full rounded-sm border border-border bg-white px-3 text-xs text-foreground placeholder:text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20';
 
 export const ContactSection: FC = () => {
+  const reveal = useReveal<HTMLDivElement>();
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
@@ -78,15 +80,23 @@ export const ContactSection: FC = () => {
   };
 
   return (
-    <section id="contact" className="relative overflow-hidden bg-secondary py-12 text-white sm:py-16 lg:py-20">
+    <section id="contact" className="relative overflow-hidden bg-background-dark py-12 text-white sm:py-16 lg:py-20">
       <img
-        src="/images/contact-us.png"
+        src="/images/contact-us.jpg"
         alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
         className="absolute inset-0 h-full w-full object-cover object-center"
       />
       <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/55 to-black/65" />
       <Container className="relative z-base">
-        <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+        <div
+          ref={reveal.ref}
+          className={`grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 motion-safe:transition-[opacity,transform,filter] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            reveal.visible ? 'translate-y-0 opacity-100 blur-0' : 'translate-y-6 opacity-0 blur-sm'
+          }`}
+        >
           <h2 className="max-w-[430px] font-display text-2xl font-medium leading-tight tracking-tight sm:text-3xl">
             Let&apos;s talk about what
             <br className="hidden sm:block" /> you&apos;re building.

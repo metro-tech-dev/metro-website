@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { Container } from '@/components/layout';
 import { useReveal } from '@/hooks/useReveal';
 
-const SLIDE_DURATION = 2000;
+const SLIDE_DURATION = 4200;
 
 const HERO_IMAGES = [
   { src: '/hero/logistics.jpeg', label: 'Logistics and mobility' },
@@ -16,7 +16,9 @@ export const HeroSection: FC = () => {
   const reveal = useReveal<HTMLDivElement>();
   const [activeIndex, setActiveIndex] = useState(0);
   const [reduceMotion, setReduceMotion] = useState(() =>
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    typeof window !== 'undefined'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false,
   );
 
   useEffect(() => {
@@ -26,9 +28,8 @@ export const HeroSection: FC = () => {
     return () => preference.removeEventListener('change', updatePreference);
   }, []);
 
-  // Auto-advance. The timer restarts whenever the slide changes, so clicking a
-  // dot gives the new picture its full time on screen. Disabled for people who
-  // prefer reduced motion.
+  // Auto-advance slides. Restarts whenever activeIndex changes so clicking a
+  // dot gives the chosen image its full display duration.
   useEffect(() => {
     if (reduceMotion || HERO_IMAGES.length < 2) return;
 
@@ -41,7 +42,7 @@ export const HeroSection: FC = () => {
   }, [activeIndex, reduceMotion]);
 
   return (
-    <section className="group relative flex min-h-[100svh] items-end overflow-hidden bg-secondary pb-32 pt-28 text-inverse sm:pb-24">
+    <section className="group relative flex min-h-[100svh] items-end overflow-hidden bg-background-dark pb-32 pt-28 text-inverse sm:pb-24">
       {HERO_IMAGES.map((image, index) => {
         const isActive = index === activeIndex;
 
@@ -51,17 +52,18 @@ export const HeroSection: FC = () => {
             src={image.src}
             alt=""
             aria-hidden="true"
-            decoding="async"
-            fetchPriority={index === 0 ? 'high' : 'auto'}
-            loading={index === 0 ? 'eager' : 'lazy'}
-            className={`absolute inset-0 h-full w-full object-cover object-center motion-safe:transition-[opacity,transform] motion-safe:duration-[1200ms] motion-safe:ease-in-out ${
+            decoding={index === 0 ? 'sync' : 'async'}
+            fetchPriority={index === 0 ? 'high' : 'low'}
+            loading="eager"
+            className={`absolute inset-0 h-full w-full object-cover object-center will-change-[opacity,transform] motion-safe:transition-[opacity,transform] motion-safe:duration-[1200ms] motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] ${
               isActive ? 'scale-100 opacity-100' : 'scale-105 opacity-0'
             }`}
           />
         );
       })}
-      <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-black/25 to-black/20" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-black/10" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/25 to-black/20" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-black/10" />
+
       <Container className="relative z-base w-full">
         <div
           ref={reveal.ref}
@@ -73,8 +75,13 @@ export const HeroSection: FC = () => {
             aria-label="Clarity to grow. Structure to execute."
             className="max-w-[1040px] font-display text-[clamp(2rem,8vw,3rem)] font-normal uppercase leading-[0.98] tracking-[-0.045em] sm:text-[clamp(3.5rem,6.1vw,5rem)]"
           >
-            <span className="block">Clarity to grow.</span>
-            <span className="mt-1 block text-white/60">Structure to execute.</span>
+            <span className="block motion-safe:animate-enter-up">Clarity to grow.</span>
+            <span
+              style={{ animationDelay: '140ms', animationFillMode: 'both' }}
+              className="mt-1 block text-white/60 motion-safe:animate-enter-up"
+            >
+              Structure to execute.
+            </span>
           </h1>
         </div>
       </Container>
@@ -107,7 +114,7 @@ export const HeroSection: FC = () => {
         href="#trusted-by"
         className="group/scroll absolute bottom-7 right-5 z-base inline-flex flex-col items-center gap-1.5 text-sm font-normal leading-4 text-white transition-colors hover:text-white/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:bottom-10 sm:right-10 sm:gap-2 sm:text-base sm:leading-[18px]"
       >
-        <span className="grid h-11 w-11 place-items-center rounded-full border-2 border-white sm:h-12 sm:w-12">
+        <span className="grid h-11 w-11 place-items-center rounded-full border-2 border-white transition-transform duration-300 group-hover/scroll:scale-105 sm:h-12 sm:w-12">
           <svg
             viewBox="0 0 24 32"
             className="h-6 w-[18px] motion-safe:animate-bounce sm:h-7 sm:w-5"
@@ -121,3 +128,4 @@ export const HeroSection: FC = () => {
     </section>
   );
 };
+  
