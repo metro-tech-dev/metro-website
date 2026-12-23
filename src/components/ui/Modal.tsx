@@ -4,9 +4,9 @@
  * Used by: admin pages.
  * Notes: Locks body scrolling while open.
  */
-import { useEffect, useId, type FC, type ReactNode } from 'react';
+import { useId, useRef, type FC, type ReactNode } from 'react';
 import { X } from '@/components/ui/icons';
-import { useBodyScrollLock } from '@/hooks/useBodyScrollLock';
+import { useDialogAccessibility } from '@/hooks/useDialogAccessibility';
 const tw = {
   backdrop:
     'fixed inset-0 z-modal flex items-center justify-center p-4 bg-secondary/75 backdrop-blur-md motion-safe:animate-fade-in',
@@ -30,16 +30,8 @@ interface ModalProps {
  */
 export const Modal: FC<ModalProps> = ({ open, onClose, title, subtitle, children }) => {
   const titleId = useId();
-  useBodyScrollLock(open);
-
-  useEffect(() => {
-    if (!open) return;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [open, onClose]);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useDialogAccessibility(open, onClose, dialogRef);
 
   if (!open) return null;
 
@@ -50,7 +42,14 @@ export const Modal: FC<ModalProps> = ({ open, onClose, title, subtitle, children
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className={tw.dialog} role="dialog" aria-modal="true" aria-labelledby={titleId}>
+      <div
+        ref={dialogRef}
+        className={tw.dialog}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        tabIndex={-1}
+      >
         <div className={tw.header}>
           <div>
             <h2 id={titleId} className="type-card-title">

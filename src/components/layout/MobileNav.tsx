@@ -4,19 +4,25 @@
  * Used by: Navbar.
  * Notes: Receives menu state and actions through props.
  */
-import type { FC } from 'react';
+import { useRef, type FC } from 'react';
 import { Cross } from '@/components/ui/icons';
 import { Button } from '@/components/ui';
 import { Link } from 'react-router-dom';
 import { PRIMARY_NAV_ITEMS } from '@/config/navigation';
+import { useDialogAccessibility } from '@/hooks/useDialogAccessibility';
 
 export const MobileNav: FC<{ open: boolean; onClose: () => void }> = ({ open, onClose }) => {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useDialogAccessibility(open, onClose, dialogRef);
   if (!open) return null;
   return (
     <div
+      ref={dialogRef}
       className="fixed inset-0 z-drawer bg-secondary/40 backdrop-blur-sm lg:hidden"
       role="dialog"
       aria-modal="true"
+      aria-label="Mobile navigation"
+      tabIndex={-1}
     >
       <aside className="ml-auto h-full w-[min(88%,360px)] bg-background p-6 shadow-modal">
         <div className="flex items-center justify-between">

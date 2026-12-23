@@ -4,8 +4,22 @@
  * Used by: src/data/adminPortal.ts and src/pages/AdminPage.tsx.
  * Notes: Field names follow the Supabase table column names.
  */
+export type AdminTab = 'overview' | 'articles' | 'inbox';
 export type ArticleStatus = 'draft' | 'published';
 export type SubmissionStatus = 'new' | 'read' | 'replied' | 'archived';
+
+export interface ArticleDraft {
+  title: string;
+  slug: string;
+  category: string;
+  excerpt: string;
+  body: string;
+  image: string;
+  image_alt: string;
+  author_name: string;
+  author_role: string;
+  read_time: string;
+}
 
 export interface AdminArticle {
   id: string;
