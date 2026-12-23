@@ -6,7 +6,6 @@ import {
   InsightsSection,
   SectorsSection,
   ServicesSection,
-  TeamSection,
   TrustedBySection,
 } from '@/components/sections';
 
@@ -18,7 +17,6 @@ export const HomePage: FC = () => {
       <ServicesSection />
       <SectorsSection />
       <ImpactSection />
-      <TeamSection />
       <InsightsSection />
       <ContactSection />
     </>

@@ -11,6 +11,5 @@ export const FOOTER_COMPANY_LINKS: NavItem[] = [
   { label: 'About Us', href: '/#services' },
   { label: 'Sectors', href: '/#sectors' },
   { label: 'Impact', href: '/#impact' },
-  { label: 'Team', href: '/#team' },
-  { label: 'Insights', href: '/insights', isRoute: true },
+  { label: 'Insights', href: '/#insights' },
 ];
