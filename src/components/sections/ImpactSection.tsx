@@ -1,16 +1,17 @@
 import type { FC } from 'react';
 import { useEffect, useState } from 'react';
+import { Layers, Users } from 'lucide-react';
 import { IMPACT_METRICS, type ImpactMetricValue } from '@/data/impactMetrics';
 import { Container, Section } from '@/components/layout';
 import { IconBox } from '@/components/ui';
-import { Briefcase, Handshake, MagicWand } from '@/components/ui/icons';
+import { Handshake } from '@/components/ui/icons';
 import { useReveal } from '@/hooks/useReveal';
 
 const icons = {
-  sparkles: MagicWand,
+  users: Users,
   handshake: Handshake,
-  briefcase: Briefcase,
-};
+  layers: Layers,
+} as const;
 
 const COUNT_DURATION = 1800;
 
@@ -70,14 +71,14 @@ const ImpactMetricCard: FC<{
       style={{ transitionDelay: `${index * 100}ms` }}
       className={`group flex min-h-[210px] flex-col border border-white/10 bg-[#161818] p-6 motion-safe:transition-[opacity,transform,filter,border-color,background-color] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] ${
         visible ? 'translate-y-0 opacity-100 blur-0' : 'translate-y-6 opacity-0 blur-sm'
-      } hover:border-white/20 hover:bg-[#1b1d1d] sm:min-h-[210px] md:min-h-[250px] md:p-6`}
+      } hover:border-primary/40 hover:bg-[#1b1d1d] motion-safe:hover:-translate-y-1 sm:min-h-[210px] md:min-h-[250px] md:p-6`}
     >
       <IconBox
         variant="primary"
         size="md"
-        className="h-10 w-10 rounded-sm bg-primary text-white md:h-8 md:w-8"
+        className="h-10 w-10 rounded-sm bg-primary text-white transition-transform duration-300 group-hover:scale-105 md:h-8 md:w-8"
       >
-        <Icon size={22} className="md:h-[18px] md:w-[18px]" />
+        <Icon size={20} className="md:h-[17px] md:w-[17px]" />
       </IconBox>
       <p className="mt-auto pt-8 font-display text-4xl font-medium leading-none text-white sm:text-5xl">
         {formatMetricValue(metric, count)}
@@ -113,10 +114,7 @@ export const ImpactSection: FC = () => {
             <span className="hidden sm:inline">have </span>achieved.
           </h2>
         </div>
-        <div
-          ref={metricsReveal.ref}
-          className="mt-9 grid gap-3 md:mt-20 md:grid-cols-3"
-        >
+        <div ref={metricsReveal.ref} className="mt-9 grid gap-3 md:mt-20 md:grid-cols-3">
           {IMPACT_METRICS.map((metric, index) => (
             <ImpactMetricCard
               key={metric.id}

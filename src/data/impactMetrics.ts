@@ -1,6 +1,6 @@
 export interface ImpactMetricValue {
   id: string;
-  icon: 'sparkles' | 'handshake' | 'briefcase';
+  icon: 'users' | 'handshake' | 'layers';
   label: string;
   target: number;
   prefix?: string;
@@ -11,7 +11,7 @@ export interface ImpactMetricValue {
 export const IMPACT_METRICS: ImpactMetricValue[] = [
   {
     id: 'clients-served',
-    icon: 'sparkles',
+    icon: 'users',
     label: 'Client portfolio',
     target: 13,
     prefix: '+',
@@ -26,7 +26,7 @@ export const IMPACT_METRICS: ImpactMetricValue[] = [
   },
   {
     id: 'active-sectors',
-    icon: 'briefcase',
+    icon: 'layers',
     label: 'Active sectors',
     target: 3,
     minimumDigits: 2,
