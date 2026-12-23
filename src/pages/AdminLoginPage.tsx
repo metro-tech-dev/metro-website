@@ -1,11 +1,16 @@
+/**
+ * File: src/pages/AdminLoginPage.tsx
+ * Purpose: Administrator sign-in and password-reset route page.
+ * Used by: src/App.tsx on /admin/login.
+ * Notes: Delegates authentication to src/lib/auth.ts and uses shared UI input and button primitives.
+ */
+
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Eye, EyeSlash, LockKey } from '@/components/ui/icons';
-import { LogIn } from 'lucide-react';
-import { isSupabaseConfigured, requireSupabase } from '@/lib/supabase';
-
-const fieldClass =
-  'mt-2 h-12 w-full rounded-md border border-border bg-white px-4 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20';
+import { ArrowLeft, Eye, EyeSlash, LockKey, LogIn } from '@/components/ui/icons';
+import { Button, Input } from '@/components/ui';
+import { isSupabaseConfigured, sendAdminPasswordReset, signInAdmin } from '@/lib/auth';
+import { getErrorMessage } from '@/lib/format';
 
 export function AdminLoginPage() {
   const navigate = useNavigate();
@@ -23,20 +28,10 @@ export function AdminLoginPage() {
     setLoading(true);
 
     try {
-      const client = requireSupabase();
-      const { error: signInError } = await client.auth.signInWithPassword({ email, password });
-      if (signInError) throw signInError;
-
-      const { data: isAdmin, error: roleError } = await client.rpc('is_admin');
-      if (roleError) throw roleError;
-      if (!isAdmin) {
-        await client.auth.signOut();
-        throw new Error('This account does not have administrator access.');
-      }
-
+      await signInAdmin(email, password);
       navigate('/admin', { replace: true });
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Unable to sign in.');
+      setError(getErrorMessage(caught, 'Unable to sign in.'));
     } finally {
       setLoading(false);
     }
@@ -52,14 +47,10 @@ export function AdminLoginPage() {
 
     setLoading(true);
     try {
-      const client = requireSupabase();
-      const { error: resetError } = await client.auth.resetPasswordForEmail(email, {
-        redirectTo: `${window.location.origin}/admin/login`,
-      });
-      if (resetError) throw resetError;
+      await sendAdminPasswordReset(email);
       setMessage('If this email belongs to an admin account, a password reset link is on its way.');
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Unable to request a password reset.');
+      setError(getErrorMessage(caught, 'Unable to request a password reset.'));
     } finally {
       setLoading(false);
     }
@@ -94,7 +85,7 @@ export function AdminLoginPage() {
         </Link>
         <div className="mx-auto w-full max-w-md">
           <div className="mb-8 grid h-12 w-12 place-items-center rounded-xl bg-primary/10 text-primary-text">
-            <LockKey size={24} weight="duotone" />
+            <LockKey size={24} />
           </div>
           <p className="type-eyebrow text-muted">Admin workspace</p>
           <h2 className="mt-3 font-display text-3xl font-semibold">Sign in</h2>
@@ -114,9 +105,9 @@ export function AdminLoginPage() {
           <form onSubmit={handleLogin} className="mt-8 space-y-5">
             <label className="block text-sm font-medium">
               Email address
-              <input
+              <Input
                 autoComplete="username"
-                className={fieldClass}
+                className="mt-2 h-12 rounded-md px-4"
                 type="email"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
@@ -136,10 +127,10 @@ export function AdminLoginPage() {
                 </button>
               </div>
               <span className="relative block">
-                <input
+                <Input
                   id="admin-password"
                   autoComplete="current-password"
-                  className={`${fieldClass} pr-12`}
+                  className="mt-2 h-12 rounded-md px-4 pr-12"
                   type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
@@ -156,13 +147,18 @@ export function AdminLoginPage() {
                 </button>
               </span>
             </div>
-            <button
+            <Button
               type="submit"
+              variant="secondary"
+              size="md"
+              fullWidth
+              loading={loading}
+              leftIcon={<LogIn size={19} />}
               disabled={loading || (!isSupabaseConfigured && !import.meta.env.DEV)}
-              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-md bg-secondary px-5 text-sm font-semibold text-white transition-colors hover:bg-primary disabled:cursor-not-allowed disabled:opacity-50"
+              className="h-12 rounded-md hover:bg-primary"
             >
-              <LogIn size={19} /> {loading ? 'Signing in…' : 'Sign in securely'}
-            </button>
+              {loading ? 'Signing in…' : 'Sign in securely'}
+            </Button>
           </form>
         </div>
       </section>

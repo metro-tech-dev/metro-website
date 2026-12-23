@@ -1,5 +1,13 @@
+/**
+ * File: src/data/insights.ts
+ * Purpose: Fetches published insights articles from Supabase with fallback sample data when unconfigured.
+ * Used by: src/hooks/useInsights.ts and src/pages/InsightDetailPage.tsx.
+ * Notes: Maps database snake_case columns to the InsightArticle domain interface.
+ */
+
 import type { InsightArticle } from '@/types';
 import { INSIGHT_ARTICLES } from './homeData';
+import { formatDate } from '@/lib/format';
 import { isSupabaseConfigured, requireSupabase } from '@/lib/supabase';
 
 interface ArticleRecord {
@@ -20,9 +28,7 @@ function toInsightArticle(record: ArticleRecord): InsightArticle {
   return {
     slug: record.slug,
     category: record.category,
-    publishedAt: record.published_at
-      ? new Intl.DateTimeFormat('en', { dateStyle: 'medium' }).format(new Date(record.published_at))
-      : 'Draft',
+    publishedAt: record.published_at ? formatDate(record.published_at) : 'Draft',
     readTime: record.read_time,
     title: record.title,
     excerpt: record.excerpt,

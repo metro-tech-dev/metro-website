@@ -1,4 +1,11 @@
-import { useCallback, useEffect, useMemo, useState, type ComponentType, type FormEvent } from 'react';
+/**
+ * File: src/pages/AdminPage.tsx
+ * Purpose: Administrator workspace for managing blog articles and viewing/updating contact form enquiries.
+ * Used by: src/App.tsx on /admin (protected by AdminGuard).
+ * Notes: Uses src/lib/auth.ts for sign-out and src/data/adminPortal.ts for all CRUD operations.
+ */
+
+import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
 import {
   Archive,
   Article,
@@ -10,11 +17,18 @@ import {
   DownloadSimple,
   EnvelopeSimple,
   FilePlus,
+  LayoutDashboard,
+  LogOut,
   MagnifyingGlass,
+  Menu,
+  Pencil,
+  Trash2,
+  X,
+  type LucideIcon,
 } from '@/components/ui/icons';
-import { LayoutDashboard, LogOut, Menu, Pencil, Trash2, X } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
-import { isSupabaseConfigured, requireSupabase } from '@/lib/supabase';
+import { isSupabaseConfigured, signOutAdmin } from '@/lib/auth';
+import { formatDate, getErrorMessage, slugify } from '@/lib/format';
 import { Dropdown } from '@/components/ui';
 import { CONTACT_SERVICES } from '@/data/contactServices';
 import {
@@ -68,27 +82,6 @@ const inputClass =
   'mt-2 h-11 w-full rounded-lg border border-border bg-white px-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15';
 const textareaClass =
   'mt-2 min-h-28 w-full rounded-lg border border-border bg-white px-3 py-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15';
-
-interface NavigationIconProps {
-  size: number;
-  weight?: 'fill' | 'regular';
-}
-
-type NavigationIcon = ComponentType<NavigationIconProps>;
-
-const OverviewNavigationIcon: NavigationIcon = ({ size }) => <LayoutDashboard size={size} />;
-
-function formatDate(value: string) {
-  return new Intl.DateTimeFormat('en', { dateStyle: 'medium' }).format(new Date(value));
-}
-
-function slugify(value: string) {
-  return value
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
-}
 
 function csvEscape(value: string) {
   return `"${value.replaceAll('"', '""')}"`;
@@ -403,16 +396,19 @@ export function AdminPage() {
   };
 
   const signOut = async () => {
-    const { error: signOutError } = await requireSupabase().auth.signOut();
-    if (signOutError) setError(`Unable to sign out: ${signOutError.message}`);
-    else navigate('/admin/login', { replace: true });
+    try {
+      await signOutAdmin();
+      navigate('/admin/login', { replace: true });
+    } catch (caught) {
+      setError(`Unable to sign out: ${getErrorMessage(caught, 'Unknown error.')}`);
+    }
   };
 
   const updateDraft = <K extends keyof ArticleDraft>(field: K, value: ArticleDraft[K]) => {
     setDraft((current) => ({ ...current, [field]: value }));
   };
 
-  const tabButton = (tab: AdminTab, label: string, Icon: NavigationIcon, count?: number) => (
+  const tabButton = (tab: AdminTab, label: string, Icon: LucideIcon, count?: number) => (
     <button
       key={tab}
       type="button"
@@ -428,7 +424,7 @@ export function AdminPage() {
           : 'text-white/65 hover:bg-white/5 hover:text-white'
       }`}
     >
-      <Icon size={19} weight={activeTab === tab ? 'fill' : 'regular'} />
+      <Icon size={19} strokeWidth={activeTab === tab ? 2.2 : 1.8} />
       {label}
       {count !== undefined && count > 0 && (
         <span className="ml-auto rounded-full bg-primary px-2 py-0.5 text-xs text-white">{count}</span>
@@ -446,7 +442,7 @@ export function AdminPage() {
           Workspace
         </p>
         <nav className="space-y-1">
-          {tabButton('overview', 'Overview', OverviewNavigationIcon)}
+          {tabButton('overview', 'Overview', LayoutDashboard)}
           {tabButton('articles', 'Blog management', Article)}
           {tabButton('inbox', 'Form responses', EnvelopeSimple, newSubmissionCount)}
         </nav>
@@ -536,7 +532,7 @@ export function AdminPage() {
                 Workspace
               </p>
               <nav className="space-y-1">
-                {tabButton('overview', 'Overview', OverviewNavigationIcon)}
+                {tabButton('overview', 'Overview', LayoutDashboard)}
                 {tabButton('articles', 'Blog management', Article)}
                 {tabButton('inbox', 'Form responses', EnvelopeSimple, newSubmissionCount)}
               </nav>

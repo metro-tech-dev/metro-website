@@ -1,7 +1,20 @@
+/**
+ * File: src/components/admin/AdminGuard.tsx
+ * Purpose: Route guard that checks Supabase auth session and administrator role before rendering admin pages.
+ * Used by: src/App.tsx wrapping AdminPage.
+ * Notes: Uses src/lib/auth.ts helpers so no direct Supabase client calls live in UI components.
+ */
+
 import { useEffect, useState, type FC, type PropsWithChildren } from 'react';
 import { Navigate } from 'react-router-dom';
 import { CircleNotch } from '@/components/ui/icons';
-import { isSupabaseConfigured, requireSupabase } from '@/lib/supabase';
+import {
+  checkIsAdmin,
+  getCurrentSession,
+  isSupabaseConfigured,
+  subscribeToAuthChanges,
+} from '@/lib/auth';
+import { getErrorMessage } from '@/lib/format';
 
 type AuthState = 'checking' | 'allowed' | 'denied' | 'error';
 
@@ -17,52 +30,39 @@ export const AdminGuard: FC<PropsWithChildren> = ({ children }) => {
       return;
     }
 
-    const client = requireSupabase();
     let active = true;
-    const check = async () => {
+    const verifyAdmin = async () => {
       try {
-        const { data, error } = await client.rpc('is_admin');
-        if (error) throw error;
-        if (active) setState(data ? 'allowed' : 'denied');
+        const isAdmin = await checkIsAdmin();
+        if (active) setState(isAdmin ? 'allowed' : 'denied');
       } catch (caught) {
         if (active) {
-          setFailureMessage(
-            caught instanceof Error ? caught.message : 'Unable to verify administrator access.',
-          );
+          setFailureMessage(getErrorMessage(caught, 'Unable to verify administrator access.'));
           setState('error');
         }
       }
     };
 
-    void client.auth
-      .getSession()
-      .then(({ data, error }) => {
+    void getCurrentSession()
+      .then((session) => {
         if (!active) return;
-        if (error) {
-          setFailureMessage(error.message);
-          setState('error');
-        } else if (!data.session) {
-          setState('denied');
-        } else {
-          void check();
-        }
+        if (!session) setState('denied');
+        else void verifyAdmin();
       })
       .catch((caught: unknown) => {
         if (!active) return;
-        setFailureMessage(
-          caught instanceof Error ? caught.message : 'Unable to read the current session.',
-        );
+        setFailureMessage(getErrorMessage(caught, 'Unable to read the current session.'));
         setState('error');
       });
 
-    const { data: listener } = client.auth.onAuthStateChange((_event, session) => {
+    const unsubscribe = subscribeToAuthChanges((session) => {
       if (!session) setState('denied');
-      else void check();
+      else void verifyAdmin();
     });
 
     return () => {
       active = false;
-      listener.subscription.unsubscribe();
+      unsubscribe();
     };
   }, []);
 
@@ -80,9 +80,7 @@ export const AdminGuard: FC<PropsWithChildren> = ({ children }) => {
       <main className="grid min-h-screen place-items-center px-6 text-center">
         <div>
           <h1 className="font-display text-2xl font-semibold">Admin portal unavailable</h1>
-          <p className="mt-3 max-w-lg text-sm text-secondaryText">
-            {failureMessage}
-          </p>
+          <p className="mt-3 max-w-lg text-sm text-secondaryText">{failureMessage}</p>
         </div>
       </main>
     );
