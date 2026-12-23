@@ -6,12 +6,12 @@ import type {
 } from '@/types';
 
 export const TRUSTED_CLIENTS: ClientLogo[] = [
-  { id: 'sapphire-credit', name: 'SapphireCredit' },
-  { id: 'vale', name: 'Vale' },
-  { id: 'sycamore', name: 'Sycamore' },
-  { id: 'creditpro', name: 'CreditPRO' },
-  { id: 'mindas', name: 'Mindas' },
-  { id: 'chronos-investments', name: 'Chronos Investments' },
+  { id: 'sapphire-credit', name: 'SapphireCredit', logo: '/patners/SappireCredit.svg' },
+  { id: 'vale', name: 'Vale', logo: '/patners/Vale.svg' },
+  { id: 'sycamore', name: 'Sycamore', logo: '/patners/Sycamore.svg' },
+  { id: 'creditpro', name: 'CreditPRO', logo: '/patners/CreditPro.svg' },
+  { id: 'mindas', name: 'Mindas', logo: '/patners/Mindas.svg' },
+  { id: 'chronos-investments', name: 'Chronos Investments', logo: '/patners/Chronos.svg' },
 ];
 
 export const SERVICES: ServiceItem[] = [

@@ -56,16 +56,18 @@ export const SectorsSection: FC = () => {
                   : 'translate-y-6 opacity-0 blur-sm'
               }`}
             >
-              <div className="overflow-hidden rounded-[3px]">
+              <div className="overflow-hidden rounded-[3px] bg-surface">
                 <img
                   src={sector.image}
                   alt={sector.imageAlt}
+                  width={800}
+                  height={450}
                   loading="lazy"
                   decoding="async"
                   className="aspect-[1.2/1] w-full object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-105"
                 />
               </div>
-              <span className="mt-5 inline-flex h-7 min-w-7 items-center justify-center rounded-[2px] bg-[#897f7d] px-2 text-base font-bold text-white">
+              <span className="mt-5 inline-flex h-7 min-w-7 items-center justify-center rounded-[2px] bg-[#897f7d] px-2 text-base font-bold text-white transition-colors duration-300 group-hover:bg-primary">
                 {['L', 'E', 'A', 'F'][index]}
               </span>
               <h3 className="mt-3 text-lg font-semibold leading-snug text-foreground">
