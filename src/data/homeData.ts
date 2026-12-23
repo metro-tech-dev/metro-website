@@ -46,7 +46,7 @@ export const SECTORS: SectorItem[] = [
     description:
       'Expanding fleets and routes while managing rising operating costs, cash flow, and asset financing.',
     image: '/images/logistics.jpeg',
-    imageAlt: 'Worker handling manufactured rolls at an industrial facility',
+    imageAlt: 'Commercial logistics delivery truck on the road',
   },
   {
     id: 'energy',
@@ -55,7 +55,7 @@ export const SECTORS: SectorItem[] = [
     description:
       'Funding capital-intensive projects while managing infrastructure costs, regulatory demands, and market uncertainty.',
     image: '/images/energy.jpeg',
-    imageAlt: 'Stacked shipping containers at a commercial freight port',
+    imageAlt: 'Engineers installing commercial solar energy panels',
   },
   {
     id: 'agribusiness',
@@ -64,7 +64,7 @@ export const SECTORS: SectorItem[] = [
     description:
       'Scaling production and processing while managing seasonal cash flow, supply-chain constraints, and working capital.',
     image: '/images/agribusiness.jpeg',
-    imageAlt: 'Wind turbines and solar panels at a renewable energy site',
+    imageAlt: 'Agricultural grain storage silos at an agribusiness facility',
   },
   {
     id: 'financial-services',
