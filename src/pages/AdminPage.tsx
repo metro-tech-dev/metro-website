@@ -29,7 +29,7 @@ import {
 import { Link, useNavigate } from 'react-router-dom';
 import { isSupabaseConfigured, signOutAdmin } from '@/lib/auth';
 import { formatDate, getErrorMessage, slugify } from '@/lib/format';
-import { Dropdown } from '@/components/ui';
+import { Button, Dropdown, Input, Textarea } from '@/components/ui';
 import { CONTACT_SERVICES } from '@/data/contactServices';
 import {
   getArticleCoverPath,
@@ -41,12 +41,14 @@ import {
   setArticleStatus as persistArticleStatus,
   updateContactSubmissionStatus,
   uploadArticleCover,
-  type AdminArticle,
-  type ArticleInput,
-  type ArticleStatus,
-  type ContactSubmission,
-  type SubmissionStatus,
 } from '@/data/adminPortal';
+import type {
+  AdminArticle,
+  ArticleInput,
+  ArticleStatus,
+  ContactSubmission,
+  SubmissionStatus,
+} from '@/types/admin';
 
 type AdminTab = 'overview' | 'articles' | 'inbox';
 type ArticleRecord = AdminArticle;
@@ -407,7 +409,8 @@ export function AdminPage() {
   };
 
   const tabButton = (tab: AdminTab, label: string, Icon: LucideIcon, count?: number) => (
-    <button
+    <Button
+      unstyled
       key={tab}
       type="button"
       onClick={() => {
@@ -429,12 +432,12 @@ export function AdminPage() {
           {count}
         </span>
       )}
-    </button>
+    </Button>
   );
 
   return (
-    <div className="min-h-screen bg-[#f7f8f7] text-foreground">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col bg-[#101b17] px-5 py-6 lg:flex">
+    <div className="min-h-screen bg-admin-canvas text-foreground">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col bg-admin-sidebar px-5 py-6 lg:flex">
         <Link to="/" className="mb-10 inline-flex w-fit" aria-label="Metro Finance home">
           <img src="/images/logo.svg" alt="Metro Finance" width={132} height={40} />
         </Link>
@@ -455,20 +458,22 @@ export function AdminPage() {
           >
             <ArrowSquareOut size={19} /> View website
           </a>
-          <button
+          <Button
+            unstyled
             type="button"
             onClick={() => void signOut()}
             className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-white/65 transition hover:bg-white/5 hover:text-white"
           >
             <LogOut size={19} /> Sign out
-          </button>
+          </Button>
         </div>
       </aside>
 
       <div className="lg:pl-64">
         <header className="sticky top-0 z-20 border-b border-border bg-white/95 px-5 py-4 backdrop-blur sm:px-8">
           <div className="mx-auto flex max-w-[1440px] items-center gap-4">
-            <button
+            <Button
+              unstyled
               type="button"
               onClick={() => setSidebarOpen(true)}
               className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-border text-secondaryText hover:bg-surface lg:hidden"
@@ -476,7 +481,7 @@ export function AdminPage() {
               aria-expanded={sidebarOpen}
             >
               <Menu size={21} />
-            </button>
+            </Button>
             <div>
               <p className="text-xs font-medium text-muted">Metro Finance / Admin</p>
               <h1 className="mt-1 font-display text-xl font-semibold sm:text-2xl">
@@ -498,7 +503,8 @@ export function AdminPage() {
 
         {sidebarOpen && (
           <div className="fixed inset-0 z-40 lg:hidden">
-            <button
+            <Button
+              unstyled
               type="button"
               onClick={() => setSidebarOpen(false)}
               className="absolute inset-0 bg-black/35"
@@ -508,7 +514,7 @@ export function AdminPage() {
               role="dialog"
               aria-modal="true"
               aria-label="Admin navigation"
-              className="absolute inset-y-0 left-0 flex w-[min(84vw,340px)] flex-col bg-[#101b17] px-5 py-6 shadow-2xl motion-safe:animate-enter-up"
+              className="absolute inset-y-0 left-0 flex w-[min(84vw,340px)] flex-col bg-admin-sidebar px-5 py-6 shadow-2xl motion-safe:animate-enter-up"
             >
               <div className="mb-10 flex items-center justify-between">
                 <Link
@@ -519,14 +525,15 @@ export function AdminPage() {
                 >
                   <img src="/images/logo.svg" alt="" width={132} height={40} />
                 </Link>
-                <button
+                <Button
+                  unstyled
                   type="button"
                   onClick={() => setSidebarOpen(false)}
                   aria-label="Close admin navigation"
                   className="grid h-10 w-10 place-items-center rounded-lg text-white/70 hover:bg-white/10 hover:text-white"
                 >
                   <X size={21} />
-                </button>
+                </Button>
               </div>
               <p className="mb-3 px-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/35">
                 Workspace
@@ -545,13 +552,14 @@ export function AdminPage() {
                 >
                   <ArrowSquareOut size={19} /> View website
                 </a>
-                <button
+                <Button
+                  unstyled
                   type="button"
                   onClick={() => void signOut()}
                   className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-white/65 transition hover:bg-white/5 hover:text-white"
                 >
                   <LogOut size={19} /> Sign out
-                </button>
+                </Button>
               </div>
             </aside>
           </div>
@@ -595,7 +603,8 @@ export function AdminPage() {
                   </p>
                   <div className="mt-4 flex gap-2">
                     {(['all', 'published', 'draft'] as const).map((filter) => (
-                      <button
+                      <Button
+                        unstyled
                         key={filter}
                         type="button"
                         onClick={() => setArticleFilter(filter)}
@@ -606,17 +615,18 @@ export function AdminPage() {
                         }`}
                       >
                         {filter}
-                      </button>
+                      </Button>
                     ))}
                   </div>
                 </div>
-                <button
+                <Button
+                  unstyled
                   type="button"
                   onClick={startNewArticle}
                   className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-white transition hover:bg-primary-dark"
                 >
                   <FilePlus size={19} /> New article
-                </button>
+                </Button>
               </div>
               <SearchField
                 value={search}
@@ -661,29 +671,32 @@ export function AdminPage() {
                           </p>
                         </div>
                         <div className="flex shrink-0 gap-2">
-                          <button
+                          <Button
+                            unstyled
                             type="button"
                             onClick={() => startEditArticle(article)}
                             className="grid h-10 w-10 place-items-center rounded-lg border border-border text-secondaryText hover:bg-surface"
                             aria-label={`Edit ${article.title}`}
                           >
                             <Pencil size={18} />
-                          </button>
-                          <button
+                          </Button>
+                          <Button
+                            unstyled
                             type="button"
                             onClick={() => void changeArticleStatus(article)}
                             className="rounded-lg border border-border px-3 text-xs font-semibold text-secondaryText hover:bg-surface"
                           >
                             {article.status === 'published' ? 'Unpublish' : 'Publish'}
-                          </button>
-                          <button
+                          </Button>
+                          <Button
+                            unstyled
                             type="button"
                             onClick={() => void deleteArticle(article)}
                             className="grid h-10 w-10 place-items-center rounded-lg border border-border text-danger hover:bg-danger-bg"
                             aria-label={`Delete ${article.title}`}
                           >
                             <Trash2 size={18} />
-                          </button>
+                          </Button>
                         </div>
                       </div>
                     ))}
@@ -700,7 +713,8 @@ export function AdminPage() {
                   </p>
                   <div className="mt-4 flex gap-2">
                     {(['all', 'new', 'read', 'replied', 'archived'] as const).map((filter) => (
-                      <button
+                      <Button
+                        unstyled
                         key={filter}
                         type="button"
                         onClick={() => {
@@ -714,18 +728,19 @@ export function AdminPage() {
                         }`}
                       >
                         {filter}
-                      </button>
+                      </Button>
                     ))}
                   </div>
                 </div>
-                <button
+                <Button
+                  unstyled
                   type="button"
                   onClick={() => downloadSubmissions(filteredSubmissions)}
                   disabled={filteredSubmissions.length === 0}
                   className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-border bg-white px-3 text-sm font-medium hover:bg-surface disabled:opacity-50"
                 >
                   <DownloadSimple size={18} /> Export CSV
-                </button>
+                </Button>
               </div>
               <div className="flex flex-col gap-3 sm:flex-row">
                 <SearchField
@@ -768,7 +783,8 @@ export function AdminPage() {
                   ) : (
                     <div className="divide-y divide-border">
                       {filteredSubmissions.map((submission) => (
-                        <button
+                        <Button
+                          unstyled
                           key={submission.id}
                           type="button"
                           onClick={() => {
@@ -802,7 +818,7 @@ export function AdminPage() {
                           <span className="ml-2 inline-flex rounded-full bg-surface px-2.5 py-1 text-[11px] font-semibold capitalize text-secondaryText">
                             {submission.status}
                           </span>
-                        </button>
+                        </Button>
                       ))}
                     </div>
                   )}
@@ -826,7 +842,7 @@ export function AdminPage() {
       </div>
 
       {editorOpen && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#08100dcc] p-0 backdrop-blur-sm motion-safe:animate-fade-in sm:items-center sm:p-5">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-admin-backdrop p-0 backdrop-blur-sm motion-safe:animate-fade-in sm:items-center sm:p-5">
           <form
             onSubmit={saveArticle}
             className="max-h-[94svh] w-full max-w-3xl overflow-y-auto rounded-t-2xl bg-white p-5 shadow-2xl motion-safe:animate-enter-up sm:rounded-2xl sm:p-7"
@@ -840,14 +856,15 @@ export function AdminPage() {
                   {editing ? 'Update your article' : 'Create a blog article'}
                 </h2>
               </div>
-              <button
+              <Button
+                unstyled
                 type="button"
                 onClick={() => setEditorOpen(false)}
                 className="grid h-10 w-10 place-items-center rounded-lg border border-border hover:bg-surface"
                 aria-label="Close editor"
               >
                 <X size={20} />
-              </button>
+              </Button>
             </div>
             {error && (
               <p role="alert" className="mb-4 rounded-lg bg-danger-bg p-3 text-sm text-danger">
@@ -857,7 +874,8 @@ export function AdminPage() {
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="text-sm font-medium sm:col-span-2">
                 Article title
-                <input
+                <Input
+                  unstyled
                   className={inputClass}
                   value={draft.title}
                   onChange={(event) => updateDraft('title', event.target.value)}
@@ -867,7 +885,8 @@ export function AdminPage() {
               </label>
               <label className="text-sm font-medium">
                 URL slug
-                <input
+                <Input
+                  unstyled
                   className={inputClass}
                   value={draft.slug}
                   onChange={(event) => updateDraft('slug', event.target.value)}
@@ -876,7 +895,8 @@ export function AdminPage() {
               </label>
               <label className="text-sm font-medium">
                 Category
-                <input
+                <Input
+                  unstyled
                   className={inputClass}
                   value={draft.category}
                   onChange={(event) => updateDraft('category', event.target.value)}
@@ -886,7 +906,8 @@ export function AdminPage() {
               </label>
               <label className="text-sm font-medium sm:col-span-2">
                 Short excerpt
-                <textarea
+                <Textarea
+                  unstyled
                   className={`${textareaClass} min-h-20`}
                   value={draft.excerpt}
                   onChange={(event) => updateDraft('excerpt', event.target.value)}
@@ -899,7 +920,8 @@ export function AdminPage() {
                 <span className="font-normal text-muted">
                   (separate paragraphs with a blank line)
                 </span>
-                <textarea
+                <Textarea
+                  unstyled
                   className={`${textareaClass} min-h-48`}
                   value={draft.body}
                   onChange={(event) => updateDraft('body', event.target.value)}
@@ -909,7 +931,8 @@ export function AdminPage() {
               <div className="space-y-3 sm:col-span-2">
                 <label className="block text-sm font-medium">
                   Upload cover image
-                  <input
+                  <Input
+                    unstyled
                     className={`${inputClass} h-auto py-2`}
                     type="file"
                     accept="image/jpeg,image/png,image/webp,image/avif"
@@ -922,7 +945,8 @@ export function AdminPage() {
                 </p>
                 <label className="block text-sm font-medium">
                   Or use an existing cover image URL
-                  <input
+                  <Input
+                    unstyled
                     className={inputClass}
                     type="url"
                     value={draft.image}
@@ -941,7 +965,8 @@ export function AdminPage() {
               </div>
               <label className="text-sm font-medium sm:col-span-2">
                 Image description for accessibility
-                <input
+                <Input
+                  unstyled
                   className={inputClass}
                   value={draft.image_alt}
                   onChange={(event) => updateDraft('image_alt', event.target.value)}
@@ -950,7 +975,8 @@ export function AdminPage() {
               </label>
               <label className="text-sm font-medium">
                 Author name
-                <input
+                <Input
+                  unstyled
                   className={inputClass}
                   value={draft.author_name}
                   onChange={(event) => updateDraft('author_name', event.target.value)}
@@ -959,7 +985,8 @@ export function AdminPage() {
               </label>
               <label className="text-sm font-medium">
                 Author role
-                <input
+                <Input
+                  unstyled
                   className={inputClass}
                   value={draft.author_role}
                   onChange={(event) => updateDraft('author_role', event.target.value)}
@@ -968,7 +995,8 @@ export function AdminPage() {
               </label>
               <label className="text-sm font-medium sm:col-span-2">
                 Reading time
-                <input
+                <Input
+                  unstyled
                   className={inputClass}
                   value={draft.read_time}
                   onChange={(event) => updateDraft('read_time', event.target.value)}
@@ -977,21 +1005,23 @@ export function AdminPage() {
               </label>
             </div>
             <div className="mt-7 flex flex-col-reverse justify-end gap-3 border-t border-border pt-5 sm:flex-row">
-              <button
+              <Button
+                unstyled
                 type="button"
                 onClick={() => setEditorOpen(false)}
                 className="h-11 rounded-lg border border-border px-5 text-sm font-semibold hover:bg-surface"
               >
                 Cancel
-              </button>
-              <button
+              </Button>
+              <Button
+                unstyled
                 type="submit"
                 disabled={saving}
                 className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-secondary px-5 text-sm font-semibold text-white hover:bg-primary disabled:opacity-50"
               >
                 <FilePlus size={18} />{' '}
                 {saving ? 'Saving…' : editing ? 'Save changes' : 'Save as draft'}
-              </button>
+              </Button>
             </div>
           </form>
         </div>
@@ -1061,13 +1091,14 @@ function Overview({
               <h2 className="font-semibold">Recent enquiries</h2>
               <p className="mt-1 text-xs text-muted">Latest contact form submissions</p>
             </div>
-            <button
+            <Button
+              unstyled
               type="button"
               onClick={() => onTabChange('inbox')}
               className="inline-flex items-center gap-1 text-xs font-semibold text-primary-text"
             >
               Open inbox <ArrowRight size={15} />
-            </button>
+            </Button>
           </div>
           {recentSubmissions.length ? (
             <div className="divide-y divide-border">
@@ -1098,13 +1129,14 @@ function Overview({
               <h2 className="font-semibold">Recently updated articles</h2>
               <p className="mt-1 text-xs text-muted">Drafts and published insights</p>
             </div>
-            <button
+            <Button
+              unstyled
               type="button"
               onClick={() => onTabChange('articles')}
               className="inline-flex items-center gap-1 text-xs font-semibold text-primary-text"
             >
               Manage blog <ArrowRight size={15} />
-            </button>
+            </Button>
           </div>
           {recentArticles.length ? (
             <div className="divide-y divide-border">
@@ -1141,7 +1173,8 @@ function SearchField({
   return (
     <label className="flex h-11 max-w-lg items-center gap-2 rounded-lg border border-border bg-white px-3 text-muted focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15">
       <MagnifyingGlass size={18} />
-      <input
+      <Input
+        unstyled
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
@@ -1229,30 +1262,33 @@ function SubmissionDetails({
           <EnvelopeSimple size={17} /> Reply
         </a>
         {submission.status !== 'replied' && (
-          <button
+          <Button
+            unstyled
             type="button"
             onClick={() => onStatusChange('replied')}
             className="inline-flex h-10 items-center gap-2 rounded-lg border border-border px-3 text-sm font-semibold hover:bg-surface"
           >
             <CheckCircle size={17} /> Mark replied
-          </button>
+          </Button>
         )}
         {submission.status !== 'archived' ? (
-          <button
+          <Button
+            unstyled
             type="button"
             onClick={() => onStatusChange('archived')}
             className="inline-flex h-10 items-center gap-2 rounded-lg border border-border px-3 text-sm font-semibold hover:bg-surface"
           >
             <Archive size={17} /> Archive
-          </button>
+          </Button>
         ) : (
-          <button
+          <Button
+            unstyled
             type="button"
             onClick={() => onStatusChange('read')}
             className="inline-flex h-10 items-center gap-2 rounded-lg border border-border px-3 text-sm font-semibold hover:bg-surface"
           >
             <Clock size={17} /> Restore
-          </button>
+          </Button>
         )}
       </div>
     </aside>

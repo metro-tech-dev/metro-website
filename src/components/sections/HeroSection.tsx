@@ -7,6 +7,7 @@
 import type { FC } from 'react';
 import { useEffect, useState } from 'react';
 import { Container } from '@/components/layout';
+import { Button } from '@/components/ui';
 import { useReveal } from '@/hooks/useReveal';
 
 const SLIDE_DURATION = 4200;
@@ -101,12 +102,13 @@ export const HeroSection: FC = () => {
           {HERO_IMAGES.map((image, index) => {
             const isActive = index === activeIndex;
             return (
-              <button
+              <Button
+                unstyled
                 key={image.src}
                 type="button"
                 onClick={() => setActiveIndex(index)}
                 aria-label={`Show ${image.label}`}
-                aria-current={isActive}
+                aria-pressed={isActive}
                 className={`h-2 rounded-full transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${
                   isActive ? 'w-8 bg-white' : 'w-2 bg-white/50 hover:bg-white/80'
                 }`}

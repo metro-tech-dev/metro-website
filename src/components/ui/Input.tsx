@@ -10,11 +10,21 @@ import { FORM_CONTROL_BASE_CLASS, FORM_CONTROL_ERROR_CLASS } from './formStyles'
 
 export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   hasError?: boolean;
+  unstyled?: boolean;
 }
 
-export const Input: FC<InputProps> = ({ hasError = false, className = '', ...props }) => (
+export const Input: FC<InputProps> = ({
+  hasError = false,
+  unstyled = false,
+  className = '',
+  ...props
+}) => (
   <input
-    className={`h-11 ${FORM_CONTROL_BASE_CLASS} ${hasError ? FORM_CONTROL_ERROR_CLASS : ''} ${className}`}
+    className={
+      unstyled
+        ? className
+        : `h-11 ${FORM_CONTROL_BASE_CLASS} ${hasError ? FORM_CONTROL_ERROR_CLASS : ''} ${className}`
+    }
     aria-invalid={hasError || undefined}
     {...props}
   />

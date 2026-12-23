@@ -74,9 +74,9 @@ const ImpactMetricCard: FC<{
   return (
     <article
       style={{ transitionDelay: `${index * 100}ms` }}
-      className={`group flex min-h-[210px] flex-col border border-white/10 bg-[#161818] p-6 motion-safe:transition-[opacity,transform,filter,border-color,background-color] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] ${
+      className={`group flex min-h-[210px] flex-col border border-white/10 bg-surface-dark p-6 motion-safe:transition-[opacity,transform,filter,border-color,background-color] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] ${
         visible ? 'translate-y-0 opacity-100 blur-0' : 'translate-y-6 opacity-0 blur-sm'
-      } hover:border-primary/40 hover:bg-[#1b1d1d] motion-safe:hover:-translate-y-1 sm:min-h-[210px] md:min-h-[250px] md:p-6`}
+      } hover:border-primary/40 hover:bg-surface-impact-hover motion-safe:hover:-translate-y-1 sm:min-h-[210px] md:min-h-[250px] md:p-6`}
     >
       <IconBox
         variant="primary"

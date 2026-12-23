@@ -6,6 +6,7 @@
  */
 import type { FC } from 'react';
 import { Cross } from '@/components/ui/icons';
+import { Button } from '@/components/ui';
 import { Link } from 'react-router-dom';
 import { PRIMARY_NAV_ITEMS } from '@/config/navigation';
 
@@ -22,14 +23,15 @@ export const MobileNav: FC<{ open: boolean; onClose: () => void }> = ({ open, on
           <Link to="/" onClick={onClose} className="font-display text-lg font-bold text-secondary">
             Metro<span className="text-primary">.</span>
           </Link>
-          <button
+          <Button
+            unstyled
             type="button"
             onClick={onClose}
             className="grid h-10 w-10 place-items-center rounded-button border border-border"
             aria-label="Close navigation"
           >
             <Cross size={20} />
-          </button>
+          </Button>
         </div>
         <nav className="mt-10 flex flex-col gap-2" aria-label="Mobile navigation">
           {PRIMARY_NAV_ITEMS.map((item) =>

@@ -16,7 +16,7 @@ export const Footer: FC = () => {
   const reveal = useReveal<HTMLDivElement>();
 
   return (
-    <footer className="relative overflow-hidden bg-[#101111] px-0 pb-0 pt-16 text-white sm:pt-20">
+    <footer className="relative overflow-hidden bg-surface-footer-base px-0 pb-0 pt-16 text-white sm:pt-20">
       <div
         ref={reveal.ref}
         className={`motion-safe:transition-[opacity,transform,filter] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -73,8 +73,11 @@ export const Footer: FC = () => {
             <div>
               <p className="mb-4 text-sm font-medium text-white/40">Contact us</p>
               <address className="not-italic text-sm leading-relaxed text-white/85">
-                <a href="tel:+2348104771315" className="transition-colors hover:text-primary">
-                  +234 810 477 1315
+                <a
+                  href={`tel:${ENV.contactPhone.replaceAll(' ', '')}`}
+                  className="transition-colors hover:text-primary"
+                >
+                  {ENV.contactPhone}
                 </a>
                 <br />
                 <a
@@ -84,7 +87,7 @@ export const Footer: FC = () => {
                   {ENV.contactEmail}
                 </a>
                 <br />
-                Block 94, Plot 5, The Providence Street, Lekki Phase 1
+                {ENV.officeAddress}
               </address>
             </div>
           </div>
@@ -132,11 +135,11 @@ export const Footer: FC = () => {
         aria-hidden="true"
         className="pointer-events-none mt-12 flex h-[clamp(5rem,15vw,13rem)] w-full select-none items-end justify-center overflow-hidden"
       >
-        <span className="whitespace-nowrap font-display text-[clamp(9rem,38vw,40rem)] font-bold leading-[0.68] tracking-[-0.075em] text-transparent opacity-50 [-webkit-text-stroke:1px_#545a57]">
+        <span className="whitespace-nowrap font-display text-[clamp(9rem,38vw,40rem)] font-bold leading-[0.68] tracking-[-0.075em] text-transparent opacity-50 [-webkit-text-stroke:1px_theme(colors.footer-stroke)]">
           metro
         </span>
       </div>
-      <p className="relative z-base bg-[#292929] px-4 py-5 text-center text-xs text-white/55">
+      <p className="relative z-base bg-surface-footer-bar px-4 py-5 text-center text-xs text-white/55">
         © {new Date().getFullYear()} Metro Financial Partners. All rights reserved.
       </p>
     </footer>

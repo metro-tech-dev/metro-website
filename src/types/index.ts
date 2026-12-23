@@ -80,14 +80,3 @@ export interface InsightArticle {
   };
   body: string[];
 }
-
-export interface InquiryFormData {
-  firstName: string;
-  lastName: string;
-  company: string;
-  industry: string;
-  email: string;
-  phone: string;
-  serviceInterest: string;
-  message: string;
-}

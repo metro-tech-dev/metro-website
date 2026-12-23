@@ -131,14 +131,15 @@ export function AdminLoginPage() {
             <div className="block text-sm font-medium">
               <div className="flex items-center justify-between gap-4">
                 <label htmlFor="admin-password">Password</label>
-                <button
+                <Button
+                  unstyled
                   type="button"
                   onClick={() => void handlePasswordReset()}
                   disabled={loading || !isSupabaseConfigured}
                   className="text-xs font-semibold text-secondaryText underline-offset-4 hover:text-primary-text hover:underline disabled:opacity-50"
                 >
                   Forgot password?
-                </button>
+                </Button>
               </div>
               <span className="relative block">
                 <Input
@@ -150,7 +151,8 @@ export function AdminLoginPage() {
                   onChange={(event) => setPassword(event.target.value)}
                   required
                 />
-                <button
+                <Button
+                  unstyled
                   type="button"
                   onClick={() => setShowPassword((current) => !current)}
                   className="absolute bottom-2 right-2.5 grid h-8 w-8 place-items-center rounded-md text-muted transition-colors hover:bg-surface hover:text-foreground"
@@ -158,7 +160,7 @@ export function AdminLoginPage() {
                   aria-pressed={showPassword}
                 >
                   {showPassword ? <EyeSlash size={19} /> : <Eye size={19} />}
-                </button>
+                </Button>
               </span>
             </div>
             <Button

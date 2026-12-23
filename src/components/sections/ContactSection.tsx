@@ -7,7 +7,7 @@
 import { useEffect, useState, type FC, type FormEvent } from 'react';
 import { ArrowRight, CheckCircle, Info } from '@/components/ui/icons';
 import { Container } from '@/components/layout';
-import { Dropdown } from '@/components/ui';
+import { Button, Dropdown, Input, Textarea } from '@/components/ui';
 import { useReveal } from '@/hooks/useReveal';
 import { createContactSubmission, type ContactSubmissionInput } from '@/data/adminPortal';
 import { CONTACT_SERVICES } from '@/data/contactServices';
@@ -33,7 +33,9 @@ export const ContactSection: FC = () => {
     setStatesLoading(true);
     setStatesError('');
     void fetchNigeriaStates(controller.signal)
-      .then(setStates)
+      .then((nextStates) => {
+        if (!controller.signal.aborted) setStates(nextStates);
+      })
       .catch((_caught: unknown) => {
         if (controller.signal.aborted) return;
         setStates(NIGERIA_STATES_FALLBACK);
@@ -114,15 +116,27 @@ export const ContactSection: FC = () => {
             <div className="grid gap-x-4 gap-y-4 sm:grid-cols-2">
               <label className="text-xs font-medium">
                 Full Name
-                <input className={fieldClass} name="Full name" placeholder="Your name" required />
+                <Input
+                  unstyled
+                  className={fieldClass}
+                  name="Full name"
+                  placeholder="Your name"
+                  required
+                />
               </label>
               <label className="text-xs font-medium">
                 Role
-                <input className={fieldClass} name="Role" placeholder="Your role" />
+                <Input unstyled className={fieldClass} name="Role" placeholder="Your role" />
               </label>
               <label className="text-xs font-medium">
                 Company
-                <input className={fieldClass} name="Company" placeholder="Your company" required />
+                <Input
+                  unstyled
+                  className={fieldClass}
+                  name="Company"
+                  placeholder="Your company"
+                  required
+                />
               </label>
               <label className="text-xs font-medium">
                 Location
@@ -141,7 +155,8 @@ export const ContactSection: FC = () => {
                   noResultsOption={{ value: 'Other', label: 'Other' }}
                 />
                 {locationValue === 'Other' && (
-                  <input
+                  <Input
+                    unstyled
                     className={fieldClass}
                     name="Other location"
                     placeholder="Enter your country or location"
@@ -157,20 +172,22 @@ export const ContactSection: FC = () => {
                     <Info size={14} className="mt-0.5 shrink-0" />
                     <span>
                       {statesError}{' '}
-                      <button
+                      <Button
+                        unstyled
                         type="button"
                         onClick={() => setRetryStates((attempt) => attempt + 1)}
                         className="font-semibold underline underline-offset-2"
                       >
                         Refresh list
-                      </button>
+                      </Button>
                     </span>
                   </span>
                 )}
               </label>
               <label className="text-xs font-medium">
                 Email
-                <input
+                <Input
+                  unstyled
                   className={fieldClass}
                   name="Email"
                   type="email"
@@ -180,7 +197,8 @@ export const ContactSection: FC = () => {
               </label>
               <label className="text-xs font-medium">
                 Phone Number
-                <input
+                <Input
+                  unstyled
                   className={fieldClass}
                   name="Phone number"
                   type="tel"
@@ -200,7 +218,8 @@ export const ContactSection: FC = () => {
               </label>
               <label className="text-xs font-medium sm:col-span-2">
                 Message
-                <textarea
+                <Textarea
+                  unstyled
                   className={`${fieldClass} h-20 resize-y py-3`}
                   name="Message"
                   placeholder="Tell us about your business & what you need..."
@@ -227,13 +246,14 @@ export const ContactSection: FC = () => {
                 configured.
               </p>
             )}
-            <button
+            <Button
+              unstyled
               type="submit"
               disabled={submitting || !isSupabaseConfigured}
               className="mt-5 flex w-full items-center justify-between bg-secondary px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting ? 'Sending enquiry…' : 'Send enquiry'} <ArrowRight size={18} />
-            </button>
+            </Button>
           </form>
         </div>
       </Container>

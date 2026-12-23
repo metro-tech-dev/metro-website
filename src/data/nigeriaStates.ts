@@ -44,8 +44,9 @@ export const NIGERIA_STATES_FALLBACK = [
   'Zamfara',
 ];
 
-export async function fetchNigeriaStates(_signal?: AbortSignal): Promise<string[]> {
+export async function fetchNigeriaStates(signal?: AbortSignal): Promise<string[]> {
   const { State } = await import('country-state-city');
+  if (signal?.aborted) throw new DOMException('State lookup was cancelled.', 'AbortError');
   const states = State.getStatesOfCountry('NG')
     .map((state) => state.name.trim())
     .map((name) =>

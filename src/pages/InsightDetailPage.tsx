@@ -4,42 +4,18 @@
  * Used by: application route table.
  * Notes: Resolves content using the route slug.
  */
-import { useEffect, useState, type FC } from 'react';
+import type { FC } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Clock } from '@/components/ui/icons';
-import { getPublishedInsight } from '@/data/insights';
-import type { InsightArticle } from '@/types';
 import { useScheduleCall } from '@/context/ScheduleContext';
+import { useInsight } from '@/hooks/useInsight';
 import { Badge, Button } from '@/components/ui';
 import { Breadcrumbs, Container, Section } from '@/components/layout';
 
 export const InsightDetailPage: FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const openScheduleModal = useScheduleCall();
-  const [article, setArticle] = useState<InsightArticle | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-
-  useEffect(() => {
-    let active = true;
-    setLoading(true);
-    setError('');
-    void getPublishedInsight(slug ?? '')
-      .then((result) => {
-        if (active) setArticle(result);
-      })
-      .catch((caught: unknown) => {
-        if (active) {
-          setError(caught instanceof Error ? caught.message : 'Unable to load this article.');
-        }
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-    return () => {
-      active = false;
-    };
-  }, [slug]);
+  const { article, loading, error } = useInsight(slug);
 
   if (loading) {
     return (

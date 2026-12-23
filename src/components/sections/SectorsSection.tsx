@@ -7,7 +7,7 @@
 import type { FC } from 'react';
 import { ArrowRight } from '@/components/ui/icons';
 import { SECTORS } from '@/data/homeData';
-import { Container, Section } from '@/components/layout';
+import { Container, Section, SectionHeader } from '@/components/layout';
 import { useReveal } from '@/hooks/useReveal';
 
 export const SectorsSection: FC = () => {
@@ -23,13 +23,18 @@ export const SectorsSection: FC = () => {
             headingReveal.visible ? 'opacity-100 blur-0' : 'translate-y-5 opacity-0 blur-sm'
           }`}
         >
-          <div>
-            <p className="type-eyebrow mb-4 text-sm text-muted">Priority sectors</p>
-            <h2 className="font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
-              Built for businesses
-              <br className="hidden sm:block" /> in motion.
-            </h2>
-          </div>
+          <SectionHeader
+            eyebrow="Priority sectors"
+            title={
+              <>
+                Built for businesses
+                <br className="hidden sm:block" /> in motion.
+              </>
+            }
+            className="mb-0 max-w-none"
+            eyebrowClassName="type-eyebrow mb-4 text-sm text-muted"
+            titleClassName="font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl"
+          />
           <div className="md:justify-self-end md:pt-10 md:max-w-[430px]">
             <p className="text-base leading-relaxed text-secondaryText">
               We work with growth-stage and frontier businesses in the real economy, and with
@@ -73,7 +78,7 @@ export const SectorsSection: FC = () => {
                   className="aspect-[1.2/1] w-full object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-105"
                 />
               </div>
-              <span className="mt-5 inline-flex h-7 min-w-7 items-center justify-center rounded-[2px] bg-[#897f7d] px-2 text-base font-bold text-white transition-colors duration-300 group-hover:bg-primary">
+              <span className="mt-5 inline-flex h-7 min-w-7 items-center justify-center rounded-[2px] bg-brand-sector-marker px-2 text-base font-bold text-white transition-colors duration-300 group-hover:bg-primary">
                 {['L', 'E', 'A', 'F'][index]}
               </span>
               <h3 className="mt-3 text-lg font-semibold leading-snug text-foreground">

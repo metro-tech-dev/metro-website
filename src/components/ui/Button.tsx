@@ -14,6 +14,7 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   size?: ButtonSize;
+  unstyled?: boolean;
   fullWidth?: boolean;
   loading?: boolean;
   leftIcon?: ReactNode;
@@ -36,6 +37,7 @@ const BUTTON_SIZES: Record<ButtonSize, string> = {
 export const Button: FC<ButtonProps> = ({
   variant = 'primary',
   size = 'md',
+  unstyled = false,
   fullWidth = false,
   loading = false,
   leftIcon,
@@ -48,7 +50,11 @@ export const Button: FC<ButtonProps> = ({
 }) => (
   <button
     type={type}
-    className={`inline-flex items-center justify-center gap-2 rounded-button font-semibold transition-colors disabled:cursor-not-allowed disabled:bg-disabled-bg disabled:text-disabled-text ${BUTTON_VARIANTS[variant]} ${BUTTON_SIZES[size]} ${fullWidth ? 'w-full' : ''} ${className}`}
+    className={
+      unstyled
+        ? className
+        : `inline-flex items-center justify-center gap-2 rounded-button font-semibold transition-colors disabled:cursor-not-allowed disabled:bg-disabled-bg disabled:text-disabled-text ${BUTTON_VARIANTS[variant]} ${BUTTON_SIZES[size]} ${fullWidth ? 'w-full' : ''} ${className}`
+    }
     disabled={disabled || loading}
     aria-busy={loading || undefined}
     {...props}

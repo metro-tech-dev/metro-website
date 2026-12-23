@@ -8,7 +8,8 @@ import { useEffect, useState, type FC } from 'react';
 import { LinkedinLogo } from '@/components/ui/icons';
 import { getTeamMembers } from '@/data/teamPortal';
 import { TEAM_MEMBERS } from '@/data/teamMembers';
-import { Container, Section } from '@/components/layout';
+import { Container, Section, SectionHeader } from '@/components/layout';
+import { Button } from '@/components/ui';
 
 type TeamMember = (typeof TEAM_MEMBERS)[number];
 
@@ -20,18 +21,16 @@ type TeamMember = (typeof TEAM_MEMBERS)[number];
  * - a translucent green-grey footer holds the LinkedIn icon and bio
  * Sizes use container units (cqw) so the card scales like the design.
  */
-const CARD_BASE = 'relative overflow-hidden rounded-sm bg-[#eeeeee] [container-type:inline-size]';
+const CARD_BASE =
+  'relative overflow-hidden rounded-sm bg-surface-subtle [container-type:inline-size]';
 
 // Focus point of the portrait inside the card.
 // '50% 0%' keeps the top of the photo; raise the second number to shift
 // the image up (shows more chin/neck), lower it to show more headroom.
 const PHOTO_POSITION = '50% 0%';
 
-// Header text colours. If you later switch to photos with a plain light-grey
-// top (like the design), set NAME_COLOR to 'text-[#2b2b2b]', ROLE_COLOR to
-// 'text-[#2fb84c]', and set SHOW_TOP_FADE to false.
 const NAME_COLOR = 'text-white';
-const ROLE_COLOR = 'text-[#5ee07f]';
+const ROLE_COLOR = 'text-brand-team-role';
 const SHOW_TOP_FADE = true;
 
 const MemberPhoto: FC<{ member: TeamMember; className?: string; eager?: boolean }> = ({
@@ -72,7 +71,7 @@ const MemberHeader: FC<{ member: TeamMember }> = ({ member }) => (
 );
 
 const MemberFooter: FC<{ member: TeamMember }> = ({ member }) => (
-  <div className="absolute inset-x-0 bottom-0 z-[2] min-h-[24.2%] bg-[#829893]/70 px-[5.8cqw] py-[5cqw] text-white backdrop-blur-sm">
+  <div className="absolute inset-x-0 bottom-0 z-[2] min-h-[24.2%] bg-surface-team-overlay/70 px-[5.8cqw] py-[5cqw] text-white backdrop-blur-sm">
     {member.linkedinUrl && (
       <a
         href={member.linkedinUrl}
@@ -125,13 +124,18 @@ export const TeamSection: FC = () => {
     <Section id="team" variant="white" className="py-16 md:py-20 lg:py-24">
       <Container>
         <div className="mb-9 grid gap-4 md:grid-cols-2 md:items-end lg:mb-12">
-          <div>
-            <p className="type-eyebrow mb-4 text-muted">Our team</p>
-            <h2 className="font-display text-2xl font-medium leading-tight tracking-tight sm:text-3xl">
-              The people
-              <br /> behind the work.
-            </h2>
-          </div>
+          <SectionHeader
+            eyebrow="Our team"
+            title={
+              <>
+                The people
+                <br /> behind the work.
+              </>
+            }
+            className="mb-0 max-w-none"
+            eyebrowClassName="type-eyebrow mb-4 text-muted"
+            titleClassName="font-display text-2xl font-medium leading-tight tracking-tight sm:text-3xl"
+          />
           <p className="max-w-[460px] text-sm leading-relaxed text-secondaryText md:justify-self-end">
             Our team brings together growth strategy, investment, fundraising, operations and
             product development. We learn how a business works before shaping what it needs next.
@@ -162,13 +166,14 @@ export const TeamSection: FC = () => {
               {members.map((member) => {
                 const isActive = member.id === activeMember.id;
                 return (
-                  <button
+                  <Button
+                    unstyled
                     key={member.id}
                     type="button"
                     onClick={() => setActiveId(member.id)}
                     aria-pressed={isActive}
                     aria-label={`View ${member.name}, ${member.role}`}
-                    className={`overflow-hidden rounded-sm bg-[#eeeeee] transition-opacity duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${
+                    className={`overflow-hidden rounded-sm bg-surface-subtle transition-opacity duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${
                       isActive ? 'opacity-100' : 'opacity-60 hover:opacity-100'
                     }`}
                   >
@@ -179,7 +184,7 @@ export const TeamSection: FC = () => {
                       style={{ objectPosition: PHOTO_POSITION }}
                       className="aspect-[0.68] w-full object-cover grayscale"
                     />
-                  </button>
+                  </Button>
                 );
               })}
             </div>
@@ -205,7 +210,8 @@ export const TeamSection: FC = () => {
                         <MemberFooter member={member} />
                       </>
                     ) : (
-                      <button
+                      <Button
+                        unstyled
                         type="button"
                         onClick={() => setActiveId(member.id)}
                         onMouseEnter={() => setActiveId(member.id)}

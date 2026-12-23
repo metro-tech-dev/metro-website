@@ -7,7 +7,7 @@
 import type { FC } from 'react';
 import { Link } from 'react-router-dom';
 import { BookOpen, Clock, ArrowRight } from '@/components/ui/icons';
-import { Container, Section } from '@/components/layout';
+import { Container, Section, SectionHeader } from '@/components/layout';
 import { useReveal } from '@/hooks/useReveal';
 import { useInsights } from '@/hooks/useInsights';
 
@@ -37,13 +37,18 @@ export const InsightsSection: FC = () => {
               : 'translate-y-5 opacity-0 blur-sm'
           }`}
         >
-          <div>
-            <p className="type-eyebrow mb-5 text-sm text-muted">Our insights</p>
-            <h2 className="max-w-[500px] font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
-              Practical thinking on
-              <br className="hidden sm:block" /> growth and capital.
-            </h2>
-          </div>
+          <SectionHeader
+            eyebrow="Our insights"
+            title={
+              <>
+                Practical thinking on
+                <br className="hidden sm:block" /> growth and capital.
+              </>
+            }
+            className="mb-0 max-w-none"
+            eyebrowClassName="type-eyebrow mb-5 text-sm text-muted"
+            titleClassName="max-w-[500px] font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl"
+          />
           {hasArticles && (
             <Link
               to="/insights"
@@ -60,7 +65,11 @@ export const InsightsSection: FC = () => {
 
         <div ref={contentReveal.ref}>
           {loading && (
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label="Loading insights">
+            <div
+              className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
+              role="status"
+              aria-label="Loading insights"
+            >
               {[0, 1, 2].map((item) => (
                 <div key={item} className="flex flex-col bg-surface p-4" aria-hidden="true">
                   <div className="aspect-[16/9] w-full animate-pulse rounded-sm bg-border/60" />

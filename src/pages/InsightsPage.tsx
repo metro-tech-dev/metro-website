@@ -8,7 +8,7 @@ import { useState, type FC } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from '@/components/ui/icons';
 import { useInsights } from '@/hooks/useInsights';
-import { Badge } from '@/components/ui';
+import { Badge, Button } from '@/components/ui';
 import { Breadcrumbs, Container, Section } from '@/components/layout';
 
 export const InsightsPage: FC = () => {
@@ -41,13 +41,14 @@ export const InsightsPage: FC = () => {
           {error && (
             <div role="alert" className="mb-6 rounded-md bg-danger-bg p-4 text-sm text-danger">
               <p>{error}</p>
-              <button
+              <Button
+                unstyled
                 type="button"
                 onClick={() => void refresh()}
                 className="mt-2 font-semibold underline"
               >
                 Try again
-              </button>
+              </Button>
             </div>
           )}
 
@@ -57,7 +58,8 @@ export const InsightsPage: FC = () => {
             aria-label="Filter insights by category"
           >
             {categories.map((category) => (
-              <button
+              <Button
+                unstyled
                 key={category}
                 type="button"
                 className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
@@ -68,7 +70,7 @@ export const InsightsPage: FC = () => {
                 onClick={() => setSelectedCategory(category)}
               >
                 {category}
-              </button>
+              </Button>
             ))}
           </div>
 

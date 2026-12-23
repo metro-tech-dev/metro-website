@@ -10,11 +10,21 @@ import { FORM_CONTROL_BASE_CLASS, FORM_CONTROL_ERROR_CLASS } from './formStyles'
 
 export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   hasError?: boolean;
+  unstyled?: boolean;
 }
 
-export const Textarea: FC<TextareaProps> = ({ hasError = false, className = '', ...props }) => (
+export const Textarea: FC<TextareaProps> = ({
+  hasError = false,
+  unstyled = false,
+  className = '',
+  ...props
+}) => (
   <textarea
-    className={`min-h-28 resize-y py-3 ${FORM_CONTROL_BASE_CLASS} ${hasError ? FORM_CONTROL_ERROR_CLASS : ''} ${className}`}
+    className={
+      unstyled
+        ? className
+        : `min-h-28 resize-y py-3 ${FORM_CONTROL_BASE_CLASS} ${hasError ? FORM_CONTROL_ERROR_CLASS : ''} ${className}`
+    }
     aria-invalid={hasError || undefined}
     {...props}
   />

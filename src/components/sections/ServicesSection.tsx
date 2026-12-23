@@ -7,7 +7,7 @@
 import type { FC } from 'react';
 import { ArrowRight, Cpu, Landmark, TrendingUp } from '@/components/ui/icons';
 import { SERVICES } from '@/data/homeData';
-import { Container, Section } from '@/components/layout';
+import { Container, Section, SectionHeader } from '@/components/layout';
 import { IconBox } from '@/components/ui';
 import { useReveal } from '@/hooks/useReveal';
 
@@ -26,14 +26,17 @@ export const ServicesSection: FC = () => {
       <Container>
         <div
           ref={headingReveal.ref}
-          className={`mb-9 max-w-[540px] motion-safe:transition-[opacity,transform,filter] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`motion-safe:transition-[opacity,transform,filter] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] ${
             headingReveal.visible ? 'opacity-100 blur-0' : 'translate-y-5 opacity-0 blur-sm'
           }`}
         >
-          <p className="type-eyebrow mb-4 text-sm text-muted">What we offer</p>
-          <h2 className="font-display text-2xl font-medium leading-tight tracking-tight sm:text-3xl lg:text-4xl">
-            We are a growth advisory and capital solutions firm.
-          </h2>
+          <SectionHeader
+            eyebrow="What we offer"
+            title="We are a growth advisory and capital solutions firm."
+            className="mb-9 max-w-[540px]"
+            eyebrowClassName="type-eyebrow mb-4 text-sm text-muted"
+            titleClassName="font-display text-2xl font-medium leading-tight tracking-tight sm:text-3xl lg:text-4xl"
+          />
         </div>
         <div
           ref={cardsReveal.ref}
